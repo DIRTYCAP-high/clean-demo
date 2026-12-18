@@ -75,6 +75,11 @@ body[data-theme="deep"][data-palette="violet"]{
 --g1:#6d28d9; --g2:#8b5cf6; --g3:#a78bfa; --g4:#ddd6fe; --acc-dark:#4c1d95;
 --blob1:#c4b5fd; --blob2:#ddd6fe; --blob3:#f5d0fe;
 }
+body[data-theme="deep"][data-palette="red"]{
+--acc1:#ef4444; --acc2:#dc2626; --ok:#ef4444; --tint-ink:#b91c1c; --ok-ink:#b91c1c;
+--g1:#ef4444; --g2:#dc2626; --g3:#7f1d1d; --g4:#111111; --acc-dark:#111111;
+--blob1:#fca5a5; --blob2:#fecaca; --blob3:#f87171;
+}
 /* ================= BASE ================= */
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -168,7 +173,7 @@ box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 0 0 1px rgba(255,255,255,
 .chip{pointer-events:none;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;font-size:12.5px;font-weight:600;color:#fff;
 background:rgba(22,22,26,.42);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);
 border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 6px 20px rgba(0,0,0,.25)}
-.chip .dot{width:8px;height:8px;border-radius:50%;background:#30d158;box-shadow:0 0 10px #30d158;animation:blink 2.2s infinite}
+.chip .dot{width:8px;height:8px;border-radius:50%;background:var(--acc1);box-shadow:0 0 10px var(--acc1);animation:blink 2.2s infinite}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
 .pricetag{font-family:var(--font-d);font-size:15px;font-weight:700;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 .hint{font-size:11.5px;color:rgba(255,255,255,.72);font-weight:500}
@@ -281,9 +286,9 @@ background:color-mix(in srgb,var(--warn) 14%,transparent);border:1px solid color
 .form .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .err{font-size:11.5px;color:var(--bad);font-weight:600;display:none;margin-top:5px;padding-left:4px}
 .err.show{display:block}
-.success{display:none;padding:18px;border-radius:var(--r-lg);border:1px solid color-mix(in srgb,#10b981 38%,transparent);background:color-mix(in srgb,#10b981 11%,transparent);box-shadow:var(--hi)}
+.success{display:none;padding:18px;border-radius:var(--r-lg);border:1px solid color-mix(in srgb,var(--ok) 38%,transparent);background:color-mix(in srgb,var(--ok) 11%,transparent);box-shadow:var(--hi)}
 .success.show{display:block}
-.success h4{font-family:var(--font-d);font-size:16px;font-weight:700;color:#0e7a44;display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.success h4{font-family:var(--font-d);font-size:16px;font-weight:700;color:var(--tint-ink);display:flex;gap:8px;align-items:center;margin-bottom:8px}
 .success pre{white-space:pre-wrap;font-family:var(--font-b);font-size:12px;color:var(--muted);background:var(--field);border:1px solid var(--edge-soft);border-radius:var(--r-sm);padding:11px;max-height:150px;overflow-y:auto;margin:10px 0}
 .ordsteps{margin:12px 0 10px;padding:11px 13px;border-radius:var(--r-sm);background:var(--field);border:1px solid var(--edge-soft);font-size:12.5px;color:var(--muted)}
 .ordsteps b{display:block;color:var(--ink);font-size:12.5px;margin-bottom:5px}
@@ -439,7 +444,7 @@ html{scroll-behavior:auto}
 }
 </style>
 </head>
-<body data-theme="deep" data-palette="green">
+<body data-theme="deep" data-palette="red">
 <div class="bg"></div>
 <div class="blobwrap" id="blobwrap"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
 <div class="grain"></div>
@@ -583,7 +588,7 @@ html{scroll-behavior:auto}
 {
   "brand": "Тут будет ваше название",
   "sub": "химчистка",
-  "palette": "green",
+  "palette": "red",
   "tg": "Telegram",
   "vk": "Ваша страница в Вконтакте",
   "max": "Ваша страница в MAX",
@@ -726,7 +731,8 @@ var PALETTES={
  blue:{n:'Океан',hex:'#1d55c4',ring:0x2563eb,rim:0x3b82f6,part:0x60a5fa},
  teal:{n:'Бирюза',hex:'#0f766e',ring:0x0d9488,rim:0x14b8a6,part:0x2dd4bf},
  orange:{n:'Янтарь',hex:'#c2410c',ring:0xea580c,rim:0xf97316,part:0xfb923c},
- violet:{n:'Лаванда',hex:'#6d28d9',ring:0x7c3aed,rim:0x8b5cf6,part:0xa78bfa}
+ violet:{n:'Лаванда',hex:'#6d28d9',ring:0x7c3aed,rim:0x8b5cf6,part:0xa78bfa},
+ red:{n:'Красный с чёрным',hex:'#dc2626',ring:0xb91c1c,rim:0xdc2626,part:0xef4444}
 };
 var THEMES={deep:{n:'Светлая студия',key:0xfff3e3,rim:0x11a06a,fab:0x8f8d88,floor:0xc2d0d9,fog:0xe9eef3,part:0x4fbf94,ring:0x0f9d68}};
 var DEF_STUDIO={key:0.74,angle:35,orbit:0.35,particles:110,glow:0.2,fog:0.016,quality:'med',theme:'deep',wire:false,grid:false};
