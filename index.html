@@ -283,6 +283,7 @@ transition:background-color .2s,color .2s,transform .3s var(--spring)}
 background:color-mix(in srgb,var(--warn) 14%,transparent);border:1px solid color-mix(in srgb,var(--warn) 40%,transparent);color:var(--warn-ink)}
 .warnnote.show{display:block}
 .form{display:grid;gap:10px;margin-top:14px}
+.hp-field{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
 .form .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .err{font-size:11.5px;color:var(--bad);font-weight:600;display:none;margin-top:5px;padding-left:4px}
 .err.show{display:block}
@@ -303,6 +304,24 @@ background:color-mix(in srgb,var(--warn) 14%,transparent);border:1px solid color
 .sendbtn:hover{background:linear-gradient(180deg,color-mix(in srgb,var(--acc2) 70%,#fff),var(--acc2));color:#fff;filter:brightness(1.05);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(0,0,0,.12),0 10px 26px color-mix(in srgb,var(--acc2) 45%,transparent)}
 .success pre{cursor:pointer}
 .success pre:hover{border-color:var(--acc2)}
+/* ================= PHOTO UPLOAD (Pro) ================= */
+.photo-up{margin-top:2px}
+.photo-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:11px 14px;border-radius:var(--r-sm);
+ border:1.5px dashed color-mix(in srgb,var(--acc2) 45%,transparent);background:color-mix(in srgb,var(--acc2) 7%,var(--field));
+ font-size:13px;font-weight:600;color:var(--tint-ink);cursor:pointer;transition:background-color .2s,border-color .2s,transform .2s var(--spring);text-align:center}
+.photo-btn:hover{background:color-mix(in srgb,var(--acc2) 12%,var(--field));border-color:var(--acc2)}
+.photo-btn:active{transform:scale(.985)}
+.photo-btn.busy{opacity:.6;pointer-events:none}
+.photo-btn svg.ic{width:16px;height:16px}
+.photo-btn small{font-weight:600;color:var(--muted);font-size:11.5px;margin-left:4px}
+.photo-hint{font-size:11.5px;color:var(--muted);line-height:1.45;margin-top:6px;font-weight:500}
+.photo-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.photo-item{position:relative;width:66px;height:66px;border-radius:12px;overflow:hidden;border:1px solid var(--edge-soft);background:#fff;box-shadow:var(--hi)}
+.photo-item img{width:100%;height:100%;object-fit:cover;display:block}
+.photo-item button{position:absolute;top:3px;right:3px;width:21px;height:21px;border-radius:50%;border:none;background:rgba(0,0,0,.64);color:#fff;
+ font-size:14px;line-height:1;display:grid;place-items:center;cursor:pointer;padding:0;font-family:var(--font-b);font-weight:700}
+.photo-item button:hover{background:rgba(0,0,0,.82)}
+.photo-done{font-size:11.5px;color:var(--ok-ink);font-weight:600;margin-top:6px}
 /* ================= PROCESS ================= */
 #process{--sec:var(--acc2)}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:24px;position:relative}
@@ -444,7 +463,7 @@ html{scroll-behavior:auto}
 }
 </style>
 </head>
-<body data-theme="deep" data-palette="red">
+<body data-theme="deep" data-palette="green">
 <div class="bg"></div>
 <div class="blobwrap" id="blobwrap"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
 <div class="grain"></div>
@@ -503,7 +522,7 @@ html{scroll-behavior:auto}
 <div class="cardbox rv" id="cartBox" style="--d:.1s">
 <h3><svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 4h2l2.6 12h10.8L21 8H6"/></svg>Смета и заявка</h3>
 <ul class="cartlist" id="cart"></ul>
-<div class="empty" id="cartEmpty">Смета пуста. Выберите предмет слева и нажмите «Добавить в смету».</div>
+<div class="empty" id="cartEmpty">Смета пуста. Выберите предмет в каталоге и нажмите «Добавить в смету».</div>
 <div class="switchrow" style="margin:10px 0"><span>Срочно, сегодня <small id="urgentLbl" style="color:var(--muted);font-weight:600">(+30%)</small></span><span class="switch"><input type="checkbox" id="urgent" aria-label="Срочный выезд"><i></i></span></div>
 <div class="switchrow" style="margin:10px 0"><span>Выезд за город <small id="outTownLbl" style="color:var(--muted);font-weight:600">(+800 ₽)</small></span><span class="switch"><input type="checkbox" id="outTown" aria-label="Выезд за город"><i></i></span></div>
 <div class="sumrow"><span>Предметы</span><span id="sumItems">0 ₽</span></div>
@@ -513,28 +532,32 @@ html{scroll-behavior:auto}
 <div class="warnnote" id="minWarn"></div>
 <form class="form" id="orderForm" novalidate>
 <div class="two">
-<div><input type="text" id="fName" placeholder="Ваше имя" autocomplete="name"><span class="err" id="eName">Укажите имя (от 2 букв)</span></div>
-<div><input type="tel" id="fPhone" placeholder="+7 900 000-00-00" autocomplete="tel" inputmode="tel" maxlength="18"><span class="err" id="ePhone">Проверьте номер телефона</span></div>
+<div><input type="text" id="fName" placeholder="Ваше имя" autocomplete="name" aria-label="Ваше имя"><span class="err" id="eName">Укажите имя (от 2 букв)</span></div>
+<div><input type="tel" id="fPhone" placeholder="+7 900 000-00-00" autocomplete="tel" inputmode="tel" maxlength="18" aria-label="Номер телефона"><span class="err" id="ePhone">Проверьте номер телефона</span></div>
 </div>
-<input type="text" id="fAddr" placeholder="Адрес (необязательно)" autocomplete="street-address">
-<textarea id="fNote" rows="2" placeholder="Комментарий: пятна, запахи, этаж, лифт…"></textarea>
+<input type="text" id="fAddr" placeholder="Адрес (необязательно)" autocomplete="street-address" aria-label="Адрес">
+<textarea id="fNote" rows="2" placeholder="Комментарий: пятна, запахи, этаж, лифт…" aria-label="Комментарий к заявке"></textarea>
+<div class="hp-field" aria-hidden="true"><label>Ваш сайт<input type="text" id="fWebsite" tabindex="-1" autocomplete="off"></label></div>
+<div class="photo-up">
+<label class="photo-btn" id="photoBtn" for="fPhotos"><svg class="ic" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1V9a1 1 0 011-1z"/><circle cx="12" cy="14" r="3.5"/></svg>Прикрепить фото загрязнений<small id="photoCount">до 3</small></label>
+<input type="file" id="fPhotos" accept="image/*" multiple hidden>
+<p class="photo-hint">Необязательно, но фото помогают мастеру точнее оценить пятна. Для предмета «Другое» фото обязательно. Снимки сразу уйдут мастеру вместе с заявкой.</p>
+<div class="photo-list" id="photoList"></div>
+<span class="err" id="ePhotos">Для предмета «Другое» прикрепите хотя бы одно фото</span>
+</div>
 <button class="addbtn" type="submit"><svg class="ic" viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>Отправить заявку</button>
-<p style="font-size:11.5px;color:var(--muted);font-weight:700;margin-top:8px">После отправки пришлите в чат мастеру 1–3 фото загрязнений по каждому предмету, который выбрали. Для «Другого» фото обязательно.</p>
+<p style="font-size:11.5px;color:var(--muted);font-weight:700;margin-top:8px">Демо-режим: заявка имитируется в браузере — в боевой Pro-версии она сохраняется в личном кабинете мастера и приходит уведомлением в Telegram.</p>
 </form>
 <div class="success" id="success">
 <h4><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>Заявка <span id="ordId"></span> принята</h4>
-<div class="ordsteps"><b>Осталось два шага</b>
+<div class="ordsteps"><b>Что дальше</b>
 <ol>
-<li>Нажмите на мессенджер, где вам удобно продолжить переписку, — смета скопируется, чат откроется.</li>
-<li>Вставьте смету в чат и пришлите 1–3 фото загрязнений по каждому предмету, который выбрали. Для «Другого» фото обязательно.</li>
+<li>Демо-режим: заявка имитируется в браузере. В боевой Pro-версии она сохраняется в личном кабинете мастера отдельным окошком и приходит уведомлением в Telegram.</li>
+<li>Мастер проверит состав заказа и свяжется с вами по телефону.</li>
 </ol>
 </div>
-<div class="phototip"><b>Как фотографировать</b>
-<ul>
-<li>общий план предмета;</li>
-<li>крупный план самого сильного пятна;</li>
-<li>дневной свет, без вспышки.</li>
-</ul>
+<div class="phototip"><b>Хотите продублировать смету в мессенджер?</b>
+<p style="margin:0">Это необязательно — при желании выберите удобный чат кнопкой ниже.</p>
 </div>
 <div class="warnnote" id="otherWarn"></div>
 <pre id="ordText" title="Нажмите, чтобы скопировать смету"></pre>
@@ -543,7 +566,7 @@ html{scroll-behavior:auto}
 <button class="sbtn sendbtn" data-action="vk-order"><svg class="ic" viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 012 2v9a2 2 0 01-2 2h-7l-4.5 3.5V17H4a2 2 0 01-2-2V6a2 2 0 012-2z"/></svg>Отправить в ВКонтакте</button>
 <button class="sbtn sendbtn" data-action="max-order"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5z"/><path d="M8 12.5V8l4 3.5L16 8v4.5"/></svg>Отправить в MAX</button>
 </div>
-<button class="sbtn" style="width:100%;margin-top:8px" data-action="txt-order"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg>Скачать смету .txt</button>
+<button class="sbtn" style="width:100%;margin-top:8px" data-action="txt-order"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg>Скачать смету (.txt)</button>
 <button class="sbtn" style="width:100%;margin-top:8px" data-action="new-order">Новый расчёт</button>
 </div>
 </div>
@@ -588,7 +611,7 @@ html{scroll-behavior:auto}
 {
   "brand": "Тут будет ваше название",
   "sub": "химчистка",
-  "palette": "red",
+  "palette": "green",
   "tg": "Telegram",
   "vk": "Ваша страница в Вконтакте",
   "max": "Ваша страница в MAX",
@@ -751,7 +774,8 @@ var state={
  cur:'sofa', variant:'sofa3', fabric:'fabric', complex:'std', side2:false,
  carpetPreset:'2x3', carpetW:2, carpetL:3, pile:'short',
  qty:1, cat:'all', q:'', sort:'pop', urgent:false, outTown:false,
- other:{desc:''}, lastOrder:null, totalLabel:'0 ₽'
+ other:{desc:''}, lastOrder:null, totalLabel:'0 ₽',
+ photos:[], photosBusy:0
 };
 function item(id){for(var i=0;i<state.items.length;i++)if(state.items[i].id===id)return state.items[i];return null}
 function variant(id,vid){var it=item(id);if(!it)return null;for(var i=0;i<it.variants.length;i++)if(it.variants[i].id===vid)return it.variants[i];return null}
@@ -849,7 +873,29 @@ function computeQuote(payload,biz){
  var travel=p.outOfTown&&(subtotal>0||hasPhoto)?Number(biz.travelFee||0):0;
  return {ok:!errors.length,errors:errors,lines:lines,subtotal:subtotal,hasPhoto:hasPhoto,minOrder:minOrder,belowMin:belowMin,cleaning:cleaning,urgent:urgent,travel:travel,knownTotal:cleaning+urgent+travel};
 }
-function apiCreateOrder(payload){return new Promise(function(resolve){setTimeout(function(){resolve(serverProcess(payload))},280)})}
+function proSlug(){var parts=location.pathname.split('/').filter(Boolean);return parts[0]==='s'&&parts[1]?decodeURIComponent(parts[1]):''}
+var STATIC_DEMO=true;
+function apiCreateOrder(payload){
+ var body=Object.assign({slug:proSlug()},payload,{photos:state.photos.map(function(p){return p.dataUrl})});
+ if(STATIC_DEMO){
+  return new Promise(function(resolve){
+   setTimeout(function(){
+    var demo=serverProcess(body);
+    if(!demo.ok){resolve({ok:false,errors:demo.errors});return}
+    var o=demo.order;
+    o.id='AU-'+(1000+Math.floor(Math.random()*9000));
+    o.demo=true;
+    o.text=orderText(o)+'\n\nДемо-режим: заявка показана в браузере. В боевой Pro-версии она сохраняется в личном кабинете мастера и приходит уведомлением в Telegram.';
+    resolve({ok:true,order:o});
+   },450);
+  });
+ }
+ return fetch('/api/public/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+  .then(function(r){return r.text().then(function(txt){var data=null;try{data=txt?JSON.parse(txt):null}catch(e){data=null}
+   if(!data)data={ok:false,errors:['Ошибка сервера ('+r.status+'). Попробуйте ещё раз.']};
+   if(!data.ok&&(!data.errors||!data.errors.length))data.errors=[data.error||'Не удалось отправить заявку'];
+   return data})})
+}
 function serverProcess(payload){
  var p=payload||{},c=p.customer||{},errors=[];
  var name=String(c.name||'').trim(),phone=String(c.phone||'').trim();
@@ -1012,25 +1058,57 @@ lines.push('ИТОГО: '+(q.hasPhoto?(q.knownTotal?'от '+fmt(q.knownTotal):'�
 if(q.hasPhoto)lines.push('Точную стоимость предмета «Другое» подтвердим по фото.');
 if(o.note)lines.push('Комментарий: '+o.note);
 return lines.join('\n')}
+/* ---------- фото загрязнений (сжатие в браузере перед отправкой) ---------- */
+function readImageFile(file){
+ return new Promise(function(resolve,reject){
+  if(!file||!/^image\//.test(file.type||'')){reject(new Error('Выберите файл-изображение (JPG, PNG или WebP)'));return}
+  if(file.size>25*1024*1024){reject(new Error('Файл слишком большой — до 25 МБ'));return}
+  var url=URL.createObjectURL(file),img=new Image();
+  img.onload=function(){
+   try{
+    var max=1280,ratio=Math.min(1,max/Math.max(img.naturalWidth||img.width||1,img.naturalHeight||img.height||1));
+    var w=Math.max(1,Math.round((img.naturalWidth||img.width)*ratio)),h=Math.max(1,Math.round((img.naturalHeight||img.height)*ratio));
+    var c=document.createElement('canvas');c.width=w;c.height=h;
+    var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(img,0,0,w,h);
+    var dataUrl=c.toDataURL('image/jpeg',.78);
+    URL.revokeObjectURL(url);resolve(dataUrl);
+   }catch(err){URL.revokeObjectURL(url);reject(new Error('Не удалось обработать фото. Попробуйте другое.'))}
+  };
+  img.onerror=function(){URL.revokeObjectURL(url);reject(new Error('Не удалось прочитать фото. Выберите JPG или PNG.'))};
+  img.src=url;
+ });
+}
+function renderPhotos(){
+ var list=$('#photoList');if(!list)return;
+ list.innerHTML=state.photos.map(function(p,i){return '<div class="photo-item"><img src="'+p.dataUrl+'" alt="Фото '+(i+1)+'"><button type="button" data-action="remove-photo" data-idx="'+i+'" aria-label="Удалить фото">×</button></div>'}).join('');
+ var count=$('#photoCount'),inp=$('#fPhotos'),btn=$('#photoBtn');
+ if(count)count.textContent=state.photosBusy>0?'обработка…':(state.photos.length?state.photos.length+' из 3':'до 3');
+ if(inp)inp.disabled=state.photos.length>=3||state.photosBusy>0;
+ if(btn)btn.classList.toggle('busy',state.photos.length>=3||state.photosBusy>0);
+ if(state.photos.length)$('#ePhotos').classList.remove('show');
+}
 function submitOrder(e){e.preventDefault();
  if(!state.cart.length){toast('Смета пуста — добавьте предмет');return}
+ if(state.photosBusy>0){toast('Фото ещё обрабатываются — подождите секунду');return}
  var pre=computeQuote({lines:state.cart.map(payloadLine),urgent:state.urgent,outOfTown:state.outTown},state.biz);
  if(pre.belowMin){toast('Минимальный заказ — '+fmt(pre.minOrder)+'. Добавьте ещё предмет');return}
- var payload={customer:{name:$('#fName').value.trim(),phone:$('#fPhone').value.trim(),addr:$('#fAddr').value.trim(),note:$('#fNote').value.trim()},urgent:state.urgent,outOfTown:state.outTown,lines:state.cart.map(payloadLine)};
+ if(pre.hasPhoto&&!state.photos.length){$('#ePhotos').classList.add('show');toast('Для предмета «Другое» прикрепите хотя бы одно фото');var pb=$('#photoBtn');if(pb)pb.scrollIntoView({behavior:'smooth',block:'center'});return}
+ $('#ePhotos').classList.remove('show');
+ var payload={customer:{name:$('#fName').value.trim(),phone:$('#fPhone').value.trim(),addr:$('#fAddr').value.trim(),note:$('#fNote').value.trim()},website:(($('#fWebsite')||{}).value||'').trim(),urgent:state.urgent,outOfTown:state.outTown,lines:state.cart.map(payloadLine)};
  var btn=$('#orderForm').querySelector('button[type=submit]');if(btn){btn.disabled=true;btn.style.opacity='.6'}
  apiCreateOrder(payload).then(function(res){
   if(btn){btn.disabled=false;btn.style.opacity=''}
   if(!res.ok){var errs=res.errors&&res.errors.length?res.errors:['Не удалось отправить заявку'];
    var nameErr=errs.some(function(x){return /имя/i.test(x)}),phoneErr=errs.some(function(x){return /телефон/i.test(x)});
    $('#eName').classList.toggle('show',nameErr);$('#ePhone').classList.toggle('show',phoneErr);
+   if(errs.some(function(x){return /фото/i.test(x)}))$('#ePhotos').classList.add('show');
    toast(errs[0]);return}
-  var o=res.order;state.orders.unshift(o);state.lastOrder=o;state.cart=[];renderAll();
+  var o=res.order;state.orders.unshift(o);state.lastOrder=o;state.cart=[];state.photos=[];renderAll();renderPhotos();
   $('#ordId').textContent=o.id;$('#ordText').textContent=o.text;$('#orderForm').style.display='none';$('#success').classList.add('show');
   var ow=$('#otherWarn');
-  if(ow){var phl=(o.quote.lines||[]).filter(function(x){return !x.known});
-   if(phl.length){ow.innerHTML='<b>Вы добавили предмет «Другое».</b> Обязательно отправьте его фото в чат — без фото мастер не сможет подтвердить цену.';ow.classList.add('show')}else{ow.classList.remove('show')}}
-  if(AU3)AU3.burst();toast('Заявка '+o.id+' принята')
- }).catch(function(){if(btn){btn.disabled=false;btn.style.opacity=''}toast('Ошибка соединения — попробуйте ещё раз');})}
+  if(ow){if(pre.hasPhoto){ow.innerHTML='<b>Вы добавили предмет «Другое».</b> Мастер подтвердит его стоимость по прикреплённому фото и свяжется с вами.';ow.classList.add('show')}else{ow.classList.remove('show')}}
+  if(AU3)AU3.burst();toast('Заявка '+o.id+' принята (демо)')
+ }).catch(function(){if(btn){btn.disabled=false;btn.style.opacity=''}toast('Ошибка соединения — проверьте интернет и попробуйте ещё раз');})}
 /* ---------- theme ---------- */
 function syncStudioUI(){document.body.setAttribute('data-theme',state.studio.theme);renderContacts()}
 /* ---------- add current ---------- */
@@ -1064,6 +1142,7 @@ else if(a==='add-current'){addCurrent()}
 else if(a==='line-inc'){state.cart[idx].q=clamp(state.cart[idx].q+1,1,20);renderCart();}
 else if(a==='line-dec'){state.cart[idx].q--;if(state.cart[idx].q<1)removeLine(idx);else{renderCart();}}
 else if(a==='remove-line'){removeLine(idx)}
+else if(a==='remove-photo'){state.photos.splice(idx,1);renderPhotos();}
 else if(a==='open-drawer'){openDrawer(id||state.cur);}
 else if(a==='close-drawer'){closeDrawer();}
 else if(a==='drawer-add'){var did=$('#drawer').getAttribute('data-id')||state.cur,dit=item(did);closeDrawer();if(!dit)return;if(dit.photo){state.cur=dit.id;renderCatalog();renderOpts();toast('Опишите предмет');var ta=$('#otherDesc');if(ta)ta.focus()}else addLine({id:did,v:dit.defVariant,f:'fabric',c:'std',q:1,s2:false})}
@@ -1073,7 +1152,7 @@ else if(a==='tg-order'){if(state.lastOrder){copyText(state.lastOrder.text,'Те�
 else if(a==='vk-order'){if(state.lastOrder){copyText(state.lastOrder.text,'Текст сметы скопирован — вставьте в чат',t);window.open('https://vk.ru/'+state.biz.vk,'_blank')}}
 else if(a==='max-order'){if(state.lastOrder&&state.biz.max){copyText(state.lastOrder.text,'Текст сметы скопирован — вставьте в чат',t);window.open(state.biz.max,'_blank')}}
 else if(a==='txt-order'){if(state.lastOrder){var b=new Blob([state.lastOrder.text],{type:'text/plain;charset=utf-8'});var u=URL.createObjectURL(b);var l=document.createElement('a');l.href=u;l.download=state.lastOrder.id+'.txt';l.click();setTimeout(function(){URL.revokeObjectURL(u)},800);toast('Смета скачана')}}
-else if(a==='new-order'){$('#success').classList.remove('show');var oww=$('#otherWarn');if(oww)oww.classList.remove('show');$('#orderForm').style.display='grid';$('#orderForm').reset();restoreForm();state.cart=[];state.urgent=false;state.outTown=false;state.side2=false;state.qty=1;state.other={desc:''};state.cur='sofa';state.variant='sofa3';state.fabric='fabric';state.complex='std';state.carpetPreset='2x3';state.carpetW=2;state.carpetL=3;state.pile='short';$('#urgent').checked=false;var ot=$('#outTown');if(ot)ot.checked=false;renderAll();if(AU3){AU3.show();AU3.setFabric(state.fabric);AU3.setComplex(state.complex);}}
+else if(a==='new-order'){$('#success').classList.remove('show');var oww=$('#otherWarn');if(oww)oww.classList.remove('show');$('#orderForm').style.display='grid';$('#orderForm').reset();restoreForm();state.cart=[];state.urgent=false;state.outTown=false;state.side2=false;state.qty=1;state.other={desc:''};state.cur='sofa';state.variant='sofa3';state.fabric='fabric';state.complex='std';state.carpetPreset='2x3';state.carpetW=2;state.carpetL=3;state.pile='short';$('#urgent').checked=false;var ot=$('#outTown');if(ot)ot.checked=false;state.photos=[];state.photosBusy=0;renderPhotos();$('#ePhotos')&&$('#ePhotos').classList.remove('show');renderAll();if(AU3){AU3.show();AU3.setFabric(state.fabric);AU3.setComplex(state.complex);}}
 });
 function copyText(txt,msg,btn){
  var finished=false;
@@ -1102,6 +1181,22 @@ else if(e.target.id==='outTown'){state.outTown=e.target.checked;renderCart();}
 else if(e.target.id==='side2'){state.side2=e.target.checked;renderOpts();}
 });
 $('#orderForm').addEventListener('submit',submitOrder);
+$('#fPhotos').addEventListener('change',function(e){
+ var files=Array.prototype.slice.call(e.target.files||[]);e.target.value='';
+ if(!files.length)return;
+ var room=3-state.photos.length;
+ if(files.length>room){toast('Можно прикрепить не больше 3 фото');files=files.slice(0,room)}
+ if(!files.length)return;
+ files.forEach(function(file){
+  state.photosBusy++;renderPhotos();
+  readImageFile(file).then(function(dataUrl){
+   state.photosBusy--;
+   if(state.photos.length>=3){toast('Уже 3 фото — лишнее не добавлено')}
+   else{state.photos.push({dataUrl:dataUrl,name:file.name});toast('Фото добавлено')}
+   renderPhotos();
+  }).catch(function(err){state.photosBusy--;renderPhotos();toast(err.message||'Не удалось добавить фото')});
+ });
+});
 /* нажатие на текст сметы — тоже копирует её (без отдельной кнопки) */
 document.addEventListener('click',function(e){var pre=e.target&&e.target.closest?e.target.closest('#ordText'):null;if(pre&&state.lastOrder&&state.lastOrder.text)copyText(state.lastOrder.text,'Смета скопирована',null)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeDrawer()});
@@ -1394,7 +1489,7 @@ loop();
 document.addEventListener('visibilitychange',function(){if(document.hidden){cancelAnimationFrame(rafId);running=false}else if(!running){running=true;clock.getDelta();loop()}});
 }
 /* ---------- init ---------- */
-applyPalette();restoreForm();renderAll();syncStudioUI();
+applyPalette();restoreForm();renderAll();renderPhotos();syncStudioUI();
 try{initThree()}catch(e){$('#poster').classList.add('show')}
 if(!AU3)$('#poster').classList.add('show');
 })();
