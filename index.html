@@ -1489,6 +1489,14 @@ loop();
 document.addEventListener('visibilitychange',function(){if(document.hidden){cancelAnimationFrame(rafId);running=false}else if(!running){running=true;clock.getDelta();loop()}});
 }
 /* ---------- init ---------- */
+/* Персонализация демо через ссылку: ?palette=blue&brand=Название (палитры: green, blue, teal, orange, violet, red) */
+try{
+  var qs=new URLSearchParams(location.search);
+  var qp=String(qs.get('palette')||'').toLowerCase();
+  if(PALETTES[qp]) state.biz.palette=qp;
+  var qb=String(qs.get('brand')||'').replace(/\s+/g,' ').trim();
+  if(qb && qb.length<=48){ state.biz.brand=qb; BRAND.name=qb; }
+}catch(e){}
 applyPalette();restoreForm();renderAll();renderPhotos();syncStudioUI();
 try{initThree()}catch(e){$('#poster').classList.add('show')}
 if(!AU3)$('#poster').classList.add('show');
