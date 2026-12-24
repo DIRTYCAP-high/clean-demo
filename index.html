@@ -282,6 +282,48 @@ transition:transform var(--dur-fast) var(--ease-out),box-shadow var(--dur-ui) va
 .addbtn:hover{transform:translateY(-1px);filter:brightness(1.07);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(0,0,0,.12),0 12px 30px color-mix(in srgb,var(--acc2) 50%,transparent)}
 }
 .addbtn:active{transform:scale(.97)}
+/* ================= ORDER BUTTON FX (Отправить заявку) ================= */
+.orderfx{position:relative;width:100%;height:56px;margin-top:2px;transition:opacity .2s var(--ease-out)}
+.orderfx.is-off{opacity:.55}
+.orderfx.is-wait{opacity:.7}
+.ofx{position:absolute;left:50%;top:0;width:100%;height:56px;margin-left:-50%;padding:0;border:none;border-radius:28px;background:none;cursor:pointer;
+ font-family:inherit;text-align:left;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.ofx[disabled]{cursor:default}
+.ofx .ofx-edge{position:absolute;inset:-1px;border-radius:29px;padding:1px;pointer-events:none;
+ background:conic-gradient(from 0deg at 50% 50%,rgba(255,255,255,.06),rgba(255,255,255,.22) 60deg,rgba(255,255,255,.06) 120deg,rgba(255,255,255,.06) 360deg);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+ mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
+.ofx .ofx-body{position:absolute;inset:0;display:block;border-radius:28px;overflow:hidden;
+ background:linear-gradient(180deg,color-mix(in srgb,var(--acc2) 84%,#fff),var(--acc2));
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(0,0,0,.12),0 8px 24px color-mix(in srgb,var(--acc2) 32%,transparent)}
+.ofx .ofx-light{position:absolute;left:0;top:0;width:200px;height:200px;margin:-100px 0 0 -100px;border-radius:50%;pointer-events:none;opacity:0;
+ background:radial-gradient(closest-side,rgba(255,255,255,.22),rgba(255,255,255,0))}
+.ofx .ofx-rip{position:absolute;left:0;top:0;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;pointer-events:none;opacity:0;
+ background:radial-gradient(closest-side,rgba(255,255,255,.28),rgba(255,255,255,0))}
+.ofx .ofx-lbl{position:absolute;left:22px;top:0;height:56px;display:flex;align-items:center;font-size:15px;font-weight:600;letter-spacing:-.1px;line-height:20px;color:#fff;white-space:pre;pointer-events:none}
+.ofx .ofx-lbl .ch{position:relative;display:inline-block;height:20px;overflow:hidden;line-height:20px}
+.ofx .ofx-lbl .ch i{display:block;font-style:normal;will-change:transform}
+.ofx .ofx-dot{position:absolute;left:0;top:9px;width:38px;height:38px;border-radius:19px;background:#fff;color:var(--acc2);overflow:hidden;pointer-events:none}
+.ofx .ofx-dot svg{position:absolute;left:11px;top:11px;width:16px;height:16px}
+.ofx .ofx-spin{position:absolute;left:50%;top:50%;width:36px;height:36px;margin:-18px 0 0 -18px;opacity:0;pointer-events:none}
+.ofx .ofx-ok{position:absolute;left:0;top:0;width:max-content;height:56px;display:flex;align-items:center;gap:9px;padding:0 18px 0 11px;
+ font-size:15px;font-weight:600;color:var(--tint-ink);white-space:nowrap;opacity:0;pointer-events:none;will-change:transform,opacity}
+.ofx .ofx-ok .ck{width:28px;height:28px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex:none;color:#fff;
+ background:linear-gradient(180deg,color-mix(in srgb,var(--acc1) 72%,#fff),var(--acc2));
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 3px 9px color-mix(in srgb,var(--acc2) 32%,transparent)}
+.ofx .ofx-ok .ck svg{width:14px;height:14px}
+.ofx .ofx-ok b{display:inline-flex;align-items:center;font-weight:600;color:var(--tint-ink);opacity:.72;font-variant-numeric:tabular-nums}
+.ofx .ofx-odo{display:inline-flex;height:20px;overflow:hidden;line-height:20px}
+.ofx .ofx-odo span{position:relative;display:inline-block;width:.68em;height:20px;line-height:20px}
+.ofx .ofx-odo span i{position:absolute;left:0;right:0;display:block;font-style:normal;text-align:center}
+@media (max-width:360px){
+.ofx .ofx-ok{font-size:13.5px;gap:7px;padding:0 12px 0 9px}
+.ofx .ofx-ok .ck{width:24px;height:24px;border-radius:12px}
+.ofx .ofx-ok .ck svg{width:12px;height:12px}
+}
+@media (prefers-reduced-motion:reduce){
+.orderfx{transition:none}
+}
 /* ================= CART ================= */
 .cartlist{list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:12px;max-height:300px;overflow-y:auto;padding-right:4px}
 .cartlist li{display:flex;gap:10px;align-items:center;padding:11px 12px;border-radius:var(--r-md);background:var(--tile);border:1px solid var(--edge-soft);box-shadow:var(--hi);
@@ -594,7 +636,19 @@ html{scroll-behavior:auto}
 <div class="photo-list" id="photoList"></div>
 <span class="err" id="ePhotos">Для предмета «Другое» прикрепите хотя бы одно фото</span>
 </div>
-<button class="addbtn" type="submit"><svg class="ic" viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>Отправить заявку</button>
+<div class="orderfx" id="orderFx">
+<button class="ofx" id="ofxBtn" type="submit" aria-label="Отправить заявку">
+<span class="ofx-edge" id="ofxEdge" aria-hidden="true"></span>
+<span class="ofx-body" id="ofxBody">
+<span class="ofx-light" id="ofxLight" aria-hidden="true"></span>
+<span class="ofx-rip" id="ofxRip" aria-hidden="true"></span>
+<span class="ofx-lbl" id="ofxLbl" aria-hidden="true">Отправить заявку</span>
+<span class="ofx-dot" id="ofxDot" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g id="ofxArrow"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></g></svg></span>
+<svg class="ofx-spin" id="ofxSpin" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="2.4"/><circle id="ofxArc" cx="20" cy="20" r="16" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="100.5" stroke-dashoffset="100.5" transform="rotate(-90 20 20)"/></svg>
+<span class="ofx-ok" id="ofxOk" aria-hidden="true"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path id="ofxCheck" d="m5 12.5 4.5 4.5L19 7.5" stroke-dasharray="22" stroke-dashoffset="22"/></svg></span><span>Заявка принята</span><b id="ofxCode"></b></span>
+</span>
+</button>
+</div>
 <p style="font-size:11.5px;color:var(--muted);font-weight:700;margin-top:8px">Демо-режим: заявка имитируется в браузере — в боевой Pro-версии она сохраняется в личном кабинете мастера и приходит уведомлением в Telegram.</p>
 </form>
 <div class="success" id="success">
@@ -1057,8 +1111,8 @@ function renderCart(){
  else if(!q.ok){w.textContent=q.errors[0]||'Проверьте смету';w.classList.add('show')}
  else if(q.hasPhoto){w.textContent='Предмет «Другое» оценивается по фото — финальную стоимость подтвердит мастер.';w.classList.add('show')}
  else w.classList.remove('show');
- var sb=document.querySelector('#orderForm button[type=submit]');
- if(sb){sb.disabled=!!q.belowMin;sb.style.opacity=q.belowMin?'.55':'';sb.title=q.belowMin?'Минимальный заказ — '+fmt(q.minOrder):''}
+ if(OrderFX)OrderFX.setDisabled(!!q.belowMin,q.belowMin?'Минимальный заказ — '+fmt(q.minOrder):'');
+ else{var sb=document.querySelector('#orderForm button[type=submit]');if(sb){sb.disabled=!!q.belowMin;sb.style.opacity=q.belowMin?'.55':'';sb.title=q.belowMin?'Минимальный заказ — '+fmt(q.minOrder):''}}
  if(q.hasPhoto){state.totalLabel=q.knownTotal>0?'от '+fmt(q.knownTotal):'По фото';targetTotal=null}
  else{state.totalLabel=fmt(q.knownTotal);targetTotal=q.knownTotal}
  $('#sumTotal').textContent=state.totalLabel;
@@ -1136,7 +1190,247 @@ function renderPhotos(){
  if(btn)btn.classList.toggle('busy',state.photos.length>=3||state.photosBusy>0);
  if(state.photos.length)$('#ePhotos').classList.remove('show');
 }
+/* ---------- эффект кнопки «Отправить заявку» (First In) ---------- */
+var OrderFX=(function(){
+ var wrap=$('#orderFx'),btn=$('#ofxBtn'),lbl=$('#ofxLbl'),edge=$('#ofxEdge'),body=$('#ofxBody'),light=$('#ofxLight'),rip=$('#ofxRip'),dot=$('#ofxDot'),arrow=$('#ofxArrow'),spin=$('#ofxSpin'),arc=$('#ofxArc'),okEl=$('#ofxOk'),check=$('#ofxCheck'),codeEl=$('#ofxCode');
+ if(!wrap||!btn||!lbl||!edge||!body||!light||!rip||!dot||!arrow||!spin||!arc||!okEl||!check||!codeEl)return null;
+ var TEXT='Отправить заявку',LH=20,WSPIN=56,DOTSZ=38,DOTR=9,ARROW=20;
+ var reduceQ=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):null;
+ var A={shrink:.5,spinIn:.34,spinFull:.62,minBusy:.9,grow:.7,okIn:.15,okFull:.75,checkA:.3,checkB:.8,rollA:.3,rollB:1.4,hold:2.2,fail:.42};
+ var st={mode:'idle',h:0,ht:0,ang:0,p:0,pt:0,lx:0,ly:0,b0:0,ok0:0,fb0:0,s0:0,pendingAt:0,cb:null,code:'',digits:'',rx:0,ry:0,rAt:-1,off:false,reduced:false,W0:320,WOK:260};
+ var CH=[],OD=[],lastFrame=0;
+ var TH={a1:[16,185,129],a2:[14,122,68],top:[0,0,0],bot:[0,0,0],okTop:[0,0,0],okBot:[0,0,0]};
+ function parseCol(s,fb){
+  s=String(s||'').trim();
+  var m=s.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
+  if(m){var h=m[1];if(h.length===3)h=h.charAt(0)+h.charAt(0)+h.charAt(1)+h.charAt(1)+h.charAt(2)+h.charAt(2);return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}
+  m=s.match(/^rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)/i);
+  if(m)return [Math.round(+m[1]),Math.round(+m[2]),Math.round(+m[3])];
+  return fb||null;
+ }
+ function mixc(a,b,k){return [Math.round(a[0]+(b[0]-a[0])*k),Math.round(a[1]+(b[1]-a[1])*k),Math.round(a[2]+(b[2]-a[2])*k)]}
+ function rgb(c){return 'rgb('+c[0]+','+c[1]+','+c[2]+')'}
+ function readTheme(){
+  var cs=getComputedStyle(document.body);
+  var a1=parseCol(cs.getPropertyValue('--acc1'))||[16,185,129],a2=parseCol(cs.getPropertyValue('--acc2'))||[14,122,68],W=[255,255,255];
+  TH.a1=a1;TH.a2=a2;
+  TH.top=mixc(a2,W,.16);TH.bot=a2;
+  TH.okTop=mixc(a1,W,.90);TH.okBot=mixc(a1,W,.76);
+ }
+ function cl(x){return x<0?0:x>1?1:x}
+ function seg(t,a,b){return cl((t-a)/(b-a))}
+ function lerp(a,b,k){return a+(b-a)*k}
+ function eio(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
+ function eo(x){return 1-Math.pow(1-x,4)}
+ function eo5(x){return 1-Math.pow(1-x,5)}
+ function nowS(){return performance.now()/1000}
+ function isReduced(){return !!(reduceQ&&reduceQ.matches)}
+ function buildLabel(){
+  lbl.innerHTML=Array.prototype.map.call(TEXT,function(c){var e=c===' '?'&nbsp;':esc(c);return '<span class="ch"><i>'+e+'</i><i>'+e+'</i></span>'}).join('');
+  CH=Array.prototype.slice.call(lbl.querySelectorAll('.ch'));
+ }
+ function setCode(code){
+  OD=[];st.digits='';
+  var raw=code==null?'':String(code);
+  if(!raw){codeEl.textContent='';return}
+  var digits=raw.replace(/\D/g,'');
+  if(!digits){codeEl.textContent='#'+raw.replace(/^#/,'');return}
+  var tail=digits.slice(-4);st.digits=tail;
+  var prefix=raw.replace(/\d+/g,'').replace(/^#/,'');
+  var html='#'+esc(prefix)+'<span class="ofx-odo">';
+  for(var i=0;i<tail.length;i++){
+   html+='<span>';
+   for(var k=0;k<10;k++)html+='<i style="top:'+(k*LH)+'px">'+k+'</i>';
+   html+='</span>';
+  }
+  html+='</span>';
+  codeEl.innerHTML=html;
+  OD=Array.prototype.slice.call(codeEl.querySelectorAll('.ofx-odo span'));
+ }
+ function renderOdo(roll){
+  for(var i=0;i<OD.length;i++){
+   var target=+st.digits.charAt(i),spins=10*(3-i)+target,v=roll*spins;
+   var its=OD[i].children;
+   for(var k=0;k<its.length;k++){
+    var y=k-(v%10);if(y<-1)y+=10;
+    its[k].style.top=(y*LH)+'px';
+    its[k].style.opacity=(y>-1&&y<1)?'1':'0';
+   }
+  }
+ }
+ function enterOk(){
+  st.mode='ok';st.ok0=nowS();st.pendingAt=0;
+  setCode(st.code);
+  st.WOK=Math.max(WSPIN+120,okEl.offsetWidth||260);
+  btn.setAttribute('aria-label','Заявка '+(st.code||'')+' принята');
+ }
+ function reset(){
+  st.mode='idle';st.pendingAt=0;st.cb=null;st.p=0;st.pt=0;st.s0=0;st.reduced=false;
+  btn.disabled=!!st.off;
+  btn.removeAttribute('aria-busy');
+  btn.setAttribute('aria-label',TEXT);
+  wrap.classList.remove('is-wait');
+  wrap.classList.toggle('is-off',!!st.off);
+ }
+ function begin(){
+  if(st.mode!=='idle'||st.off)return false;
+  readTheme();
+  st.pendingAt=0;st.cb=null;st.code='';st.digits='';
+  st.ht=0;st.pt=0;
+  st.W0=wrap.clientWidth||320;
+  btn.disabled=true;btn.setAttribute('aria-busy','true');btn.setAttribute('aria-label','Отправляем заявку…');
+  wrap.classList.remove('is-off');
+  if(isReduced()){st.mode='busy';st.reduced=true;wrap.classList.add('is-wait');return true}
+  st.reduced=false;st.mode='busy';st.b0=nowS();
+  return true;
+ }
+ function ok(code,cb){
+  if(st.mode!=='busy')return;
+  if(st.reduced||isReduced()){reset();if(cb)cb();return}
+  st.code=code==null?'':String(code);st.cb=cb||null;
+  st.pendingAt=Math.max(nowS(),st.b0+A.minBusy);
+ }
+ function fail(){
+  if(st.mode!=='busy')return;
+  if(st.reduced||isReduced()){reset();return}
+  var now=nowS(),k=now-st.b0;
+  st.s0=eio(cl(k/A.shrink));
+  st.fb0=now;st.mode='fail';st.pendingAt=0;st.cb=null;st.pt=0;st.ht=0;
+  btn.setAttribute('aria-label',TEXT);
+  btn.removeAttribute('aria-busy');
+ }
+ function setDisabled(off,title){
+  st.off=!!off;
+  btn.title=title||'';
+  if(st.mode==='idle'){btn.disabled=st.off;wrap.classList.toggle('is-off',st.off)}
+ }
+ function isBusy(){return st.mode!=='idle'}
+ function render(now){
+  var W=wrap.clientWidth||st.W0||320;
+  var h=st.h,mode=st.mode;
+  var shrink=0,w,L=0,lblVis=1,dotVis=1,dotScale=1,edgeVis=1,lightVis=0,spinOp=0,arcP=0,rot=0,okOp=0,okY=8,chkOff=22,roll=0,pressEff=0;
+  if(mode==='idle'){
+   w=W;lightVis=h;pressEff=st.p;
+  }else if(mode==='busy'){
+   var k=now-st.b0;
+   shrink=eio(seg(k,0,A.shrink));
+   w=lerp(st.W0,WSPIN,shrink);
+   var lo=1-eio(seg(k,0,.34));
+   lblVis=Math.max(0,lo*(1-shrink));
+   dotVis=Math.max(0,1-shrink*1.4);
+   dotScale=Math.max(0,1-shrink);
+   spinOp=eio(seg(k,A.spinIn,A.spinFull));
+   arcP=.86*eo(seg(k,.4,1.7));
+   rot=k*360;
+   pressEff=st.p*(1-shrink);
+   lightVis=h*(1-shrink);
+  }else if(mode==='ok'){
+   var k2=now-st.ok0;
+   var g=eio(seg(k2,0,A.grow));
+   shrink=1;L=g;
+   w=lerp(WSPIN,st.WOK,g);
+   edgeVis=1-g;
+   spinOp=1-eio(seg(k2,0,.22));
+   arcP=.86+.14*eo(seg(k2,0,.25));
+   rot=(now-st.b0)*360;
+   var oi=eio(seg(k2,A.okIn,A.okFull));
+   okOp=oi;okY=(1-oi)*8;
+   chkOff=22*(1-eo(seg(k2,A.checkA,A.checkB)));
+   roll=eo5(seg(k2,A.rollA,A.rollB));
+   lblVis=0;dotVis=0;lightVis=0;pressEff=0;
+  }else{
+   var k3=now-st.fb0;
+   shrink=st.s0*(1-eio(seg(k3,0,A.fail)));
+   w=lerp(st.W0,WSPIN,shrink);
+   var li=eio(seg(k3,.08,.38));
+   lblVis=li;
+   dotVis=Math.max(1-shrink*1.4,li);
+   dotScale=Math.max(0,1-shrink);
+   spinOp=Math.max(0,1-eio(seg(k3,0,.16)));
+   arcP=.86;
+   rot=(now-st.b0)*360;
+  }
+  if(pressEff<0)pressEff=0;
+  btn.style.width=w.toFixed(2)+'px';
+  btn.style.marginLeft=(-w/2).toFixed(2)+'px';
+  btn.style.transform='scale('+(1-.03*pressEff).toFixed(4)+')';
+  var cTop=mixc(TH.top,TH.okTop,L),cBot=mixc(TH.bot,TH.okBot,L),gl=TH.a2;
+  body.style.background='linear-gradient(180deg,'+rgb(cTop)+','+rgb(cBot)+')';
+  body.style.boxShadow='inset 0 1px 0 rgba(255,255,255,'+(.35*(1-L)+.55*L).toFixed(3)+'),inset 0 -1px 0 rgba(0,0,0,'+(.12*(1-L)+.03*L).toFixed(3)+'),0 '+(8-2*L).toFixed(1)+'px '+(24-6*L).toFixed(1)+'px rgba('+gl[0]+','+gl[1]+','+gl[2]+','+(.30*(1-L)+.18*L).toFixed(3)+')';
+  var idleA=(now*40)%360,a=idleA;
+  if(h>0){var d=(((st.ang-idleA+540)%360)+360)%360-180;a=idleA+d*eo(h)}
+  var bright=.22+.5*h+.3*pressEff;
+  edge.style.background='conic-gradient(from '+(a-60).toFixed(1)+'deg at 50% 50%,rgba(255,255,255,.06),rgba(255,255,255,'+bright.toFixed(3)+') 60deg,rgba(255,255,255,.06) 120deg,rgba(255,255,255,.06) 360deg)';
+  edge.style.opacity=edgeVis;
+  light.style.left=st.lx.toFixed(1)+'px';light.style.top=st.ly.toFixed(1)+'px';light.style.opacity=lightVis;
+  if(st.rAt>=0&&!isReduced()){
+   var rk=now-st.rAt;
+   if(rk<.7){var rp=eo(rk/.7);rip.style.left=st.rx.toFixed(1)+'px';rip.style.top=st.ry.toFixed(1)+'px';rip.style.opacity=((1-rp)*.9).toFixed(3);rip.style.transform='scale('+(1+rp*9).toFixed(2)+')'}
+   else{rip.style.opacity=0;st.rAt=-1}
+  }else rip.style.opacity=0;
+  for(var i=0;i<CH.length;i++){
+   var q=eio(cl((h*1.4-i*.024)/.7)),tr='translateY('+(-q*LH).toFixed(2)+'px)',its=CH[i].children;
+   its[0].style.transform=tr;its[1].style.transform=tr;
+  }
+  lbl.style.opacity=lblVis;
+  lbl.style.filter=lblVis<.999?'blur('+((1-lblVis)*6).toFixed(2)+'px)':'none';
+  dot.style.left=(w-DOTR-DOTSZ).toFixed(2)+'px';
+  dot.style.opacity=dotVis;
+  dot.style.transform='scale('+dotScale.toFixed(3)+')';
+  var pass=h<1?h:1,ax=pass<.5?eio(pass*2)*ARROW:-ARROW+eo((pass-.5)*2)*ARROW;
+  arrow.style.transform='translateX('+ax.toFixed(2)+'px)';
+  spin.style.opacity=spinOp;
+  spin.style.transform='rotate('+rot.toFixed(1)+'deg)';
+  arc.style.strokeDashoffset=(100.5*(1-arcP)).toFixed(2);
+  okEl.style.opacity=okOp;
+  okEl.style.transform='translateY('+okY.toFixed(2)+'px)';
+  check.style.strokeDashoffset=chkOff.toFixed(2);
+  if(mode==='ok'&&OD.length)renderOdo(roll);
+ }
+ function frame(ms){
+  var now=ms/1000,dt=lastFrame?Math.min(.05,now-lastFrame):.016;lastFrame=now;
+  if(st.mode==='busy'&&st.pendingAt&&now>=st.pendingAt)enterOk();
+  if(st.mode==='ok'&&now-st.ok0>=A.hold){var cb=st.cb;st.cb=null;reset();if(cb)cb()}
+  if(st.mode==='fail'&&now-st.fb0>=A.fail)reset();
+  var reduce=isReduced();
+  if(st.mode!=='idle'||btn.disabled)st.ht=0;
+  st.h+=(st.ht-st.h)*(reduce?1:1-Math.exp(-7*dt));
+  st.p+=(st.pt-st.p)*(reduce?1:1-Math.exp(-18*dt));
+  render(now);
+  requestAnimationFrame(frame);
+ }
+ window.addEventListener('pointermove',function(e){
+  if(e.pointerType==='touch')return;
+  if(st.mode!=='idle'||st.off||btn.disabled){st.ht=0;return}
+  var r=btn.getBoundingClientRect();
+  if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom){
+   st.ht=1;st.ang=Math.atan2(e.clientY-(r.top+r.height/2),e.clientX-(r.left+r.width/2))*180/Math.PI+90;
+   st.lx=e.clientX-r.left;st.ly=e.clientY-r.top;
+  }else st.ht=0;
+ },{passive:true});
+ document.addEventListener('pointerleave',function(){st.ht=0});
+ window.addEventListener('blur',function(){st.ht=0;st.pt=0});
+ btn.addEventListener('pointerdown',function(e){
+  if(st.mode!=='idle'||btn.disabled)return;
+  if(e.pointerType==='touch')st.ht=0;
+  st.pt=1;
+  var r=btn.getBoundingClientRect();
+  st.rx=e.clientX-r.left;st.ry=e.clientY-r.top;st.rAt=nowS();
+ });
+ window.addEventListener('pointerup',function(){st.pt=0});
+ window.addEventListener('pointercancel',function(){st.pt=0});
+ btn.addEventListener('focus',function(){
+  var fv=false;try{fv=btn.matches(':focus-visible')}catch(e){}
+  if(fv&&st.mode==='idle'&&!btn.disabled&&!st.off){st.ht=1;st.lx=btn.offsetWidth*0.5;st.ly=28;st.ang=0}
+ });
+ btn.addEventListener('blur',function(){st.ht=0});
+ readTheme();
+ buildLabel();
+ requestAnimationFrame(frame);
+ return {begin:begin,ok:ok,fail:fail,reset:reset,setDisabled:setDisabled,isBusy:isBusy};
+})();
 function submitOrder(e){e.preventDefault();
+ if(OrderFX&&OrderFX.isBusy())return;
  if(!state.cart.length){toast('Смета пуста — добавьте предмет');return}
  if(state.photosBusy>0){toast('Фото ещё обрабатываются — подождите секунду');return}
  var pre=computeQuote({lines:state.cart.map(payloadLine),urgent:state.urgent,outOfTown:state.outTown},state.biz);
@@ -1144,20 +1438,31 @@ function submitOrder(e){e.preventDefault();
  if(pre.hasPhoto&&!state.photos.length){$('#ePhotos').classList.add('show');toast('Для предмета «Другое» прикрепите хотя бы одно фото');var pb=$('#photoBtn');if(pb)pb.scrollIntoView({behavior:'smooth',block:'center'});return}
  $('#ePhotos').classList.remove('show');
  var payload={customer:{name:$('#fName').value.trim(),phone:$('#fPhone').value.trim(),addr:$('#fAddr').value.trim(),note:$('#fNote').value.trim()},website:(($('#fWebsite')||{}).value||'').trim(),urgent:state.urgent,outOfTown:state.outTown,lines:state.cart.map(payloadLine)};
- var btn=$('#orderForm').querySelector('button[type=submit]');if(btn){btn.disabled=true;btn.style.opacity='.6'}
+ if(OrderFX){if(!OrderFX.begin())return}
+ else{var fb=$('#orderForm').querySelector('button[type=submit]');if(fb){fb.disabled=true;fb.style.opacity='.6'}}
  apiCreateOrder(payload).then(function(res){
-  if(btn){btn.disabled=false;btn.style.opacity=''}
-  if(!res.ok){var errs=res.errors&&res.errors.length?res.errors:['Не удалось отправить заявку'];
+  if(!res.ok){
+   if(OrderFX)OrderFX.fail();
+   else{var fb2=$('#orderForm').querySelector('button[type=submit]');if(fb2){fb2.disabled=false;fb2.style.opacity=''}}
+   var errs=res.errors&&res.errors.length?res.errors:['Не удалось отправить заявку'];
    var nameErr=errs.some(function(x){return /имя/i.test(x)}),phoneErr=errs.some(function(x){return /телефон/i.test(x)});
    $('#eName').classList.toggle('show',nameErr);$('#ePhone').classList.toggle('show',phoneErr);
    if(errs.some(function(x){return /фото/i.test(x)}))$('#ePhotos').classList.add('show');
    toast(errs[0]);return}
-  var o=res.order;state.orders.unshift(o);state.lastOrder=o;state.cart=[];state.photos=[];renderAll();renderPhotos();
-  $('#ordId').textContent=o.id;$('#ordText').textContent=o.text;$('#orderForm').style.display='none';$('#success').classList.add('show');
-  var ow=$('#otherWarn');
-  if(ow){if(pre.hasPhoto){ow.innerHTML='<b>Вы добавили предмет «Другое».</b> Мастер подтвердит его стоимость по прикреплённому фото и свяжется с вами.';ow.classList.add('show')}else{ow.classList.remove('show')}}
-  if(AU3)AU3.burst();toast('Заявка '+o.id+' принята (демо)')
- }).catch(function(){if(btn){btn.disabled=false;btn.style.opacity=''}toast('Ошибка соединения — проверьте интернет и попробуйте ещё раз');})}
+  var o=res.order;
+  var finish=function(){
+   state.orders.unshift(o);state.lastOrder=o;state.cart=[];state.photos=[];renderAll();renderPhotos();
+   $('#ordId').textContent=o.id;$('#ordText').textContent=o.text;$('#orderForm').style.display='none';$('#success').classList.add('show');
+   var ow=$('#otherWarn');
+   if(ow){if(pre.hasPhoto){ow.innerHTML='<b>Вы добавили предмет «Другое».</b> Мастер подтвердит его стоимость по прикреплённому фото и свяжется с вами.';ow.classList.add('show')}else{ow.classList.remove('show')}}
+   if(AU3)AU3.burst();toast('Заявка '+o.id+' принята (демо)');
+  };
+  if(OrderFX)OrderFX.ok(o.id,finish);else finish();
+ }).catch(function(){
+  if(OrderFX)OrderFX.fail();
+  else{var fb3=$('#orderForm').querySelector('button[type=submit]');if(fb3){fb3.disabled=false;fb3.style.opacity=''}}
+  toast('Ошибка соединения — проверьте интернет и попробуйте ещё раз');
+ })}
 /* ---------- theme ---------- */
 function syncStudioUI(){document.body.setAttribute('data-theme',state.studio.theme);renderContacts()}
 /* ---------- add current ---------- */
@@ -1201,7 +1506,7 @@ else if(a==='tg-order'){if(state.lastOrder){copyText(state.lastOrder.text,'Те�
 else if(a==='vk-order'){if(state.lastOrder){copyText(state.lastOrder.text,'Текст сметы скопирован — вставьте в чат',t);window.open('https://vk.ru/'+state.biz.vk,'_blank')}}
 else if(a==='max-order'){if(state.lastOrder&&state.biz.max){copyText(state.lastOrder.text,'Текст сметы скопирован — вставьте в чат',t);window.open(state.biz.max,'_blank')}}
 else if(a==='txt-order'){if(state.lastOrder){var b=new Blob([state.lastOrder.text],{type:'text/plain;charset=utf-8'});var u=URL.createObjectURL(b);var l=document.createElement('a');l.href=u;l.download=state.lastOrder.id+'.txt';l.click();setTimeout(function(){URL.revokeObjectURL(u)},800);toast('Смета скачана')}}
-else if(a==='new-order'){$('#success').classList.remove('show');var oww=$('#otherWarn');if(oww)oww.classList.remove('show');$('#orderForm').style.display='grid';$('#orderForm').reset();restoreForm();state.cart=[];state.urgent=false;state.outTown=false;state.side2=false;state.qty=1;state.other={desc:''};state.cur='sofa';state.variant='sofa3';state.fabric='fabric';state.complex='std';state.carpetPreset='2x3';state.carpetW=2;state.carpetL=3;state.pile='short';$('#urgent').checked=false;var ot=$('#outTown');if(ot)ot.checked=false;state.photos=[];state.photosBusy=0;renderPhotos();$('#ePhotos')&&$('#ePhotos').classList.remove('show');renderAll();if(AU3){AU3.show();AU3.setFabric(state.fabric);AU3.setComplex(state.complex);}}
+else if(a==='new-order'){$('#success').classList.remove('show');var oww=$('#otherWarn');if(oww)oww.classList.remove('show');$('#orderForm').style.display='grid';if(OrderFX)OrderFX.reset();$('#orderForm').reset();restoreForm();state.cart=[];state.urgent=false;state.outTown=false;state.side2=false;state.qty=1;state.other={desc:''};state.cur='sofa';state.variant='sofa3';state.fabric='fabric';state.complex='std';state.carpetPreset='2x3';state.carpetW=2;state.carpetL=3;state.pile='short';$('#urgent').checked=false;var ot=$('#outTown');if(ot)ot.checked=false;state.photos=[];state.photosBusy=0;renderPhotos();$('#ePhotos')&&$('#ePhotos').classList.remove('show');renderAll();if(AU3){AU3.show();AU3.setFabric(state.fabric);AU3.setComplex(state.complex);}}
 });
 function copyText(txt,msg,btn){
  var finished=false;
