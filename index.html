@@ -523,7 +523,7 @@ body.has-cart .mbar{display:flex}
  background:linear-gradient(180deg,color-mix(in srgb,var(--acc2) 78%,#fff),var(--acc2));box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 16px color-mix(in srgb,var(--acc2) 40%,transparent)}
 .mbar button{transition:transform var(--dur-fast) var(--ease-out)}
 .mbar button:active{transform:scale(.96)}
-body.typing .mbar{display:none!important}
+body.typing .mbar{opacity:0;transform:translateY(14px);pointer-events:none}
 body.has-cart .toasts{bottom:88px}
 }
 /* ================= FALLBACKS ================= */
@@ -1574,7 +1574,7 @@ function layoutStage(){
 layoutStage();
 if(mobMQ.addEventListener)mobMQ.addEventListener('change',layoutStage);else if(mobMQ.addListener)mobMQ.addListener(layoutStage);
 /* при вводе текста/поиске на телефоне сцена не занимает экран */
-function isField(el){return !!(el&&el.matches&&el.matches('#config input,#config textarea,#config select'))}
+function isField(el){if(!el||!el.matches)return false;if(el.matches('#config textarea,#config select'))return true;if(!el.matches('#config input'))return false;var t=String(el.type||'text').toLowerCase();return ['checkbox','radio','file','button','submit','reset','range','color','hidden'].indexOf(t)<0}
 document.addEventListener('focusin',function(e){if(mobMQ.matches&&isField(e.target))document.body.classList.add('typing')});
 document.addEventListener('focusout',function(e){if(isField(e.target))document.body.classList.remove('typing')});
 /* nav + reveal + parallax */
