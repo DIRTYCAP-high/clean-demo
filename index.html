@@ -205,15 +205,18 @@ select{-webkit-appearance:none;appearance:none;padding-right:34px;cursor:pointer
 background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238e8e93' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E");
 background-repeat:no-repeat;background-position:right 11px center;background-size:15px}
 select option{background:var(--bg1);color:var(--ink)}
-.switchrow{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;font-weight:600;color:var(--ink)}
-.switch{position:relative;width:48px;height:29px;flex:none}
-.switch input{position:absolute;opacity:0;inset:0;cursor:pointer;z-index:2}
-.switch i{position:absolute;inset:0;border-radius:999px;background:var(--field-hover);box-shadow:inset 0 0 0 1px var(--line);transition:background-color .3s var(--ease)}
-.switch i::after{content:"";position:absolute;top:2px;left:2px;width:25px;height:25px;border-radius:50%;background:#fff;
-box-shadow:0 3px 8px rgba(0,0,0,.15),0 1px 1px rgba(0,0,0,.16);transition:transform 180ms var(--ease-out)}
-.switch input:checked + i{background:var(--ok);box-shadow:inset 0 0 0 1px transparent}
-.switch input:checked + i::after{transform:translateX(19px)}
-.switch input:focus-visible + i{outline:2px solid var(--acc2);outline-offset:2px}
+.switchrow{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13.5px;font-weight:600;color:var(--ink)}
+.switch{position:relative;width:32px;height:32px;flex:none}
+.switch input{position:absolute;left:-6px;top:-6px;width:44px;height:44px;margin:0;opacity:0;cursor:pointer;z-index:2;-webkit-tap-highlight-color:transparent}
+.switch i{position:absolute;inset:0;display:block;border-radius:50%;background:var(--field);box-shadow:inset 0 0 0 1.5px var(--line2),var(--hi);
+transition:background-color .2s var(--ease-out),box-shadow .2s var(--ease-out),transform .14s var(--ease-out)}
+.switch i::after{content:"";position:absolute;left:50%;top:47%;width:7px;height:12px;border-right:2.4px solid #fff;border-bottom:2.4px solid #fff;
+transform:translate(-50%,-55%) rotate(45deg) scale(.45);opacity:0;transition:opacity .14s var(--ease-out),transform .2s var(--spring)}
+.switch input:checked + i{background:linear-gradient(180deg,color-mix(in srgb,var(--acc1) 82%,#fff),var(--acc2));
+box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -1px 0 rgba(0,0,0,.08),0 4px 12px color-mix(in srgb,var(--acc2) 38%,transparent)}
+.switch input:checked + i::after{opacity:1;transform:translate(-50%,-55%) rotate(45deg) scale(1)}
+.switch input:active + i{transform:scale(.94)}
+.switch input:focus-visible + i{outline:2px solid var(--acc2);outline-offset:3px}
 .sbtn{display:inline-flex;justify-content:center;align-items:center;gap:7px;padding:10px 12px;border-radius:var(--r-sm);border:1px solid var(--edge-soft);
 background:var(--field);color:var(--tint-ink);font-size:13px;font-weight:600;box-shadow:var(--hi);
 transition:transform var(--dur-fast) var(--ease-out),background-color .2s var(--ease-out),box-shadow var(--dur-ui) var(--ease-out)}
@@ -549,7 +552,7 @@ body.has-cart .toasts{bottom:88px}
 @starting-style{.mbar{opacity:0;transform:none}}
 .iconbtn:hover,.cta:hover,.sbtn:hover,.item:hover,.item:active,.item .quick:hover,.addbtn:hover,.step:hover,
 .iconbtn:active,.cta:active,.sbtn:active,.fchip:active,.stepper button:active,.addbtn:active,.mini:active,.photo-btn:active{transform:none}
-.switch i::after{transition:none}
+.switch i,.switch i::after{transition:none}
 html{scroll-behavior:auto}
 }
 </style>
