@@ -271,6 +271,14 @@ display:grid;place-items:center;transition:background-color .2s,color .2s,transf
 .opts{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
 .optrow{margin-bottom:14px}
 .optrow .t{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+/* ---------- Допы к предмету ---------- */
+.extrasbox{margin-top:2px;padding:2px 12px;border-radius:16px;border:1px solid var(--edge-soft);background:var(--tile);box-shadow:var(--hi)}
+.exrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:13px;font-weight:600;color:var(--ink);line-height:1.25;user-select:none;-webkit-user-select:none}
+.exrow:last-child{border-bottom:none}
+.exrow>span:first-child{min-width:0}
+.exrow small{display:block;font-size:11px;font-weight:600;color:var(--muted);margin-top:2px}
+.exrow .switch{width:28px;height:28px;flex:none}
+.exrow .switch input{left:-8px;top:-8px;width:44px;height:44px}
 .unitline{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:16px 0;flex-wrap:wrap}
 .unitline .u{font-family:var(--font-d);font-size:28px;font-weight:700;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
 .stepper{display:inline-flex;align-items:center;gap:2px;padding:3px;border:1px solid var(--edge-soft);border-radius:999px;background:var(--field);box-shadow:var(--hi)}
@@ -337,6 +345,7 @@ transition:border-color .2s,box-shadow .25s,opacity .2s,transform .25s var(--eas
 .cinfo{flex:1;min-width:0}
 .cinfo b{font-size:13.5px;font-weight:600;display:block}
 .cinfo span{font-size:11.5px;color:var(--muted);font-weight:500;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cinfo .cinfo-ex{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.35;margin-top:3px}
 .cline{font-family:var(--font-d);font-size:13.5px;font-weight:600;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
 .cbtns{display:flex;gap:4px}
 .mini{width:26px;height:26px;border-radius:50%;border:none;background:var(--field);color:var(--muted);display:grid;place-items:center;
@@ -725,22 +734,42 @@ html{scroll-behavior:auto}
   "tg": "Telegram",
   "vk": "Ваша страница в Вконтакте",
   "max": "Ваша страница в MAX",
+  "ownerName": "",
+  "ownerPhone": "",
   "prices": {
     "sofa2": 2900,
     "sofa3": 3600,
+    "sofa4": 4700,
+    "sofa5": 5800,
     "sofaCorner": 4600,
+    "sofaCorner3": 5900,
+    "sofaModular": 1900,
     "armchair": 1800,
+    "armchairBig": 3000,
     "recliner": 2400,
+    "armchairBed": 4200,
     "chairSeat": 700,
     "chairBack": 1100,
-    "mattress1": 2200,
-    "mattress2": 2900,
+    "officeStool": 1800,
+    "officeChair": 2600,
+    "directorChair": 6500,
+    "mattress90": 2200,
+    "mattress120": 2500,
+    "mattress140": 2700,
+    "mattress160": 2900,
+    "mattress180": 3300,
+    "mattress200": 3600,
+    "mattress220": 4000,
     "bed1": 2400,
     "bed2": 3200,
+    "bedHeadboard": 3800,
+    "bedBase": 2200,
     "carpet": 350,
-    "pouf": 900
+    "pouf": 900,
+    "poufSmall": 600
   },
   "fabric": {
+    "unknown": 1,
     "fabric": 1,
     "leather": 1.25,
     "suede": 1.4
@@ -749,6 +778,12 @@ html{scroll-behavior:auto}
     "short": 1,
     "wool": 1.25,
     "shaggy": 1.45
+  },
+  "extras": {
+    "odor": { "pct": 10, "fixed": 0 },
+    "stain": { "pct": 10, "fixed": 0 },
+    "hair": { "pct": 10, "fixed": 0 },
+    "urine": { "pct": 10, "fixed": 0 }
   },
   "soilPct": 35,
   "secondSidePct": 50,
@@ -803,35 +838,51 @@ var CATALOG=[
  variants:[
   {id:'sofa2',name:'2 места',size:'до 180 см',time:'1,5–2 ч',dry:'4–5 ч'},
   {id:'sofa3',name:'3 места',size:'до 240 см',time:'2–3 ч',dry:'5–6 ч'},
-  {id:'sofaCorner',name:'Угловой',size:'до 300 см',time:'3–4 ч',dry:'6–8 ч'}
+  {id:'sofa4',name:'4 места',size:'до 300 см',time:'2,5–3,5 ч',dry:'6–7 ч'},
+  {id:'sofa5',name:'5 мест',size:'до 360 см',time:'3–4 ч',dry:'6–8 ч'},
+  {id:'sofaCorner',name:'Угловой 2+угол',size:'до 300 см',time:'3–4 ч',dry:'6–8 ч'},
+  {id:'sofaCorner3',name:'Угловой 3+угол',size:'до 360 см',time:'3,5–4,5 ч',dry:'7–9 ч'},
+  {id:'sofaModular',name:'Модульный',size:'1 модуль · до 100 см',time:'1–1,5 ч',dry:'4–5 ч'}
  ]},
 {id:'armchair',name:'Кресло',icon:'armchair',cat:'soft',pop:86,defVariant:'armchair',
- desc:'Кресло любой формы: классическое, крылья, мешок. Бережная чистка без деформации наполнителя.',
+ desc:'Кресло любой формы: обычное, большое, реклайнер или кресло-кровать. Бережная чистка без деформации наполнителя.',
  list:['Чистка всех поверхностей','Вывод пятен от напитков','Сушка турбиной','Проверка на линьку'],
  variants:[
   {id:'armchair',name:'Обычное',size:'до 110 см',time:'1–1,5 ч',dry:'4–5 ч'},
-  {id:'recliner',name:'Реклайнер',size:'до 130 см',time:'1,5–2 ч',dry:'5–6 ч'}
+  {id:'armchairBig',name:'Большое',size:'до 130 см',time:'1,5–2 ч',dry:'5–6 ч'},
+  {id:'recliner',name:'Реклайнер',size:'до 130 см',time:'1,5–2 ч',dry:'5–6 ч'},
+  {id:'armchairBed',name:'Кресло-кровать',size:'до 150 см',time:'2–3 ч',dry:'6–7 ч'}
  ]},
 {id:'chair',name:'Стул',icon:'chair',cat:'soft',pop:74,defVariant:'chairSeat',
- desc:'Стулья с мягкой обивкой: чистим только сиденье или сиденье со спинкой. Комплекты от 4 штук — просто добавьте количество.',
- list:['Сиденье или сиденье со спинкой','Каркас протирается','Количество задаётся в смете','Аккуратно с деревом'],
+ desc:'Стулья с мягкой обивкой: кухонные, офисные стулья и кресла, кресло директора. Чистим сиденье, спинку или всё изделие.',
+ list:['Сиденье, спинка или всё изделие','Каркас протирается','Количество задаётся в смете','Аккуратно с деревом'],
  variants:[
   {id:'chairSeat',name:'Только сиденье',size:'стандарт',time:'20–30 мин',dry:'2–3 ч'},
-  {id:'chairBack',name:'Сиденье со спинкой',size:'стандарт',time:'30–40 мин',dry:'3–4 ч'}
+  {id:'chairBack',name:'Сиденье со спинкой',size:'стандарт',time:'30–40 мин',dry:'3–4 ч'},
+  {id:'officeStool',name:'Офисный стул',size:'стандарт',time:'25–35 мин',dry:'2–3 ч'},
+  {id:'officeChair',name:'Офисное кресло',size:'стандарт',time:'30–45 мин',dry:'3–4 ч'},
+  {id:'directorChair',name:'Кресло директора',size:'стандарт',time:'40–60 мин',dry:'3–5 ч'}
  ]},
-{id:'mattress',name:'Матрас',icon:'mattress',cat:'sleep',pop:91,defVariant:'mattress2',
+{id:'mattress',name:'Матрас',icon:'mattress',cat:'sleep',pop:91,defVariant:'mattress160',
  desc:'Глубокая чистка, удаление пылевых клещей и запахов, антибактериальная обработка. Вторую сторону можно добавить отдельно.',
  list:['Одна сторона включена','Вторая сторона — по желанию','Антибактериальная обработка','Безопасно для детей'],
  variants:[
-  {id:'mattress1',name:'Односпальный',size:'90–120 см',time:'1,5–2 ч',dry:'5–6 ч'},
-  {id:'mattress2',name:'Двуспальный',size:'140–200 см',time:'2–3 ч',dry:'6–7 ч'}
+  {id:'mattress90',name:'90×200',size:'90×200 см',time:'1–1,5 ч',dry:'4–5 ч'},
+  {id:'mattress120',name:'120×200',size:'120×200 см',time:'1,5–2 ч',dry:'5–6 ч'},
+  {id:'mattress140',name:'140×200',size:'140×200 см',time:'1,5–2 ч',dry:'5–6 ч'},
+  {id:'mattress160',name:'160×200',size:'160×200 см',time:'2–2,5 ч',dry:'6–7 ч'},
+  {id:'mattress180',name:'180×200',size:'180×200 см',time:'2–2,5 ч',dry:'6–7 ч'},
+  {id:'mattress200',name:'200×200',size:'200×200 см',time:'2–3 ч',dry:'6–7 ч'},
+  {id:'mattress220',name:'220×200',size:'220×200 см',time:'2–3 ч',dry:'6–8 ч'}
  ]},
 {id:'bed',name:'Кровать',icon:'bed',cat:'soft',pop:88,defVariant:'bed2',
- desc:'Мягкая кровать: обивка, изголовье, матрас и подушки. Полная экстракторная чистка с выводом пятен и нейтрализацией запахов.',
+ desc:'Мягкая кровать: обивка, изголовье, основание, матрас и подушки. Полная экстракторная чистка с выводом пятен и нейтрализацией запахов.',
  list:['Обивка, изголовье и матрас','Пятновыводка включена','Обработка швов и складок','Защита ткани по желанию'],
  variants:[
   {id:'bed1',name:'Односпальная',size:'90–120 см',time:'2–2,5 ч',dry:'5–6 ч'},
-  {id:'bed2',name:'Двуспальная',size:'140–200 см',time:'2,5–3,5 ч',dry:'6–8 ч'}
+  {id:'bed2',name:'Двуспальная',size:'140–200 см',time:'2,5–3,5 ч',dry:'6–8 ч'},
+  {id:'bedHeadboard',name:'Изголовье',size:'любой размер',time:'1–1,5 ч',dry:'4–5 ч'},
+  {id:'bedBase',name:'Основание',size:'любой размер',time:'1,5–2 ч',dry:'5–6 ч'}
  ]},
 {id:'carpet',name:'Ковёр',icon:'carpet',cat:'textile',pop:80,defVariant:'carpet',
  desc:'Ковры и ковролин: промывка ворса, вывод пятен, восстановление цвета и мягкости.',
@@ -843,17 +894,33 @@ var CATALOG=[
  desc:'Пуфы, банкетки и подушки диванов: чистка формы без потери упругости.',
  list:['Чистка формы','Вывод пятен','Сохранение упругости','Быстрая сушка'],
  variants:[
-  {id:'pouf',name:'Стандартный',size:'до 80 см',time:'30–40 мин',dry:'3–4 ч'}
+  {id:'pouf',name:'Пуфик 80×80',size:'80×80 см',time:'30–40 мин',dry:'3–4 ч'},
+  {id:'poufSmall',name:'Пуфик 40×40',size:'40×40 см',time:'20–30 мин',dry:'2–3 ч'}
  ]},
 {id:'other',name:'Другое',icon:'spark',cat:'other',pop:40,photo:true,defVariant:null,
  desc:'Свой предмет: кровать, изголовье, автомобильное сиденье и т. п. Опишите предмет — фото пришлёте в чат, мастер подтвердит цену.',
  list:['Любой предмет с обивкой','Цена после просмотра фото','Фото обязательно','Оплата после согласования'],
  variants:[]}
 ];
-var FABRICS=[{id:'fabric',n:'Ткань'},{id:'leather',n:'Кожа'},{id:'suede',n:'Замша / велюр'}];
+var FABRICS=[{id:'fabric',n:'Ткань'},{id:'leather',n:'Кожа'},{id:'suede',n:'Замша / велюр'},{id:'unknown',n:'Не знаю'}];
 var COMPLEX=[{id:'std',n:'Стандарт'},{id:'hard',n:'Сильные загрязнения'}];
 var CARPET_PILES=[{id:'short',n:'Короткий ворс / ковролин'},{id:'wool',n:'Шерсть / средний ворс'},{id:'shaggy',n:'Длинный ворс (шегги)'}];
 var CARPET_SIZES=[{id:'1.5x2',w:1.5,l:2},{id:'2x3',w:2,l:3},{id:'2.5x3.5',w:2.5,l:3.5},{id:'3x4',w:3,l:4}];
+/* Допы к предмету: по умолчанию каждый добавляет 10% к цене предмета.
+   Если в настройках у допа задана фиксированная сумма больше нуля, она заменяет процент. */
+var EXTRAS=[
+ {id:'odor',n:'Удаление запаха'},
+ {id:'stain',n:'Удаление пятен'},
+ {id:'hair',n:'Удаление шерсти животных'},
+ {id:'urine',n:'Нейтрализация мочи'}
+];
+function extraById(id){for(var i=0;i<EXTRAS.length;i++)if(EXTRAS[i].id===id)return EXTRAS[i];return null}
+function extraCfg(id,biz){var e=biz&&biz.extras&&biz.extras[id];var pct=e&&isFinite(Number(e.pct))?Number(e.pct):10;var fixed=e&&isFinite(Number(e.fixed))?Number(e.fixed):0;if(pct<0)pct=10;if(fixed<0)fixed=0;return {pct:pct,fixed:fixed}}
+function normalizeExtras(list){var out=[];(Array.isArray(list)?list:[]).forEach(function(raw){var id=String(raw||'');if(extraById(id)&&out.indexOf(id)<0)out.push(id)});return out}
+function extraNames(ids){var out=[];normalizeExtras(ids).forEach(function(id){var e=extraById(id);if(e)out.push(e.n)});return out}
+function applyExtras(unit,ids,biz){var list=normalizeExtras(ids);var base=Number(unit)||0;if(!list.length)return base;var pct=0,fixed=0;list.forEach(function(id){var e=extraCfg(id,biz||state.biz);if(e.fixed>0)fixed+=e.fixed;else pct+=e.pct});if(!pct&&!fixed)return base;return Math.round((round10(base*(1+pct/100))+fixed)*100)/100}
+function selectedExtras(){var out=[];EXTRAS.forEach(function(e){if(state.extras&&state.extras[e.id])out.push(e.id)});return out}
+function extrasBlock(){var html='<div class="optrow"><div class="t">Дополнительные услуги</div><div class="extrasbox">';EXTRAS.forEach(function(ex){var on=!!(state.extras&&state.extras[ex.id]);html+='<label class="exrow"><span>'+esc(ex.n)+'</span><span class="switch"><input type="checkbox" data-extra="'+ex.id+'"'+(on?' checked':'')+' aria-label="'+esc(ex.n)+'"><i></i></span></label>'});return html+'</div></div>'}
 function pileName(id){for(var i=0;i<CARPET_PILES.length;i++)if(CARPET_PILES[i].id===id)return CARPET_PILES[i].n;return 'Короткий ворс / ковролин'}
 function meters(n){return String(Number(n.toFixed(2))).replace('.',',')}
 function carpetSizeText(w,l){return meters(w)+' × '+meters(l)+' м · '+meters(w*l)+' м²'}
@@ -1066,6 +1133,8 @@ function applyPalette(){
  var id=paletteId(),pal=PALETTES[id];
  document.body.setAttribute('data-palette',id);
  if(BGSimplex&&BGSimplex.ready)BGSimplex.setPalette(id);
+ /* Кнопка «Отправить заявку» читает актуальные цвета темы (--acc1 / --acc2) заново при смене палитры. */
+ if(typeof OrderFX!=='undefined'&&OrderFX&&OrderFX.refreshTheme)OrderFX.refreshTheme();
  var th=THEMES.deep;th.ring=pal.ring;th.rim=pal.rim;th.part=pal.part;
  var fl=document.querySelector('link[rel="icon"]');
  if(fl)fl.href='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="'+pal.hex+'"/><path d="M16 6l2.6 7.4L26 16l-7.4 2.6L16 26l-2.6-7.4L6 16l7.4-2.6z" fill="#ffffff"/></svg>');
@@ -1074,7 +1143,7 @@ var state={
  items:CATALOG, biz:JSON.parse(JSON.stringify(BIZ)),
  studio:JSON.parse(JSON.stringify(DEF_STUDIO)),
  cart:[], orders:[],
- cur:'sofa', variant:'sofa3', fabric:'fabric', complex:'std', side2:false,
+ cur:'sofa', variant:'sofa3', fabric:'unknown', complex:'std', side2:false, extras:{},
  carpetPreset:'2x3', carpetW:2, carpetL:3, pile:'short',
  qty:1, cat:'all', q:'', sort:'pop', urgent:false, outTown:false,
  other:{desc:''}, lastOrder:null, totalLabel:'0 ₽',
@@ -1084,17 +1153,19 @@ function item(id){for(var i=0;i<state.items.length;i++)if(state.items[i].id===id
 function variant(id,vid){var it=item(id);if(!it)return null;for(var i=0;i<it.variants.length;i++)if(it.variants[i].id===vid)return it.variants[i];return null}
 function minPrice(it){if(!it||it.photo)return Infinity;var m=Infinity;it.variants.forEach(function(v){var p=state.biz.prices[v.id];if(p&&p<m)m=p});return m===Infinity?0:m}
 function round10(n){return Math.round(n/10)*10}
-/* Единая формула цены: база варианта → ткань → % сильных загрязнений → % второй стороны → округление до 10 ₽. */
-function unitPrice(base,fab,hard,s2,biz){
+/* Единая формула цены: база варианта → ткань → % сильных загрязнений → % второй стороны → округление до 10 ₽ → допы (процент или фикс). */
+function unitPrice(base,fab,hard,s2,biz,extras){
  var soil=hard?Number(biz.soilPct||0):0;
  var side=s2?Number(biz.secondSidePct||0):0;
- return round10(Number(base||0)*(biz.fabric[fab]||1)*(1+soil/100)*(1+side/100));
+ var unit=round10(Number(base||0)*(biz.fabric[fab]||1)*(1+soil/100)*(1+side/100));
+ return applyExtras(unit,extras,biz);
 }
 function validCarpetSize(w,l){return isFinite(w)&&isFinite(l)&&w>=0.3&&l>=0.3&&w<=20&&l<=20&&w*l<=200}
-function carpetPrice(w,l,pile,hard,biz){
+function carpetPrice(w,l,pile,hard,biz,extras){
  var coeff=biz.carpetPile&&Number(biz.carpetPile[pile])>0?Number(biz.carpetPile[pile]):({short:1,wool:1.25,shaggy:1.45}[pile]||1);
  var soil=hard?Number(biz.soilPct||0):0;
- return round10(Number(biz.prices.carpet||0)*w*l*coeff*(1+soil/100));
+ var unit=round10(Number(biz.prices.carpet||0)*w*l*coeff*(1+soil/100));
+ return applyExtras(unit,extras,biz);
 }
 function fabName(f){for(var i=0;i<FABRICS.length;i++)if(FABRICS[i].id===f)return FABRICS[i].n;return f}
 function cxName(c){for(var i=0;i<COMPLEX.length;i++)if(COMPLEX[i].id===c)return COMPLEX[i].n;return c}
@@ -1106,23 +1177,25 @@ function calcLine(line,biz){
  var it=item(line&&line.id);
  if(!it)return {ok:false,error:'Неизвестный предмет'};
  if(it.photo)return {ok:true,known:false,unit:null,sum:null,item:it,variant:null};
+ var ex=normalizeExtras(line.ex);
  if(it.id==='carpet'){
   var cw=Number(line.w),cl=Number(line.l),cp=line.p||'short';
   if(!validCarpetSize(cw,cl))return {ok:false,error:'Укажите размеры ковра от 0,3 до 20 м (площадь до 200 м²)'};
   if(CARPET_PILES.every(function(p){return p.id!==cp}))return {ok:false,error:'Неизвестный тип ворса'};
   if(!(Number(biz.prices.carpet)>0))return {ok:false,error:'Для ковра не задана цена за 1 м²'};
-  var ccx=(line.c==='hard'||line.c==='stain')?'hard':'std',cu=carpetPrice(cw,cl,cp,ccx==='hard',biz);
-  return {ok:true,known:true,unit:cu,sum:cu*line.q,item:it,variant:null,carpet:true};
+  var ccx=(line.c==='hard'||line.c==='stain')?'hard':'std',cu=carpetPrice(cw,cl,cp,ccx==='hard',biz,ex);
+  return {ok:true,known:true,unit:cu,sum:cu*line.q,item:it,variant:null,carpet:true,extras:ex};
  }
  var v=variant(it.id,line.v);
  if(!v)return {ok:false,error:'«'+it.name+'»: выберите вариант'};
- if(FABRICS.every(function(f){return f.id!==line.f}))return {ok:false,error:'Неизвестная ткань'};
+ var fab=line.f||'unknown';
+ if(FABRICS.every(function(f){return f.id!==fab}))return {ok:false,error:'Неизвестная ткань'};
  var cx=(line.c==='hard'||line.c==='stain')?'hard':'std';
  if(line.s2&&it.id!=='mattress')return {ok:false,error:'Вторая сторона доступна только для матраса'};
  var base=Number(biz.prices[v.id]||0);
  if(!(base>0))return {ok:false,error:'Для варианта не задана цена в прайсе'};
- var u=unitPrice(base,line.f,cx==='hard',!!line.s2,biz);
- return {ok:true,known:true,unit:u,sum:u*line.q,item:it,variant:v};
+ var u=unitPrice(base,fab,cx==='hard',!!line.s2,biz,ex);
+ return {ok:true,known:true,unit:u,sum:u*line.q,item:it,variant:v,extras:ex};
 }
 /* ================= СЕРВЕРНЫЙ РАСЧЁТ =================
    В боевой версии этот блок живёт на сервере. Он принимает только выбор
@@ -1144,28 +1217,29 @@ function computeQuote(payload,biz){
    lines.push({itemId:it.id,name:it.name,qty:qty,known:false,unit:null,sum:null,desc:desc,sub:'По фото'});
    hasPhoto=true;return;
   }
+  var exIds=normalizeExtras(l.extras);
   if(it.id==='carpet'){
    var w=Number(l.width),len=Number(l.length),pile=l.pile||'short';
    if(!validCarpetSize(w,len)){errors.push('Ковёр: укажите ширину и длину от 0,3 до 20 м (площадь до 200 м²)');return}
    if(CARPET_PILES.every(function(p){return p.id!==pile})){errors.push('Ковёр: неизвестный тип ворса');return}
    if(!(Number(biz.prices.carpet)>0)){errors.push('Ковёр: в прайсе нет цены за 1 м²');return}
    var carpetCx=(l.complex==='hard'||l.complex==='stain')?'hard':'std';
-   var carpetUnit=carpetPrice(w,len,pile,carpetCx==='hard',biz),carpetSum=carpetUnit*qty;
-   lines.push({itemId:it.id,name:it.name,qty:qty,carpet:true,width:w,length:len,pile:pile,complex:carpetCx,known:true,unit:carpetUnit,sum:carpetSum,sub:pileName(pile)+' · '+cxName(carpetCx)});
+   var carpetUnit=carpetPrice(w,len,pile,carpetCx==='hard',biz,exIds),carpetSum=carpetUnit*qty;
+   lines.push({itemId:it.id,name:it.name,qty:qty,carpet:true,width:w,length:len,pile:pile,complex:carpetCx,extras:exIds,known:true,unit:carpetUnit,sum:carpetSum,sub:pileName(pile)+' · '+cxName(carpetCx)+(exIds.length?' · Дополнительные услуги: '+extraNames(exIds).join(', '):'')});
    subtotal+=carpetSum;return;
   }
   var v=variant(it.id,l.variantId);
   if(!v){errors.push('«'+it.name+'»: выберите вариант');return}
-  var fabric=l.fabric||'fabric';
+  var fabric=l.fabric||'unknown';
   if(FABRICS.every(function(f){return f.id!==fabric})){errors.push('«'+it.name+'»: неизвестная ткань');return}
   var cx=(l.complex==='hard'||l.complex==='stain')?'hard':'std';
   var s2=!!l.secondSide;
   if(s2&&it.id!=='mattress')errors.push('«'+it.name+'»: вторая сторона доступна только для матраса');
   var base=Number(biz.prices[v.id]||0);
   if(!(base>0)){errors.push('«'+it.name+'»: в прайсе нет цены для варианта');return}
-  var unit=unitPrice(base,fabric,cx==='hard',s2,biz);
+  var unit=unitPrice(base,fabric,cx==='hard',s2,biz,exIds);
   var sum=unit*qty;
-  lines.push({itemId:it.id,name:it.name,variant:v,variantId:v.id,qty:qty,fabric:fabric,complex:cx,secondSide:s2,known:true,unit:unit,sum:sum,sub:fabName(fabric)+' · '+cxName(cx)+(s2?' · 2-я сторона':'')});
+  lines.push({itemId:it.id,name:it.name,variant:v,variantId:v.id,qty:qty,fabric:fabric,complex:cx,secondSide:s2,extras:exIds,known:true,unit:unit,sum:sum,sub:fabName(fabric)+' · '+cxName(cx)+(s2?' · 2-я сторона':'')+(exIds.length?' · Дополнительные услуги: '+extraNames(exIds).join(', '):'')});
   subtotal+=sum;
  });
  var minOrder=Number(biz.minOrder||0);
@@ -1215,7 +1289,7 @@ function serverProcess(payload){
 function loadCart(){
  var raw=store.get('aura_cart_v2',[]);
  if(!Array.isArray(raw))return [];
- return raw.filter(function(l){var it=item(l&&l.id);if(!it)return false;if(it.photo)return String(l.desc||'').trim().length>=5;return !!variant(it.id,l.v)}).map(function(l){var it=item(l.id),w=Number(l.w),len=Number(l.l);return {id:it.id,v:it.photo?null:(l.v||it.defVariant),f:l.f||'fabric',c:(l.c==='hard'||l.c==='stain')?'hard':'std',q:clamp(Number(l.q)||1,1,20),s2:it.id==='mattress'&&!!l.s2,desc:it.photo?String(l.desc||''):'',w:it.id==='carpet'?(validCarpetSize(w,len)?w:2):null,l:it.id==='carpet'?(validCarpetSize(w,len)?len:3):null,p:it.id==='carpet'?(CARPET_PILES.some(function(p){return p.id===l.p})?l.p:'short'):null}})
+ return raw.filter(function(l){var it=item(l&&l.id);if(!it)return false;if(it.photo)return String(l.desc||'').trim().length>=5;return !!variant(it.id,l.v)}).map(function(l){var it=item(l.id),w=Number(l.w),len=Number(l.l);var f=FABRICS.some(function(x){return x.id===l.f})?l.f:'unknown';return {id:it.id,v:it.photo?null:(l.v||it.defVariant),f:f,c:(l.c==='hard'||l.c==='stain')?'hard':'std',q:clamp(Number(l.q)||1,1,20),s2:it.id==='mattress'&&!!l.s2,desc:it.photo?String(l.desc||''):'',w:it.id==='carpet'?(validCarpetSize(w,len)?w:2):null,l:it.id==='carpet'?(validCarpetSize(w,len)?len:3):null,p:it.id==='carpet'?(CARPET_PILES.some(function(p){return p.id===l.p})?l.p:'short'):null,ex:normalizeExtras(l.ex)}})
 }
 state.cart=loadCart();
 /* ---------- nav height ---------- */
@@ -1230,7 +1304,7 @@ function toast(msg,undo){var t=document.createElement('div');t.className='toast'
 if(undo){var b=document.createElement('button');b.textContent='Вернуть';b.onclick=function(){undo();t.remove()};t.appendChild(b)}
 $('#toasts').appendChild(t);setTimeout(function(){t.classList.add('out');setTimeout(function(){t.remove()},240)},undo?6000:3200)}
 /* ---------- payload (только выбор пользователя, без цен) ---------- */
-function payloadLine(l){return {itemId:l.id,variantId:l.v||null,fabric:l.f||'fabric',complex:l.c||'std',qty:l.q,secondSide:!!l.s2,otherDesc:l.desc||'',width:l.w||null,length:l.l||null,pile:l.p||null}}
+function payloadLine(l){return {itemId:l.id,variantId:l.v||null,fabric:l.f||'unknown',complex:l.c||'std',qty:l.q,secondSide:!!l.s2,otherDesc:l.desc||'',width:l.w||null,length:l.l||null,pile:l.p||null,extras:normalizeExtras(l.ex)}}
 function payload(){return {lines:state.cart.map(payloadLine),urgent:state.urgent,outOfTown:state.outTown}}
 /* ---------- renders ---------- */
 function renderCatalog(){var list=state.items.filter(function(i){var hay=(i.name+' '+i.variants.map(function(v){return v.name}).join(' ')).toLowerCase();return (state.cat==='all'||i.cat===state.cat)&&(!state.q||hay.indexOf(state.q)>-1)});
@@ -1242,7 +1316,7 @@ $('#catalog').innerHTML=list.map(function(i){var price=i.photo?'По фото':(
 return '<button class="item'+(i.id===state.cur?' on':'')+'" data-action="select-item" data-id="'+i.id+'">'+
 (i.photo?'':'<span class="quick" data-action="quick-add" data-id="'+i.id+'" title="Быстро добавить">'+ic('plus')+'</span>')+
 '<span class="pic">'+ic(i.icon)+'</span><span class="cat">'+catName(i.cat)+'</span><b>'+esc(i.name)+'</b><span class="pr">'+price+'</span></button>'}).join('')||'<div class="empty" style="grid-column:1/-1">Ничего не найдено — измените запрос.</div>'}
-function fabricsFor(it){if(!it||it.photo)return [];return (it.id==='mattress'||it.id==='carpet')?FABRICS.slice(0,1):FABRICS}
+function fabricsFor(it){if(!it||it.photo)return [];return (it.id==='mattress'||it.id==='carpet')?FABRICS.filter(function(f){return f.id==='unknown'}):FABRICS}
 function renderOpts(){var it=item(state.cur)||state.items[0],html='';
 if(it.photo){
  html='<div class="optrow"><div class="t">Что чистим</div><textarea id="otherDesc" rows="3" maxlength="400" aria-label="Описание предмета «Другое»" placeholder="Кровать, изголовье, автомобильное сиденье…">'+esc(state.other.desc)+'</textarea>'+
@@ -1253,11 +1327,13 @@ if(it.photo){
  $('#hudName').textContent='Другое';$('#hudPrice').textContent='По фото';
 }else if(it.id==='carpet'){
  document.title=brandTitle();
- var cc=calcLine({id:'carpet',v:'carpet',c:state.complex,q:state.qty,w:state.carpetW,l:state.carpetL,p:state.pile},state.biz);
- html='<div class="optrow"><div class="t">Размер ковра</div><div class="chips">'+CARPET_SIZES.map(function(s){var cp=carpetPrice(s.w,s.l,state.pile,state.complex==='hard',state.biz);return '<button class="fchip'+(state.carpetPreset===s.id?' on':'')+'" data-action="set-carpet-size" data-size="'+s.id+'">'+meters(s.w)+' × '+meters(s.l)+' м<small>'+meters(s.w*s.l)+' м² · '+fmt(cp)+'</small></button>'}).join('')+'<button class="fchip'+(state.carpetPreset==='custom'?' on':'')+'" data-action="set-carpet-size" data-size="custom">Свой размер<small>указать метры</small></button></div></div>';
+ var cex=selectedExtras();
+ var cc=calcLine({id:'carpet',v:'carpet',c:state.complex,q:state.qty,w:state.carpetW,l:state.carpetL,p:state.pile,ex:cex},state.biz);
+ html='<div class="optrow"><div class="t">Размер ковра</div><div class="chips">'+CARPET_SIZES.map(function(s){var cp=applyExtras(carpetPrice(s.w,s.l,state.pile,state.complex==='hard',state.biz),cex,state.biz);return '<button class="fchip'+(state.carpetPreset===s.id?' on':'')+'" data-action="set-carpet-size" data-size="'+s.id+'">'+meters(s.w)+' × '+meters(s.l)+' м<small>'+meters(s.w*s.l)+' м² · '+fmt(cp)+'</small></button>'}).join('')+'<button class="fchip'+(state.carpetPreset==='custom'?' on':'')+'" data-action="set-carpet-size" data-size="custom">Свой размер<small>указать метры</small></button></div></div>';
  if(state.carpetPreset==='custom')html+='<div class="optrow"><div class="t">Размер в метрах</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label><span style="display:block;font-size:11.5px;color:var(--muted);font-weight:600;margin-bottom:5px">Ширина, м</span><input type="number" id="carpetW" inputmode="decimal" min="0.3" max="20" step="0.1" value="'+state.carpetW+'" aria-label="Ширина ковра в метрах"></label><label><span style="display:block;font-size:11.5px;color:var(--muted);font-weight:600;margin-bottom:5px">Длина, м</span><input type="number" id="carpetL" inputmode="decimal" min="0.3" max="20" step="0.1" value="'+state.carpetL+'" aria-label="Длина ковра в метрах"></label></div></div>';
  html+='<div class="optrow"><div class="t">Тип ворса</div><div class="chips">'+CARPET_PILES.map(function(p){return '<button class="fchip'+(state.pile===p.id?' on':'')+'" data-action="set-pile" data-v="'+p.id+'">'+p.n+'</button>'}).join('')+'</div></div>';
  html+='<div class="optrow"><div class="t">Загрязнение</div><div class="chips">'+COMPLEX.map(function(x){return '<button class="fchip'+(state.complex===x.id?' on':'')+'" data-action="set-complex" data-v="'+x.id+'">'+x.n+(x.id==='hard'?'<small>+'+state.biz.soilPct+'%</small>':'')+'</button>'}).join('')+'</div></div>';
+ html+=extrasBlock();
  html+='<p style="font-size:11.5px;color:var(--muted);font-weight:600;line-height:1.45;margin:0 0 14px">Шёлк, вискоза и ковры ручной работы оцениваются индивидуально по фото.</p>';
  html+='<div class="unitline"><div><div class="t" style="font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)">Цена за ковёр · '+meters(state.carpetW*state.carpetL)+' м²</div><div class="u">'+(cc.ok&&cc.known?fmt(cc.unit):'—')+'</div></div>'+
  '<div class="stepper"><button data-action="qty-dec" aria-label="Меньше">−</button><span id="pendQty">'+state.qty+'</span><button data-action="qty-inc" aria-label="Больше">+</button></div></div>'+
@@ -1268,10 +1344,11 @@ if(it.photo){
 }else{
  document.title=brandTitle();
  var v=variant(it.id,state.variant)||it.variants[0];
- var c=calcLine({id:it.id,v:v.id,f:state.fabric,c:state.complex,q:state.qty,s2:state.side2},state.biz);
+ var c=calcLine({id:it.id,v:v.id,f:state.fabric,c:state.complex,q:state.qty,s2:state.side2,ex:selectedExtras()},state.biz);
  html='<div class="optrow"><div class="t">Вариант · '+esc(it.name)+'</div><div class="chips">'+it.variants.map(function(x){return '<button class="fchip'+(state.variant===x.id?' on':'')+'" data-action="set-variant" data-v="'+x.id+'">'+esc(x.name)+'<small>'+fmt(state.biz.prices[x.id])+'</small></button>'}).join('')+'</div></div>';
  var fs=fabricsFor(it);if(fs.length>1){html+='<div class="optrow"><div class="t">Ткань</div><div class="chips">'+fs.map(function(f){return '<button class="fchip'+(state.fabric===f.id?' on':'')+'" data-action="set-fabric" data-v="'+f.id+'">'+f.n+'</button>'}).join('')+'</div></div>'}
  html+='<div class="optrow"><div class="t">Загрязнение</div><div class="chips">'+COMPLEX.map(function(x){return '<button class="fchip'+(state.complex===x.id?' on':'')+'" data-action="set-complex" data-v="'+x.id+'">'+x.n+(x.id==='hard'?'<small>+'+state.biz.soilPct+'%</small>':'')+'</button>'}).join('')+'</div></div>';
+ html+=extrasBlock();
  if(it.id==='mattress'){html+='<div class="switchrow" style="margin:0 0 14px"><span>Вторая сторона матраса <small style="color:var(--muted);font-weight:600">(+'+state.biz.secondSidePct+'%)</small></span><span class="switch"><input type="checkbox" id="side2" '+(state.side2?'checked':'')+' aria-label="Вторая сторона матраса"><i></i></span></div>'}
  html+='<div class="unitline"><div><div class="t" style="font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)">Цена за предмет</div><div class="u">'+(c.ok&&c.known?fmt(c.unit):'—')+'</div></div>'+
  '<div class="stepper"><button data-action="qty-dec" aria-label="Меньше">−</button><span id="pendQty">'+state.qty+'</span><button data-action="qty-inc" aria-label="Больше">+</button></div></div>'+
@@ -1283,7 +1360,7 @@ if(it.photo){
 $('#opts').innerHTML=html}
 function refreshCarpetPrice(){
  if(state.cur!=='carpet')return;
- var c=calcLine({id:'carpet',v:'carpet',c:state.complex,q:state.qty,w:state.carpetW,l:state.carpetL,p:state.pile},state.biz);
+ var c=calcLine({id:'carpet',v:'carpet',c:state.complex,q:state.qty,w:state.carpetW,l:state.carpetL,p:state.pile,ex:selectedExtras()},state.biz);
  var label=document.querySelector('#opts .unitline .t'),price=document.querySelector('#opts .unitline .u'),add=document.querySelector('#opts .addbtn');
  if(label)label.textContent='Цена за ковёр · '+meters(state.carpetW*state.carpetL)+' м²';
  if(price)price.textContent=c.ok&&c.known?fmt(c.unit):'—';
@@ -1296,9 +1373,11 @@ function renderCart(){
  $('#cart').innerHTML=state.cart.map(function(l,idx){
   var it=item(l.id),r=calcLine(l,state.biz);
   var title=it&&it.id==='carpet'?('Ковёр · '+carpetSizeText(l.w,l.l)+' × '+l.q):((it?it.name:'')+(r.variant?' · '+r.variant.name:'')+' × '+l.q);
-  var sub=it&&it.photo?('По фото · '+esc((l.desc||'').slice(0,46))):(it&&it.id==='carpet'?(pileName(l.p)+' · '+cxName(l.c)):(fabName(l.f)+' · '+cxName(l.c)+(l.s2?' · 2-я сторона':'')));
+  var exNames=(l.ex&&l.ex.length)?extraNames(l.ex):[];
+  var sub=it&&it.photo?('По фото · '+esc((l.desc||'').slice(0,46))):(it&&it.id==='carpet'?(pileName(l.p)+' · '+cxName(l.c)):(esc(fabName(l.f))+' · '+cxName(l.c)+(l.s2?' · 2-я сторона':'')));
+  var exHtml=exNames.length?'<span class="cinfo-ex">Дополнительные услуги: '+esc(exNames.join(', '))+'</span>':'';
   var price=r.ok&&r.known?fmt(r.sum):'По фото';
-  return '<li data-idx="'+idx+'"><div class="cinfo"><b>'+esc(title)+'</b><span>'+sub+'</span></div><span class="cline">'+price+'</span><div class="cbtns"><button class="mini" data-action="line-dec" data-idx="'+idx+'" aria-label="Меньше">−</button><button class="mini" data-action="line-inc" data-idx="'+idx+'" aria-label="Больше">+</button><button class="mini" data-action="remove-line" data-idx="'+idx+'" aria-label="Удалить">'+ic('trash')+'</button></div></li>'}).join('');
+  return '<li data-idx="'+idx+'"><div class="cinfo"><b>'+esc(title)+'</b><span>'+sub+'</span>'+exHtml+'</div><span class="cline">'+price+'</span><div class="cbtns"><button class="mini" data-action="line-dec" data-idx="'+idx+'" aria-label="Меньше">−</button><button class="mini" data-action="line-inc" data-idx="'+idx+'" aria-label="Больше">+</button><button class="mini" data-action="remove-line" data-idx="'+idx+'" aria-label="Удалить">'+ic('trash')+'</button></div></li>'}).join('');
  $('#cartEmpty').style.display=state.cart.length?'none':'block';
  $('#sumItems').textContent=q.subtotal?fmt(q.subtotal):(q.hasPhoto?'По фото':'0 ₽');
  $('#sumUrg').textContent=q.urgent?'+'+fmt(q.urgent):'—';
@@ -1337,24 +1416,25 @@ $('#dSize').textContent=i.id==='carpet'?'любой размер':(v?v.size:'п�
 $('#drawer').setAttribute('data-id',i.id);$('#drawer').classList.add('show');$('#scrim').classList.add('show')}
 function closeDrawer(){$('#drawer').classList.remove('show');$('#scrim').classList.remove('show')}
 /* ---------- cart ops ---------- */
-function lineKey(l){return [l.id,l.v||'',l.f||'fabric',l.c||'std',l.s2?1:0,l.desc||'',l.w||'',l.l||'',l.p||''].join('|')}
+function lineKey(l){return [l.id,l.v||'',l.f||'unknown',l.c||'std',l.s2?1:0,l.desc||'',l.w||'',l.l||'',l.p||'',normalizeExtras(l.ex).slice().sort().join(',')].join('|')}
 function addLine(l){
  if(!l||!l.id)return;
  var it=item(l.id);if(!it)return;
  l.q=clamp(Math.floor(Number(l.q)||1),1,20);
+ l.ex=normalizeExtras(l.ex);
  if(it.id==='carpet'){
   l.w=Number(l.w)||2;l.l=Number(l.l)||3;l.p=l.p||'short';
   if(!validCarpetSize(l.w,l.l)){toast('Укажите размеры ковра от 0,3 до 20 м');return}
  }
  for(var i=0;i<state.cart.length;i++){var x=state.cart[i];if(lineKey(x)===lineKey(l)){x.q=clamp(x.q+l.q,1,20);renderCart();if(AU3)AU3.burst();toast(it.name+' добавлен в смету');return}}
- state.cart.push({id:l.id,v:l.v||null,f:l.f||'fabric',c:l.c==='hard'?'hard':'std',q:l.q,s2:!!l.s2,desc:l.desc||'',w:l.w||null,l:l.l||null,p:l.p||null});
+ state.cart.push({id:l.id,v:l.v||null,f:l.f||'unknown',c:l.c==='hard'?'hard':'std',q:l.q,s2:!!l.s2,desc:l.desc||'',w:l.w||null,l:l.l||null,p:l.p||null,ex:l.ex});
  renderCart();if(AU3)AU3.burst();toast(it.name+' добавлен в смету')}
 function removeLine(idx){var l=state.cart.splice(idx,1)[0];if(!l)return;renderCart();toast('Удалено: '+((item(l.id)||{}).name||'предмет'),function(){state.cart.splice(Math.min(idx,state.cart.length),0,l);renderCart()})}
 /* ---------- order ---------- */
 function orderText(o){var q=o.quote,lines=[BRAND.name.toUpperCase(),'Заявка '+o.id,'Имя: '+o.name,'Телефон: '+o.phone];
 if(o.addr)lines.push('Адрес: '+o.addr);
 lines.push('— Состав:');
-q.lines.forEach(function(l){var head=l.carpet?('· Ковёр ('+carpetSizeText(l.width,l.length)+') × '+l.qty+' · '+pileName(l.pile)+' · '+cxName(l.complex)):('· '+l.name+(l.variant?' ('+l.variant.name+')':'')+' × '+l.qty);var tail=l.known?' — '+fmt(l.sum):' — По фото'+(l.desc?' · '+l.desc:'')+' · фото в чате';lines.push(head+tail)});
+q.lines.forEach(function(l){var ex=l.extras&&l.extras.length?' · Дополнительные услуги: '+extraNames(l.extras).join(', '):'';var head=(l.carpet?('· Ковёр ('+carpetSizeText(l.width,l.length)+') × '+l.qty+' · '+pileName(l.pile)+' · '+cxName(l.complex)):('· '+l.name+(l.variant?' ('+l.variant.name+')':'')+' × '+l.qty))+ex;var tail=l.known?' — '+fmt(l.sum):' — По фото'+(l.desc?' · '+l.desc:'')+' · фото в чате';lines.push(head+tail)});
 if(q.urgent)lines.push('Срочность: +'+fmt(q.urgent));
 if(q.travel)lines.push('Выезд за город: +'+fmt(q.travel));
 lines.push('ИТОГО: '+(q.hasPhoto?(q.knownTotal?'от '+fmt(q.knownTotal):'По фото'):fmt(q.knownTotal)));
@@ -1627,7 +1707,7 @@ var OrderFX=(function(){
  readTheme();
  buildLabel();
  requestAnimationFrame(frame);
- return {begin:begin,ok:ok,fail:fail,reset:reset,setDisabled:setDisabled,isBusy:isBusy};
+ return {begin:begin,ok:ok,fail:fail,reset:reset,setDisabled:setDisabled,isBusy:isBusy,refreshTheme:function(){readTheme();render(performance.now()/1000)}};
 })();
 function submitOrder(e){e.preventDefault();
  if(OrderFX&&OrderFX.isBusy())return;
@@ -1671,20 +1751,20 @@ function addCurrent(){
  if(it.photo){
   var desc=state.other.desc.trim();
   if(desc.length<5){toast('Опишите предмет (минимум 5 символов)');return}
-  addLine({id:it.id,v:null,f:'fabric',c:'std',q:state.qty,s2:false,desc:desc});
+  addLine({id:it.id,v:null,f:'unknown',c:'std',q:state.qty,s2:false,desc:desc});
   state.other={desc:''};state.qty=1;renderOpts();
  }else if(it.id==='carpet'){
-  addLine({id:'carpet',v:'carpet',c:state.complex,q:state.qty,s2:false,w:state.carpetW,l:state.carpetL,p:state.pile});
+  addLine({id:'carpet',v:'carpet',c:state.complex,q:state.qty,s2:false,w:state.carpetW,l:state.carpetL,p:state.pile,ex:selectedExtras()});
   state.qty=1;renderOpts();
  }else{
-  addLine({id:it.id,v:state.variant,f:state.fabric,c:state.complex,q:state.qty,s2:state.side2});
+  addLine({id:it.id,v:state.variant,f:state.fabric,c:state.complex,q:state.qty,s2:state.side2,ex:selectedExtras()});
   state.qty=1;renderOpts();
  }
 }
 /* ---------- events ---------- */
 document.addEventListener('click',function(e){var t=e.target.closest('[data-action]');if(!t)return;var a=t.getAttribute('data-action'),id=t.getAttribute('data-id'),idx=+t.getAttribute('data-idx');
-if(a==='select-item'){var it=item(id);state.cur=id;state.variant=it?it.defVariant:null;state.qty=1;state.side2=false;if(it&&(it.photo||it.id==='mattress'))state.fabric='fabric';if(it&&it.id==='carpet'){state.carpetPreset='2x3';state.carpetW=2;state.carpetL=3;state.pile='short'}renderCatalog();renderOpts();if(AU3){AU3.show();AU3.setFabric(it&&it.id==='carpet'?(state.pile==='short'?'fabric':'suede'):state.fabric);AU3.pulse()}}
-else if(a==='quick-add'){e.stopPropagation();var qi=item(id);if(!qi||qi.photo)return;if(qi.id==='carpet')addLine({id:'carpet',v:'carpet',c:'std',q:1,s2:false,w:2,l:3,p:'short'});else addLine({id:id,v:qi.defVariant,f:'fabric',c:'std',q:1,s2:false})}
+if(a==='select-item'){var it=item(id);state.cur=id;state.variant=it?it.defVariant:null;state.qty=1;state.side2=false;state.fabric='unknown';state.complex='std';state.extras={};if(it&&it.id==='carpet'){state.carpetPreset='2x3';state.carpetW=2;state.carpetL=3;state.pile='short'}renderCatalog();renderOpts();if(AU3){AU3.show();AU3.setFabric(it&&it.id==='carpet'?(state.pile==='short'?'fabric':'suede'):state.fabric);AU3.pulse()}}
+else if(a==='quick-add'){e.stopPropagation();var qi=item(id);if(!qi||qi.photo)return;if(qi.id==='carpet')addLine({id:'carpet',v:'carpet',c:'std',q:1,s2:false,w:2,l:3,p:'short'});else addLine({id:id,v:qi.defVariant,f:'unknown',c:'std',q:1,s2:false})}
 else if(a==='set-variant'){state.variant=t.getAttribute('data-v');renderOpts();if(AU3){AU3.show();AU3.pulse()}}
 else if(a==='set-fabric'){state.fabric=t.getAttribute('data-v');renderOpts();if(AU3)AU3.setFabric(state.fabric);}
 else if(a==='set-carpet-size'){var cs=t.getAttribute('data-size');state.carpetPreset=cs;if(cs!=='custom'){for(var ci=0;ci<CARPET_SIZES.length;ci++)if(CARPET_SIZES[ci].id===cs){state.carpetW=CARPET_SIZES[ci].w;state.carpetL=CARPET_SIZES[ci].l}}renderOpts()}
@@ -1699,14 +1779,14 @@ else if(a==='remove-line'){removeLine(idx)}
 else if(a==='remove-photo'){state.photos.splice(idx,1);renderPhotos();}
 else if(a==='open-drawer'){openDrawer(id||state.cur);}
 else if(a==='close-drawer'){closeDrawer();}
-else if(a==='drawer-add'){var did=$('#drawer').getAttribute('data-id')||state.cur,dit=item(did);closeDrawer();if(!dit)return;if(dit.photo){state.cur=dit.id;renderCatalog();renderOpts();toast('Опишите предмет');var ta=$('#otherDesc');if(ta)ta.focus()}else addLine({id:did,v:dit.defVariant,f:'fabric',c:'std',q:1,s2:false})}
+else if(a==='drawer-add'){var did=$('#drawer').getAttribute('data-id')||state.cur,dit=item(did);closeDrawer();if(!dit)return;if(dit.photo){state.cur=dit.id;state.fabric='unknown';state.complex='std';state.extras={};state.qty=1;renderCatalog();renderOpts();toast('Опишите предмет');var ta=$('#otherDesc');if(ta)ta.focus()}else addLine({id:did,v:dit.defVariant,f:'unknown',c:'std',q:1,s2:false})}
 else if(a==='filter-cat'){state.cat=t.getAttribute('data-cat');$$('#cats .fchip').forEach(function(c){c.classList.toggle('on',c===t)});renderCatalog();}
 else if(a==='go-order'){var cb=$('#cartBox');if(cb)cb.scrollIntoView({behavior:'smooth',block:'start'});}
 else if(a==='tg-order'){if(state.lastOrder){copyText(state.lastOrder.text,'Текст сметы скопирован — вставьте в чат',t);window.open('https://t.me/'+state.biz.tg,'_blank')}}
 else if(a==='vk-order'){if(state.lastOrder){copyText(state.lastOrder.text,'Текст сметы скопирован — вставьте в чат',t);window.open('https://vk.ru/'+state.biz.vk,'_blank')}}
 else if(a==='max-order'){if(state.lastOrder&&state.biz.max){copyText(state.lastOrder.text,'Текст сметы скопирован — вставьте в чат',t);window.open(state.biz.max,'_blank')}}
 else if(a==='txt-order'){if(state.lastOrder){var b=new Blob([state.lastOrder.text],{type:'text/plain;charset=utf-8'});var u=URL.createObjectURL(b);var l=document.createElement('a');l.href=u;l.download=state.lastOrder.id+'.txt';l.click();setTimeout(function(){URL.revokeObjectURL(u)},800);toast('Смета скачана')}}
-else if(a==='new-order'){$('#success').classList.remove('show');var oww=$('#otherWarn');if(oww)oww.classList.remove('show');$('#orderForm').style.display='grid';if(OrderFX)OrderFX.reset();$('#orderForm').reset();restoreForm();state.cart=[];state.urgent=false;state.outTown=false;state.side2=false;state.qty=1;state.other={desc:''};state.cur='sofa';state.variant='sofa3';state.fabric='fabric';state.complex='std';state.carpetPreset='2x3';state.carpetW=2;state.carpetL=3;state.pile='short';$('#urgent').checked=false;var ot=$('#outTown');if(ot)ot.checked=false;state.photos=[];state.photosBusy=0;renderPhotos();$('#ePhotos')&&$('#ePhotos').classList.remove('show');renderAll();if(AU3){AU3.show();AU3.setFabric(state.fabric);AU3.setComplex(state.complex);}}
+else if(a==='new-order'){$('#success').classList.remove('show');var oww=$('#otherWarn');if(oww)oww.classList.remove('show');$('#orderForm').style.display='grid';if(OrderFX)OrderFX.reset();$('#orderForm').reset();restoreForm();state.cart=[];state.urgent=false;state.outTown=false;state.side2=false;state.qty=1;state.extras={};state.other={desc:''};state.cur='sofa';state.variant='sofa3';state.fabric='unknown';state.complex='std';state.carpetPreset='2x3';state.carpetW=2;state.carpetL=3;state.pile='short';$('#urgent').checked=false;var ot=$('#outTown');if(ot)ot.checked=false;state.photos=[];state.photosBusy=0;renderPhotos();$('#ePhotos')&&$('#ePhotos').classList.remove('show');renderAll();if(AU3){AU3.show();AU3.setFabric(state.fabric);AU3.setComplex(state.complex);}}
 });
 function copyText(txt,msg,btn){
  var finished=false;
@@ -1733,6 +1813,7 @@ if(e.target.id==='sort'){state.sort=e.target.value;renderCatalog();}
 else if(e.target.id==='urgent'){state.urgent=e.target.checked;renderCart();}
 else if(e.target.id==='outTown'){state.outTown=e.target.checked;renderCart();}
 else if(e.target.id==='side2'){state.side2=e.target.checked;renderOpts();}
+else if(e.target.getAttribute&&e.target.getAttribute('data-extra')){var exId=e.target.getAttribute('data-extra');if(!state.extras)state.extras={};state.extras[exId]=e.target.checked;renderOpts();}
 });
 $('#orderForm').addEventListener('submit',submitOrder);
 $('#fPhotos').addEventListener('change',function(e){
@@ -1824,9 +1905,20 @@ var fab2Mat=new THREE.MeshStandardMaterial({color:new THREE.Color(T.fab).multipl
 var accMat=new THREE.MeshStandardMaterial({color:T.ring,roughness:0.7,metalness:0.05,emissive:T.ring,emissiveIntensity:0.05});
 var metalMat=new THREE.MeshStandardMaterial({color:0xaab6bb,metalness:0.8,roughness:0.32,envMapIntensity:0.9});
 var woodMat=new THREE.MeshStandardMaterial({color:0x8a5a33,roughness:0.6,metalness:0.05});
-var mats=[fabMat,fab2Mat,accMat,metalMat,woodMat];
+var darkMat=new THREE.MeshStandardMaterial({color:0x2a2e33,roughness:0.7,metalness:0.15});
+var mats=[fabMat,fab2Mat,accMat,metalMat,woodMat,darkMat];
 function box(w,h,d,m,x,y,z,rx,ry,rz){var g=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);g.position.set(x,y,z);if(rx)g.rotation.x=rx;if(ry)g.rotation.y=ry;if(rz)g.rotation.z=rz;g.castShadow=true;g.receiveShadow=true;return g}
 function cyl(rt,rb,h,m,x,y,z,seg){var g=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg||20),m);g.position.set(x,y,z);g.castShadow=true;g.receiveShadow=true;return g}
+/* Пятилучевое основание офисных стульев и кресел с роликами. */
+function starBase(g,radius,legH,wheelR){
+ for(var i=0;i<5;i++){
+  var a=i/5*Math.PI*2+Math.PI/10,len=radius*1.05;
+  g.add(box(0.09,legH,len,metalMat,Math.cos(a)*len/2,0.12+legH/2,Math.sin(a)*len/2,0,Math.PI/2-a,0));
+  var w=new THREE.Mesh(new THREE.SphereGeometry(wheelR,12,10),darkMat);
+  w.position.set(Math.cos(a)*radius,wheelR*0.85,Math.sin(a)*radius);w.castShadow=true;g.add(w);
+ }
+ g.add(cyl(0.11,0.13,legH*1.4,metalMat,0,0.18,0,20));
+}
 var models={};
 /* --- процедурные текстуры тканей и пятен (без внешних файлов) --- */
 function canvasTex(size,draw,repeat){var c=document.createElement('canvas');c.width=c.height=size;var x=c.getContext('2d');draw(x,size);var t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.encoding=THREE.sRGBEncoding;t.anisotropy=4;if(repeat)t.repeat.set(repeat,repeat);return t}
@@ -1862,24 +1954,46 @@ function applyFabricMat(mat,fabId){
  else if(fabId==='suede'){tex=suedeTex;mat.roughness=1;mat.metalness=0;mat.envMapIntensity=0.03}
  else{tex=weaveTex;mat.roughness=0.9;mat.metalness=0.02;mat.envMapIntensity=0.22}
  mat.map=tex;mat.needsUpdate=true}
-function buildSofa(seats){var g=new THREE.Group();var W=seats===2?2.24:3.2,half=W/2;
+function buildSofa(seats){
+ var g=new THREE.Group();
+ var W=seats===2?2.24:seats===3?3.2:seats===4?4.2:5.15,half=W/2;
  g.add(box(W,0.5,1.35,fabMat,0,0.55,0));g.add(box(W,0.95,0.32,fabMat,0,1.15,-0.55,-0.12));
  g.add(box(0.34,0.85,1.35,fab2Mat,-half+0.17,0.85,0));g.add(box(0.34,0.85,1.35,fab2Mat,half-0.17,0.85,0));
  var inner=W-0.68,cw=inner/seats-0.06,x0=-inner/2+cw/2+0.03;
  for(var i=0;i<seats;i++){g.add(box(cw,0.26,1.1,fab2Mat,x0+i*(cw+0.06),0.92,0.06))}
  g.add(box(0.46,0.4,0.16,accMat,-half+0.62,1.24,-0.34,0,0,0.18));g.add(box(0.46,0.4,0.16,accMat,half-0.62,1.24,-0.34,0,0,-0.14));
  [[-half+0.22,0.55],[half-0.22,0.55],[-half+0.22,-0.55],[half-0.22,-0.55]].forEach(function(p){g.add(cyl(0.05,0.04,0.3,metalMat,p[0],0.15,p[1]))});
- addStains(g,[[x0+0.05,1.056,0.12,0.18,0,false],[half-0.5,1.3,-0.405,0.16,0,-0.12]]);
+ if(seats>=4){[-half*0.36,half*0.36].forEach(function(x){g.add(cyl(0.045,0.035,0.3,metalMat,x,0.15,0.55))})}
+ var sp=[[x0+0.05,1.056,0.12,0.18,0,false],[half-0.5,1.3,-0.405,0.16,0,-0.12]];
+ if(seats>=4)sp.push([x0+(cw+0.06)*(seats-2),1.056,-0.18,0.2,0,false]);
+ addStains(g,sp);
  return g}
-function buildSofaCorner(){var g=new THREE.Group();var W=3.4,half=1.7;
+function buildSofaCorner(seats){
+ var g=new THREE.Group();
+ var W=seats===3?4.4:3.4,half=W/2,chW=1.25,chX=half-chW/2;
  g.add(box(W,0.5,1.35,fabMat,0,0.55,0));g.add(box(W,0.95,0.32,fabMat,0,1.15,-0.55,-0.12));
  g.add(box(0.34,0.85,1.35,fab2Mat,-half+0.17,0.85,0));
- g.add(box(1.25,0.5,2.1,fabMat,1.075,0.55,0.38));g.add(box(1.17,0.26,1.9,fab2Mat,1.075,0.92,0.43));
- g.add(box(0.2,0.62,2.1,fab2Mat,1.62,0.74,0.38));
- g.add(box(0.86,0.26,1.1,fab2Mat,-0.9,0.92,0.06));g.add(box(0.86,0.26,1.1,fab2Mat,-0.01,0.92,0.06));
- g.add(box(0.46,0.4,0.16,accMat,-0.85,1.24,-0.34,0,0,0.16));g.add(box(0.46,0.4,0.16,accMat,1.15,1.24,-0.34,0,0,-0.1));
- [[-1.5,0.55],[-0.3,0.55],[-1.5,-0.55],[-0.3,-0.55],[1.0,1.3],[1.0,-0.5]].forEach(function(p){g.add(cyl(0.05,0.04,0.3,metalMat,p[0],0.15,p[1]))});
- addStains(g,[[-0.9,1.056,0.12,0.17,0,false],[1.06,1.056,0.95,0.22,0,false],[-0.1,1.3,-0.405,0.15,0,-0.12]]);
+ g.add(box(chW,0.5,2.1,fabMat,chX,0.55,0.38));g.add(box(chW-0.08,0.26,1.9,fab2Mat,chX,0.92,0.43));
+ g.add(box(0.2,0.62,2.1,fab2Mat,half-0.1,0.74,0.38));
+ var left=-half+0.34,right=chX-chW/2-0.02,gap=0.04;
+ var cw=(right-left-gap*(seats-1))/seats,cx0=left+cw/2;
+ for(var i=0;i<seats;i++){g.add(box(cw,0.26,1.1,fab2Mat,cx0+i*(cw+gap),0.92,0.06));}
+ g.add(box(0.46,0.4,0.16,accMat,-half+0.62,1.24,-0.34,0,0,0.16));
+ g.add(box(0.46,0.4,0.16,accMat,chX+0.05,1.24,-0.34,0,0,-0.1));
+ [[-half+0.22,0.55],[-half+0.22,-0.55],[-half+0.95,0.55],[-half+0.95,-0.55]].forEach(function(p){g.add(cyl(0.05,0.04,0.3,metalMat,p[0],0.15,p[1]))});
+ [chX-chW/2+0.12,chX+chW/2-0.12].forEach(function(x){g.add(cyl(0.05,0.04,0.3,metalMat,x,0.15,1.32))});
+ addStains(g,[[cx0+0.05,1.056,0.12,0.17,0,false],[chX,1.056,0.95,0.22,0,false],[cx0+(cw+gap)*(seats-1),1.3,-0.405,0.15,0,-0.12]]);
+ return g}
+/* Модульный диван: один модуль без подлокотников. */
+function buildSofaModular(){
+ var g=new THREE.Group();
+ g.add(box(1.15,0.5,1.35,fabMat,0,0.55,0));g.add(box(1.15,0.95,0.32,fabMat,0,1.15,-0.55,-0.12));
+ g.add(box(1.0,0.26,1.1,fab2Mat,0,0.92,0.06));
+ g.add(box(0.46,0.4,0.16,accMat,0.2,1.24,-0.34,0,0,-0.12));
+ [[-0.47,0.55],[0.47,0.55],[-0.47,-0.55],[0.47,-0.55]].forEach(function(p){g.add(cyl(0.05,0.04,0.3,metalMat,p[0],0.15,p[1]))});
+ /* боковые соединители для стыковки модулей */
+ g.add(box(0.06,0.1,0.5,metalMat,0.59,0.42,0.2));g.add(box(0.06,0.1,0.5,metalMat,-0.59,0.42,0.2));
+ addStains(g,[[0.08,1.056,0.12,0.18,0,false],[0.12,1.3,-0.405,0.15,0,-0.12]]);
  return g}
 function buildArmchair(recliner){var g=new THREE.Group();
  g.add(box(1.35,0.5,1.2,fabMat,0,0.55,0));g.add(box(1.35,recliner?1.12:1.05,0.3,fabMat,0,recliner?1.24:1.2,-0.56,-0.14));
@@ -1895,6 +2009,27 @@ function buildArmchair(recliner){var g=new THREE.Group();
  }
  addStains(g,[[0.12,1.03,0.12,0.16,0,false],[0.05,1.32,-0.365,0.14,0,-0.14]]);
  return g}
+/* Большое кресло: шире и выше обычного, с мягкой накладкой на спинке. */
+function buildArmchairBig(){var g=new THREE.Group();var W=1.8,half=0.9;
+ g.add(box(W,0.52,1.35,fabMat,0,0.56,0));g.add(box(W,1.15,0.34,fabMat,0,1.3,-0.56,-0.14));
+ g.add(box(0.36,1.0,1.35,fab2Mat,-half+0.18,0.86,0));g.add(box(0.36,1.0,1.35,fab2Mat,half-0.18,0.86,0));
+ g.add(box(1.08,0.26,1.05,fab2Mat,0,0.95,0.07));g.add(box(1.0,0.55,0.12,fab2Mat,0,1.2,-0.36,-0.1));
+ g.add(box(0.46,0.42,0.16,accMat,-0.22,1.32,-0.35,0,0,0.16));
+ [[-half+0.22,0.55],[half-0.22,0.55],[-half+0.22,-0.55],[half-0.22,-0.55]].forEach(function(p){g.add(cyl(0.05,0.04,0.3,woodMat,p[0],0.15,p[1]))});
+ addStains(g,[[0.15,1.085,0.15,0.2,0,false],[0.3,1.3,-0.292,0.16,0,-0.1]]);
+ return g}
+/* Кресло-кровать: кресло с раскладным спальным местом вперёд. */
+function buildArmchairBed(){var g=new THREE.Group();var W=1.55,half=0.775;
+ g.add(box(W,0.5,1.25,fabMat,0,0.55,0));g.add(box(W,1.05,0.3,fabMat,0,1.22,-0.52,-0.14));
+ g.add(box(0.28,0.9,1.25,fab2Mat,-half+0.14,0.86,0));g.add(box(0.28,0.9,1.25,fab2Mat,half-0.14,0.86,0));
+ g.add(box(0.86,0.24,1.0,fab2Mat,0,0.92,0.06));g.add(box(0.4,0.36,0.14,accMat,-0.18,1.2,-0.3,0,0,0.12));
+ /* раскладная часть */
+ g.add(box(W-0.14,0.34,1.25,fab2Mat,0,0.42,1.08));g.add(box(W-0.18,0.14,1.2,fabMat,0,0.66,1.08));
+ g.add(box(0.52,0.14,0.34,accMat,0.32,0.81,1.55,0.28));
+ [[-0.55,0.5],[0.55,0.5],[-0.55,-0.45],[0.55,-0.45]].forEach(function(p){g.add(cyl(0.045,0.035,0.3,woodMat,p[0],0.15,p[1]))});
+ [[-0.58,1.58],[0.58,1.58]].forEach(function(p){g.add(cyl(0.045,0.035,0.25,woodMat,p[0],0.125,p[1]))});
+ addStains(g,[[0.05,1.045,0.16,0.16,0,false],[0.22,1.28,-0.36,0.15,0,-0.14],[0.15,0.735,1.15,0.18,0,false]]);
+ return g}
 function buildChair(withBack){var g=new THREE.Group();
  g.add(box(0.85,0.14,0.85,fabMat,0,0.85,0));g.add(box(0.7,0.1,0.7,fab2Mat,0,0.95,0));
  if(withBack)g.add(box(0.85,0.95,0.12,fabMat,0,1.4,-0.38,-0.08));
@@ -1902,6 +2037,37 @@ function buildChair(withBack){var g=new THREE.Group();
  g.add(box(0.8,0.06,0.06,woodMat,0,0.35,0.36));
  var sp=[[0.1,1.005,0.06,0.13,0,false]];if(withBack)sp.push([0.08,1.42,-0.317,0.12,0,-0.08]);
  addStains(g,sp);return g}
+/* Офисный стул: мягкое круглое сиденье на газлифте с кольцом для ног. */
+function buildOfficeStool(){var g=new THREE.Group();
+ starBase(g,0.42,0.07,0.055);
+ g.add(cyl(0.055,0.07,0.6,metalMat,0,0.42,0));g.add(cyl(0.035,0.045,0.25,metalMat,0,0.85,0));
+ var ring=new THREE.Mesh(new THREE.TorusGeometry(0.26,0.022,10,32),metalMat);ring.rotation.x=Math.PI/2;ring.position.y=0.62;ring.castShadow=true;g.add(ring);
+ g.add(cyl(0.44,0.42,0.16,fabMat,0,1.1,0,32));g.add(cyl(0.42,0.42,0.05,fab2Mat,0,1.2,0,32));
+ g.add(box(0.3,0.035,0.06,darkMat,0.18,0.9,0.12));
+ addStains(g,[[0.12,1.228,0.05,0.14,0,false],[-0.14,1.228,-0.1,0.09,0,false]]);
+ return g}
+/* Офисное кресло: спинка, подлокотники, подголовник. */
+function buildOfficeChair(){var g=new THREE.Group();
+ starBase(g,0.46,0.075,0.06);
+ g.add(cyl(0.06,0.075,0.5,metalMat,0,0.4,0));g.add(cyl(0.04,0.05,0.2,metalMat,0,0.75,0));
+ g.add(box(0.98,0.18,0.94,fabMat,0,0.93,0.02));g.add(box(0.9,0.08,0.86,fab2Mat,0,1.03,0.04));
+ g.add(box(0.12,0.55,0.08,metalMat,0,1.12,-0.44));
+ g.add(box(0.94,0.72,0.16,fabMat,0,1.48,-0.48,-0.12));g.add(box(0.8,0.5,0.1,fab2Mat,0,1.5,-0.385,-0.12));
+ g.add(box(0.5,0.2,0.12,accMat,0,1.93,-0.53,-0.12));
+ [-0.56,0.56].forEach(function(x){g.add(box(0.07,0.26,0.07,metalMat,x,1.13,-0.02));g.add(box(0.1,0.07,0.52,darkMat,x,1.3,0.04))});
+ addStains(g,[[0.15,1.075,0.2,0.17,0,false],[-0.12,1.52,-0.318,0.14,0,-0.12]]);
+ return g}
+/* Кресло директора: высокое мягкое кресло с вставками на спинке и подлокотниками. */
+function buildDirectorChair(){var g=new THREE.Group();
+ starBase(g,0.5,0.085,0.065);
+ g.add(cyl(0.065,0.08,0.5,metalMat,0,0.4,0));g.add(cyl(0.045,0.055,0.2,metalMat,0,0.75,0));
+ g.add(box(1.1,0.2,1.0,fabMat,0,0.95,0.02));g.add(box(1.0,0.1,0.92,fab2Mat,0,1.08,0.04));
+ g.add(box(1.05,1.05,0.2,fabMat,0,1.68,-0.52,-0.1));
+ [-0.34,0,0.34].forEach(function(x){g.add(box(0.3,0.92,0.1,fab2Mat,x,1.69,-0.4,-0.1))});
+ g.add(box(0.62,0.24,0.16,accMat,0,2.2,-0.6,-0.1));
+ [-0.62,0.62].forEach(function(x){g.add(box(0.09,0.32,0.09,metalMat,x,1.2,0));g.add(box(0.13,0.08,0.6,woodMat,x,1.39,0.02));g.add(box(0.07,0.3,0.07,metalMat,x,1.05,0.26))});
+ addStains(g,[[0.2,1.135,0.18,0.18,0,false],[-0.25,1.72,-0.345,0.16,0,-0.1]]);
+ return g}
 function buildMattress(W){var g=new THREE.Group();
  g.add(box(W,0.36,1.6,fabMat,0,0.85,0));g.add(box(W+0.04,0.06,1.64,accMat,0,1.04,0));g.add(box(W+0.04,0.06,1.64,accMat,0,0.66,0));
  var n=Math.round(W/0.42);for(var i=1;i<=n;i++){g.add(box(0.03,0.37,1.62,fab2Mat,-W/2+i*W/(n+1),0.85,0))}
@@ -1919,16 +2085,33 @@ function buildBed(W){var g=new THREE.Group();var L=3.0;
  else{g.add(box(0.86,0.16,0.52,accMat,0,0.86,-1.0,0.06))}
  addStains(g,[[W*0.18,0.823,0.55,0.24,0,false],[-W*0.15,0.823,0.95,0.17,0,false],[W*0.12,0.776,-0.5,0.15,0,false]]);
  return g}
+/* Изголовье: мягкая панель с вертикальной простёжкой на ножках. */
+function buildBedHeadboard(){var g=new THREE.Group();var W=2.1,n=5;
+ g.add(box(W,1.15,0.16,fabMat,0,1.15,0));
+ var cw=(W-0.12)/n;
+ for(var i=0;i<n;i++){g.add(box(cw-0.04,1.05,0.09,fab2Mat,-W/2+0.06+cw/2+i*cw,1.17,0.11))}
+ g.add(box(W-0.2,0.08,0.22,woodMat,0,0.56,0));
+ [-W/2+0.18,W/2-0.18].forEach(function(x){g.add(cyl(0.045,0.04,0.52,woodMat,x,0.26,0))});
+ addStains(g,[[0.38,1.25,0.16,0.2,0,0],[-0.45,0.95,0.16,0.13,0,0]]);
+ return g}
+/* Основание кровати: мягкая рама с лежаком без изголовья. */
+function buildBedBase(){var g=new THREE.Group();var W=2.1,L=2.9;
+ [[-(W/2-0.06),-L/2+0.16],[W/2-0.06,-L/2+0.16],[-(W/2-0.06),L/2-0.16],[W/2-0.06,L/2-0.16],[0,-L/2+0.16],[0,L/2-0.16]].forEach(function(p){g.add(cyl(0.055,0.045,0.22,woodMat,p[0],0.11,p[1]))});
+ g.add(box(W+0.2,0.28,L,fab2Mat,0,0.35,0));
+ g.add(box(W,0.22,L-0.16,fabMat,0,0.58,0));
+ g.add(box(W-0.1,0.04,L-0.3,fab2Mat,0,0.71,0));
+ addStains(g,[[W*0.18,0.735,0.5,0.24,0,false],[-W*0.15,0.735,0.9,0.17,0,false],[W*0.1,0.695,-0.5,0.15,0,false]]);
+ return g}
 function buildCarpet(){var g=new THREE.Group();var c=cyl(1.72,1.72,0.06,fabMat,0,0.03,0,56);g.add(c);
  var r1=new THREE.Mesh(new THREE.TorusGeometry(1.24,0.032,10,72),accMat);r1.rotation.x=Math.PI/2;r1.position.y=0.068;g.add(r1);
  var r2=new THREE.Mesh(new THREE.TorusGeometry(0.7,0.032,10,64),fab2Mat);r2.rotation.x=Math.PI/2;r2.position.y=0.068;g.add(r2);
  for(var i=0;i<28;i++){var a=i/28*Math.PI*2;var f=box(0.06,0.022,0.2,fab2Mat,Math.cos(a)*1.79,0.03,Math.sin(a)*1.79);f.rotation.y=-a;g.add(f)}
  addStains(g,[[0.36,0.066,0.3,0.2,0,false],[-0.85,0.066,-0.42,0.24,0,false],[-0.28,0.066,0.42,0.15,0,false]]);
  return g}
-function buildPouf(){var g=new THREE.Group();g.add(cyl(0.62,0.68,0.56,fabMat,0,0.28,0,32));g.add(cyl(0.63,0.63,0.08,fab2Mat,0,0.6,0,32));
- var b=new THREE.Mesh(new THREE.SphereGeometry(0.075,18,14),accMat);b.position.y=0.66;g.add(b);
- for(var i=0;i<8;i++){var a=i/8*Math.PI*2;g.add(box(0.035,0.5,0.035,fab2Mat,Math.cos(a)*0.64,0.3,Math.sin(a)*0.64,0,-a,0))}
- addStains(g,[[0.16,0.641,0.08,0.16,0,false],[-0.3,0.641,-0.15,0.1,0,false]]);
+function buildPouf(sc){sc=sc||1;var g=new THREE.Group();g.add(cyl(0.62*sc,0.68*sc,0.56*sc,fabMat,0,0.28*sc,0,32));g.add(cyl(0.63*sc,0.63*sc,0.08*sc,fab2Mat,0,0.6*sc,0,32));
+ var b=new THREE.Mesh(new THREE.SphereGeometry(0.075*sc,18,14),accMat);b.position.y=0.66*sc;b.castShadow=true;g.add(b);
+ for(var i=0;i<8;i++){var a=i/8*Math.PI*2;g.add(box(0.035*sc,0.5*sc,0.035*sc,fab2Mat,Math.cos(a)*0.64*sc,0.3*sc,Math.sin(a)*0.64*sc,0,-a,0))}
+ addStains(g,[[0.16*sc,0.641*sc,0.08*sc,0.16*sc,0,false],[-0.3*sc,0.641*sc,-0.15*sc,0.1*sc,0,false]]);
  return g}
 function buildOther(){var g=new THREE.Group();
 var qMat=new THREE.MeshStandardMaterial({color:T.ring,emissive:T.ring,emissiveIntensity:0.16,metalness:0.2,roughness:0.38,envMapIntensity:0.85});
@@ -1942,12 +2125,13 @@ var dot=new THREE.Mesh(new THREE.SphereGeometry(0.145,24,18),qMat);dot.position.
 var hm=new THREE.MeshBasicMaterial({color:T.ring,transparent:true,opacity:0.3,depthWrite:false});
 var halo=new THREE.Mesh(new THREE.TorusGeometry(1.1,0.012,8,96),hm);halo.position.set(0,1.22,0);g.add(halo);
 return g}
-models.sofa2=buildSofa(2);models.sofa3=buildSofa(3);models.sofaCorner=buildSofaCorner();
-models.armchair=buildArmchair(false);models.recliner=buildArmchair(true);
-models.chairSeat=buildChair(false);models.chairBack=buildChair(true);
-models.mattress1=buildMattress(1.5);models.mattress2=buildMattress(2.1);
-models.bed1=buildBed(1.5);models.bed2=buildBed(2.1);
-models.carpet=buildCarpet();models.pouf=buildPouf();models.other=buildOther();
+models.sofa2=buildSofa(2);models.sofa3=buildSofa(3);models.sofa4=buildSofa(4);models.sofa5=buildSofa(5);
+models.sofaCorner=buildSofaCorner(2);models.sofaCorner3=buildSofaCorner(3);models.sofaModular=buildSofaModular();
+models.armchair=buildArmchair(false);models.recliner=buildArmchair(true);models.armchairBig=buildArmchairBig();models.armchairBed=buildArmchairBed();
+models.chairSeat=buildChair(false);models.chairBack=buildChair(true);models.officeStool=buildOfficeStool();models.officeChair=buildOfficeChair();models.directorChair=buildDirectorChair();
+models.mattress90=buildMattress(1.05);models.mattress120=buildMattress(1.3);models.mattress140=buildMattress(1.5);models.mattress160=buildMattress(1.72);models.mattress180=buildMattress(1.95);models.mattress200=buildMattress(2.15);models.mattress220=buildMattress(2.35);
+models.bed1=buildBed(1.5);models.bed2=buildBed(2.1);models.bedHeadboard=buildBedHeadboard();models.bedBase=buildBedBase();
+models.carpet=buildCarpet();models.pouf=buildPouf(1);models.poufSmall=buildPouf(0.64);models.other=buildOther();
 Object.keys(models).forEach(function(k){models[k].position.y=(k==='other')?0.35:0.6;models[k].visible=false;scene.add(models[k])});
 function modelKey(){var it=item(state.cur);if(!it)return 'sofa3';if(it.photo)return 'other';return models[state.variant]?state.variant:(it.defVariant||(it.variants[0]&&it.variants[0].id)||'sofa3')}
 function showModel(){var k=modelKey(),hard=(state.complex==='hard'||state.complex==='stain');
