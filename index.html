@@ -108,7 +108,10 @@ radial-gradient(1100px 700px at 85% -10%, color-mix(in srgb,var(--blob1) 26%, tr
 radial-gradient(900px 600px at -10% 30%, color-mix(in srgb,var(--blob2) 18%, transparent), transparent 60%),
 radial-gradient(1000px 800px at 60% 110%, color-mix(in srgb,var(--blob3) 18%, transparent), transparent 60%),
 var(--wall);}
-.blobwrap{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.bgfx{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none;display:block}
+body.no-bgfx .bgfx{display:none}
+.blobwrap{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;display:none}
+body.no-bgfx .blobwrap{display:block}
 .blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:.55;will-change:transform}
 .b1{width:44vw;height:44vw;left:-12vw;top:-8vw;background:radial-gradient(circle at 35% 35%,var(--blob1),transparent 65%);animation:float1 22s ease-in-out infinite alternate}
 .b2{width:36vw;height:36vw;right:-10vw;top:22vh;background:radial-gradient(circle at 60% 40%,var(--blob2),transparent 65%);animation:float2 26s ease-in-out infinite alternate}
@@ -559,6 +562,7 @@ html{scroll-behavior:auto}
 </head>
 <body data-theme="deep" data-palette="green">
 <div class="bg"></div>
+<canvas class="bgfx" id="bgfx" aria-hidden="true"></canvas>
 <div class="blobwrap" id="blobwrap"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
 <div class="grain"></div>
 <header class="nav" id="nav">
@@ -866,9 +870,202 @@ var PALETTES={
 var THEMES={deep:{n:'Светлая студия',key:0xfff3e3,rim:0x11a06a,fab:0x8f8d88,floor:0xc2d0d9,fog:0xe9eef3,part:0x4fbf94,ring:0x0f9d68}};
 var DEF_STUDIO={key:0.74,angle:35,orbit:0.35,particles:110,glow:0.2,fog:0.016,quality:'med',theme:'deep',wire:false,grid:false};
 function paletteId(){var p=String((typeof state!=='undefined'&&state.biz&&state.biz.palette)||'green');return PALETTES[p]?p:'green'}
+var BGSimplex=(function(){
+ var COLORS={
+  green:['#ffffff','#e9fbf2','#b9f3da','#7fe3c0'],
+  blue:['#ffffff','#e8f1ff','#c4ddff','#9bc4ff'],
+  teal:['#ffffff','#e4fbf7','#b5f3e9','#7fe7de'],
+  orange:['#ffffff','#fff2e4','#ffe0c1','#ffc99a'],
+  violet:['#ffffff','#f2edff','#dfd3ff','#c4b5fd'],
+  red:['#ffffff','#ffecec','#ffd6d6','#fba8a8']
+ };
+ var SPEED=2, SCALE=1.6, STEPS=1, SOFTNESS=.5;
+ var canvas=document.getElementById('bgfx');
+ var api={init:init,setPalette:setPalette,ready:false};
+ var gl=null,program=null,U={},palette='green',rafId=0,running=false,start=0,reduced=false;
+ if(!canvas)return api;
+ try{reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+ var VS=`#version 300 es
+precision mediump float;
+layout(location=0) in vec2 a_pos;
+void main(){gl_Position=vec4(a_pos,0.,1.);}`;
+ var FS=`#version 300 es
+precision mediump float;
+uniform float u_time;
+uniform vec4 u_colors[10];
+uniform float u_colorsCount;
+uniform float u_stepsPerColor;
+uniform float u_softness;
+uniform vec2 u_resolution;
+uniform vec2 u_cssSize;
+uniform float u_scale;
+out vec4 fragColor;
+vec3 permute(vec3 x){return mod(((x*34.0)+1.0)*x,289.0);}
+float snoise(vec2 v){
+ const vec4 C=vec4(0.211324865405187,0.366025403784439,-0.577350269189626,0.024390243902439);
+ vec2 i=floor(v+dot(v,C.yy));
+ vec2 x0=v-i+dot(i,C.xx);
+ vec2 i1=(x0.x>x0.y)?vec2(1.0,0.0):vec2(0.0,1.0);
+ vec4 x12=x0.xyxy+C.xxzz;
+ x12.xy-=i1;
+ i=mod(i,289.0);
+ vec3 p=permute(permute(i.y+vec3(0.0,i1.y,1.0))+i.x+vec3(0.0,i1.x,1.0));
+ vec3 m=max(0.5-vec3(dot(x0,x0),dot(x12.xy,x12.xy),dot(x12.zw,x12.zw)),0.0);
+ m=m*m;m=m*m;
+ vec3 x=2.0*fract(p*C.www)-1.0;
+ vec3 h=abs(x)-0.5;
+ vec3 ox=floor(x+0.5);
+ vec3 a0=x-ox;
+ m*=1.79284291400159-0.85373472095314*(a0*a0+h*h);
+ vec3 g;
+ g.x=a0.x*x0.x+h.x*x0.y;
+ g.yz=a0.yz*x12.xz+h.yz*x12.yw;
+ return 130.0*dot(m,g);
+}
+float getNoise(vec2 uv,float t){
+ float noise=.5*snoise(uv-vec2(0.,.3*t));
+ noise+=.5*snoise(2.*uv+vec2(0.,.32*t));
+ return noise;
+}
+float steppedSmooth(float m,float steps,float softness){
+ float stepT=floor(m*steps)/steps;
+ float f=m*steps-floor(m*steps);
+ float fw=steps*fwidth(m);
+ float s=clamp(softness,0.,.5);
+ float smoothed=smoothstep(.5-s,min(1.,.5+s+fw),f);
+ smoothed=mix(smoothed,f,clamp(2.*softness-1.,0.,1.));
+ return stepT+smoothed/steps;
+}
+void main(){
+ vec2 puv=(gl_FragCoord.xy/u_resolution-.5)*u_cssSize/u_scale*.01;
+ vec2 shape_uv=puv*.1;
+ float t=.2*u_time;
+ float shape=.5+.5*getNoise(shape_uv,t);
+ float mixer=(shape-.5/u_colorsCount)*u_colorsCount;
+ float steps=max(1.,u_stepsPerColor);
+ vec4 gradient=u_colors[0];
+ gradient.rgb*=gradient.a;
+ for(int i=1;i<10;i++){
+  if(i>=int(u_colorsCount))break;
+  float localM=clamp(mixer-float(i-1),0.,1.);
+  localM=steppedSmooth(localM,steps,u_softness);
+  vec4 c=u_colors[i];
+  c.rgb*=c.a;
+  gradient=mix(gradient,c,localM);
+ }
+ if((mixer<0.)||(mixer>(u_colorsCount-1.))){
+  float localM=mixer+1.;
+  if(mixer>(u_colorsCount-1.))localM=mixer-(u_colorsCount-1.);
+  localM=steppedSmooth(localM,steps,u_softness);
+  vec4 cFst=u_colors[0];cFst.rgb*=cFst.a;
+  vec4 cLast=u_colors[int(u_colorsCount-1.)];cLast.rgb*=cLast.a;
+  gradient=mix(cLast,cFst,localM);
+ }
+ vec3 color=gradient.rgb;
+ color+=1./256.*(fract(sin(dot(.014*gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453123)-.5);
+ fragColor=vec4(clamp(color,0.,1.),1.);
+}`;
+ function hexRgb(hex){
+  var s=String(hex||'').replace('#','');
+  if(s.length===3)s=s[0]+s[0]+s[1]+s[1]+s[2]+s[2];
+  return [parseInt(s.slice(0,2),16)/255,parseInt(s.slice(2,4),16)/255,parseInt(s.slice(4,6),16)/255];
+ }
+ function compile(type,src){
+  var sh=gl.createShader(type);gl.shaderSource(sh,src);gl.compileShader(sh);
+  if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(sh)||'shader');
+  return sh;
+ }
+ function fail(err){
+  if(err&&window.console)console.warn('BGSimplex:',err);
+  api.ready=false;running=false;try{cancelAnimationFrame(rafId)}catch(e){}
+  document.body.classList.add('no-bgfx');
+  if(canvas)canvas.style.display='none';
+ }
+ function setPalette(id){
+  palette=COLORS[id]?id:'green';
+  if(!api.ready)return;
+  var cols=COLORS[palette],arr=new Float32Array(40);
+  for(var i=0;i<cols.length;i++){
+   var c=hexRgb(cols[i]);
+   arr[i*4]=c[0];arr[i*4+1]=c[1];arr[i*4+2]=c[2];arr[i*4+3]=1;
+  }
+  gl.uniform4fv(U.colors,arr);
+  gl.uniform1f(U.count,cols.length);
+  if(reduced)draw(0);
+ }
+ function resize(){
+  if(!api.ready)return;
+  var cssW=Math.max(1,window.innerWidth||document.documentElement.clientWidth||1);
+  var cssH=Math.max(1,window.innerHeight||document.documentElement.clientHeight||1);
+  var mobile=false;try{mobile=matchMedia('(max-width:860px)').matches}catch(e){}
+  var dpr=Math.min(window.devicePixelRatio||1,1.5)*(mobile?0.7:0.85);
+  var W=Math.max(1,Math.round(cssW*dpr)),H=Math.max(1,Math.round(cssH*dpr));
+  if(canvas.width!==W||canvas.height!==H){
+   canvas.width=W;canvas.height=H;gl.viewport(0,0,W,H);
+  }
+  gl.uniform2f(U.res,W,H);
+  gl.uniform2f(U.css,cssW,cssH);
+  if(reduced)draw(0);
+ }
+ function draw(sec){
+  if(!api.ready)return;
+  gl.uniform1f(U.time,sec);
+  gl.drawArrays(gl.TRIANGLES,0,3);
+ }
+ function loop(now){
+  if(!running)return;
+  if(!start)start=now;
+  draw((now-start)/1000*SPEED);
+  rafId=requestAnimationFrame(loop);
+ }
+ function init(){
+  try{
+   if(!canvas)return false;
+   gl=canvas.getContext('webgl2',{antialias:false,alpha:false,depth:false,stencil:false,powerPreference:'low-power'});
+   if(!gl){fail();return false}
+   var vs=compile(gl.VERTEX_SHADER,VS),fs=compile(gl.FRAGMENT_SHADER,FS);
+   program=gl.createProgram();gl.attachShader(program,vs);gl.attachShader(program,fs);gl.linkProgram(program);
+   if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(program)||'link');
+   gl.useProgram(program);
+   var buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+   gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+   var aPos=gl.getAttribLocation(program,'a_pos');
+   gl.enableVertexAttribArray(aPos);gl.vertexAttribPointer(aPos,2,gl.FLOAT,false,0,0);
+   U.time=gl.getUniformLocation(program,'u_time');
+   U.colors=gl.getUniformLocation(program,'u_colors');
+   U.count=gl.getUniformLocation(program,'u_colorsCount');
+   U.steps=gl.getUniformLocation(program,'u_stepsPerColor');
+   U.soft=gl.getUniformLocation(program,'u_softness');
+   U.res=gl.getUniformLocation(program,'u_resolution');
+   U.css=gl.getUniformLocation(program,'u_cssSize');
+   U.scale=gl.getUniformLocation(program,'u_scale');
+   gl.uniform1f(U.steps,STEPS);
+   gl.uniform1f(U.soft,SOFTNESS);
+   gl.uniform1f(U.scale,SCALE);
+   gl.disable(gl.DEPTH_TEST);gl.disable(gl.BLEND);
+   api.ready=true;
+   setPalette(palette);
+   resize();
+   window.addEventListener('resize',resize,{passive:true});
+   canvas.addEventListener('webglcontextlost',function(e){e.preventDefault();fail('context lost')});
+   window.addEventListener('pagehide',function(){running=false;try{cancelAnimationFrame(rafId)}catch(e){}});
+   window.addEventListener('pageshow',function(){if(api.ready&&!reduced&&!running){running=true;start=performance.now();rafId=requestAnimationFrame(loop)}});
+   document.addEventListener('visibilitychange',function(){
+    if(document.hidden){running=false;try{cancelAnimationFrame(rafId)}catch(e){}}
+    else if(api.ready&&!reduced&&!running){running=true;start=performance.now();rafId=requestAnimationFrame(loop)}
+   });
+   if(reduced)draw(0);
+   else{running=true;start=performance.now();rafId=requestAnimationFrame(loop)}
+   return true;
+  }catch(err){fail(err);return false}
+ }
+ return api;
+})();
+
 function applyPalette(){
  var id=paletteId(),pal=PALETTES[id];
  document.body.setAttribute('data-palette',id);
+ if(BGSimplex&&BGSimplex.ready)BGSimplex.setPalette(id);
  var th=THEMES.deep;th.ring=pal.ring;th.rim=pal.rim;th.part=pal.part;
  var fl=document.querySelector('link[rel="icon"]');
  if(fl)fl.href='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="'+pal.hex+'"/><path d="M16 6l2.6 7.4L26 16l-7.4 2.6L16 26l-2.6-7.4L6 16l7.4-2.6z" fill="#ffffff"/></svg>');
@@ -1848,6 +2045,7 @@ loop();
 document.addEventListener('visibilitychange',function(){if(document.hidden){cancelAnimationFrame(rafId);running=false}else if(!running){running=true;clock.getDelta();loop()}});
 }
 /* ---------- init ---------- */
+try{BGSimplex.init()}catch(e){document.body.classList.add('no-bgfx')}
 /* Персонализация демо через ссылку: ?palette=blue&brand=Название (палитры: green, blue, teal, orange, violet, red) */
 try{
   var qs=new URLSearchParams(location.search);
