@@ -744,7 +744,28 @@ body.wz-app .wz-draft{padding:8px 9px;margin:4px 0 5px}
 body.wz-app .wz-details{margin-top:5px;padding-top:5px}
 body.wz-app .wz-more-actions{grid-template-columns:1fr 1fr;gap:5px;margin-top:6px}
 body.wz-app .wz-more-actions .addbtn,body.wz-app .wz-more-add{min-height:40px;padding:7px 6px;font-size:12px;line-height:1.2;white-space:normal}
-@media (max-width:860px) and (max-height:600px){
+body.wz-app .wz-step.wz-fill{display:flex;flex-direction:column}
+body.wz-app .wz-step.wz-fill>.wz-q{flex:none}
+body.wz-app .wz-step.wz-fill .wz-items,body.wz-app .wz-step.wz-fill .wz-choices,body.wz-app .wz-step.wz-fill .wz-extras{flex:1 1 auto;min-height:0}
+body.wz-app .wz-step.wz-fill .wz-items{grid-auto-rows:minmax(58px,1fr)}
+body.wz-app .wz-step.wz-fill .wz-choices,body.wz-app .wz-step.wz-fill .wz-extras{grid-auto-rows:minmax(42px,1fr)}
+body.wz-app .wz-step[data-step="item"] .wz-item{justify-content:center;min-height:0}
+body.wz-app .wz-step[data-step="item"] .wz-item b{font-size:clamp(11.5px,1.6svh,13.5px)}
+body.wz-app .wz-step[data-step="item"] .wz-item small{font-size:clamp(9px,1.25svh,11px)}
+body.wz-app .wz-step[data-step="item"] .wz-item .wz-item-ic{width:clamp(32px,5.4svh,46px);height:clamp(32px,5.4svh,46px)}
+body.wz-app .wz-step[data-step="item"] .wz-item .wz-item-ic svg.ic{width:clamp(18px,3svh,26px);height:clamp(18px,3svh,26px)}
+body.wz-app .wz-step[data-count="2"] .wz-choices,body.wz-app .wz-step[data-count="3"] .wz-choices{grid-template-columns:1fr}
+body.wz-app .wz-step[data-count="2"] .wz-choice{font-size:clamp(17px,2.7svh,24px);justify-content:center;align-items:center;text-align:center;padding:14px}
+body.wz-app .wz-step[data-count="2"] .wz-choice small{font-size:clamp(12px,1.8svh,15px)}
+body.wz-app .wz-step[data-count="3"] .wz-choice{font-size:clamp(15px,2.4svh,21px);justify-content:center;align-items:center;text-align:center;padding:12px}
+body.wz-app .wz-step[data-count="3"] .wz-choice small{font-size:clamp(11px,1.7svh,14px)}
+body.wz-app .wz-step[data-count="4"] .wz-choice{font-size:clamp(14px,2.2svh,19px);justify-content:center;align-items:center;text-align:center}
+body.wz-app .wz-step[data-count="5"] .wz-choice,body.wz-app .wz-step[data-count="6"] .wz-choice,body.wz-app .wz-step[data-count="7"] .wz-choice,body.wz-app .wz-step[data-count="8"] .wz-choice{font-size:clamp(13px,1.9svh,16px)}
+body.wz-app .wz-step[data-step="extras"] .wz-extra{min-height:0}
+body.wz-app .wz-step[data-step="extras"] .wz-pricebar,body.wz-app .wz-step[data-step="other"] .wz-pricebar{flex:none}
+body.wz-app .wz-step[data-step="other"] .wz-field{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
+body.wz-app .wz-step[data-step="other"] textarea{flex:1 1 auto;min-height:60px}
+body.wz-app .wz-step[data-step="more"] .wz-more-actions{margin-top:auto}@media (max-width:860px) and (max-height:600px){
  body.wz-app .wz-visual{height:clamp(140px,31svh,210px)}
 }
 }
@@ -1734,6 +1755,10 @@ function renderWizard(opts){
  else if(state.wzStep==='other')html=wizHtmlOther();
  else html=wizHtmlMore();
  box.innerHTML=html;
+ box.setAttribute('data-step',state.wzStep);
+ box.classList.toggle('wz-fill',['item','variant','fabric','complex','extras','other','more'].indexOf(state.wzStep)>-1);
+ var gsel=state.wzStep==='item'?'.wz-items':state.wzStep==='extras'?'.wz-extras':(state.wzStep==='variant'||state.wzStep==='fabric'||state.wzStep==='complex')?'.wz-choices':'';
+ var gbox=gsel?box.querySelector(gsel):null;box.setAttribute('data-count',gbox?String(Math.min(gbox.children.length,9)):'0');
  var p='';for(var i=0;i<steps.length;i++)p+='<i class="'+(i<idx?'done':i===idx?'on':'')+'"></i>';
  var pe=$('#wzProgress');if(pe)pe.innerHTML=p;
  var sc=$('#wzStepCount');if(sc)sc.textContent='Шаг '+(idx+1)+' из '+steps.length;
