@@ -678,33 +678,34 @@ body.typing .wz-visual{position:static}
 .wz-intro h1{font-size:22px;line-height:1.15;margin:0;letter-spacing:-.02em}
 .wz-grid{gap:10px}
 .wz-visual{top:calc(var(--nav-h) + 4px)}
-.wz-visual .stage{height:clamp(170px,26svh,235px);border-radius:22px}
+body.wz-scrollaway .wz-visual{position:static!important;top:auto!important}
+.wz-visual .stage{height:clamp(148px,22svh,205px);border-radius:22px}
 .wz-content{gap:12px}
-.wz-card{padding:15px 14px 14px;border-radius:24px}
-.wz-top{margin-bottom:10px;gap:8px}
+.wz-card{padding:12px 12px 12px;border-radius:22px}
+.wz-top{margin-bottom:8px;gap:8px}
 .wz-step{min-height:0}
-.wz-q{font-size:20px;margin-bottom:5px}
-.wz-hint{font-size:12.5px;margin-bottom:10px}
-.wz-items{gap:7px}
-.wz-item{padding:9px 4px 8px;min-height:84px;border-radius:14px;gap:4px}
+.wz-q{font-size:19px;margin-bottom:4px}
+.wz-hint{font-size:12px;margin-bottom:8px;line-height:1.35}
+.wz-items{gap:6px}
+.wz-item{padding:8px 4px 7px;min-height:76px;border-radius:14px;gap:3px}
 .wz-item .wz-item-ic{width:32px;height:32px;border-radius:10px}
 .wz-item .wz-item-ic svg.ic{width:19px;height:19px}
 .wz-item b{font-size:11.5px;line-height:1.12}
 .wz-item small{font-size:9.5px}
-.wz-choices{gap:7px}
-.wz-choice{padding:11px 12px;font-size:12.5px;border-radius:13px;min-height:50px}
+.wz-choices{gap:6px}
+.wz-choice{padding:9px 11px;font-size:12.5px;border-radius:12px;min-height:44px}
 .wz-choice small{font-size:10.5px}
-.wz-extras{gap:7px}
-.wz-extra{padding:10px 11px;font-size:12.5px;min-height:48px}
-.wz-pricebar{padding-top:11px;margin-top:11px}
-.wz-pb-value{font-size:23px}
-.wz-nav{margin-top:8px;padding-top:10px}
-.wz-nav .wz-next{min-width:120px;padding:12px 20px}
-.wz-draft{padding:12px;margin:9px 0 10px}
-.wz-draft-head b{font-size:13px}
-.wz-draft .wz-draft-price{font-size:18px}
-.wz-more-actions{grid-template-columns:1fr;gap:7px;margin-top:10px}
-.wz-more-actions .addbtn,.wz-more-add{min-height:48px;padding:12px;font-size:13px}
+.wz-extras{gap:6px}
+.wz-extra{padding:8px 10px;font-size:12px;min-height:44px}
+.wz-pricebar{padding-top:9px;margin-top:9px}
+.wz-pb-value{font-size:21px}
+.wz-nav{margin-top:6px;padding-top:8px}
+.wz-back{padding:8px 4px;font-size:13px}
+.wz-draft{padding:9px 10px;margin:5px 0 6px}
+.wz-draft-head b{font-size:12.5px}
+.wz-draft .wz-draft-price{font-size:17px}
+.wz-more-actions{grid-template-columns:1fr;gap:4px;margin-top:5px}
+.wz-more-actions .addbtn,.wz-more-add{min-height:42px;padding:9px 12px;font-size:13px}
 }
 @media (prefers-reduced-motion:reduce){
 .wz-item,.wz-choice,.wz-more-add{transition:none}
@@ -1707,6 +1708,17 @@ function renderWizard(opts){
  updateHud();syncDraftScene();
  if(opts.focusHeading){var h=$('#wzQuestion');if(h){try{h.focus({preventScroll:true})}catch(e){}}}
  else if(focusSel){var fe=box.querySelector(focusSel);if(fe){try{fe.focus({preventScroll:true})}catch(e){fe.focus()}}}
+ fitWizardMobile();
+}
+/* Если шаг мастера не помещается по высоте в экран телефона — верхний 3D-блок перестаёт быть липким
+   и уезжает вместе со страницей при прокрутке, чтобы карточке хватило места. */
+function fitWizardMobile(){
+ var mob=window.matchMedia&&window.matchMedia('(max-width:860px)').matches;
+ if(!mob||document.body.classList.contains('wz-checkout')){document.body.classList.remove('wz-scrollaway');return;}
+ var card=$('#wizard');
+ if(!card){document.body.classList.remove('wz-scrollaway');return;}
+ var bottom=card.getBoundingClientRect().bottom+window.scrollY;
+ document.body.classList.toggle('wz-scrollaway',bottom>window.innerHeight+1);
 }
 function ensureWizardVisible(){
  if(!window.matchMedia||!window.matchMedia('(max-width:1020px)').matches)return;
@@ -2695,7 +2707,7 @@ if(window.matchMedia&&window.matchMedia('(max-width:860px)').matches){
 }else{
  try{BGSimplex.init()}catch(e){document.body.classList.add('no-bgfx')}
 }
-/* Персонализация демо через ссылку: ?palette=blue&brand=Название (палитры: green, blue, teal, orange, violet, red) */
+window.addEventListener('resize',function(){fitWizardMobile()});window.addEventListener('orientationchange',function(){setTimeout(fitWizardMobile,120)});window.addEventListener('load',function(){fitWizardMobile()});setTimeout(fitWizardMobile,350);/* Персонализация демо через ссылку: ?palette=blue&brand=Название (палитры: green, blue, teal, orange, violet, red) */
 try{
   var qs=new URLSearchParams(location.search);
   var qp=String(qs.get('palette')||'').toLowerCase();
