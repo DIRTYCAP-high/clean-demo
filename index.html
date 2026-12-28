@@ -672,7 +672,10 @@ body.typing .wz-visual{position:static}
 }
 @media (max-width:860px){
 .blob{animation:none}
-#config{padding-top:6px}
+#config{padding-top:6px;padding-bottom:64px}
+body.wz-initial #config{padding-bottom:8px}
+body.wz-initial footer{display:none}
+body.wz-initial .wz-visual .stage{height:var(--wz-stage-h,clamp(148px,22svh,205px))}
 .wz-intro{position:absolute!important;width:1px;height:1px;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
 .wz-intro .eyebrow,.wz-intro .lead{display:none}
 .wz-intro h1{font-size:22px;line-height:1.15;margin:0;letter-spacing:-.02em}
@@ -1714,9 +1717,23 @@ function renderWizard(opts){
    и уезжает вместе со страницей при прокрутке, чтобы карточке хватило места. */
 function fitWizardMobile(){
  var mob=window.matchMedia&&window.matchMedia('(max-width:860px)').matches;
- if(!mob||document.body.classList.contains('wz-checkout')){document.body.classList.remove('wz-scrollaway');return;}
+ var root=document.documentElement;
+ if(!mob||document.body.classList.contains('wz-checkout')){
+  document.body.classList.remove('wz-scrollaway','wz-initial');root.style.removeProperty('--wz-stage-h');return;
+ }
  var card=$('#wizard');
- if(!card){document.body.classList.remove('wz-scrollaway');return;}
+ if(!card){document.body.classList.remove('wz-scrollaway','wz-initial');root.style.removeProperty('--wz-stage-h');return;}
+ var initial=(state.wzStep==='item'&&!wzTouched);
+ document.body.classList.toggle('wz-initial',initial);
+ if(initial){
+  document.body.classList.remove('wz-scrollaway');
+  var navEl=$('#nav'),stageTop=(navEl?navEl.offsetHeight:0)+6;
+  var avail=window.innerHeight-stageTop-10-card.getBoundingClientRect().height-8;
+  var h=Math.max(148,Math.min(320,Math.round(avail)));
+  root.style.setProperty('--wz-stage-h',h+'px');
+  return;
+ }
+ root.style.removeProperty('--wz-stage-h');
  var bottom=card.getBoundingClientRect().bottom+window.scrollY;
  document.body.classList.toggle('wz-scrollaway',bottom>window.innerHeight+1);
 }
@@ -1730,7 +1747,7 @@ function ensureWizardVisible(){
  }
 }
 function goWizardStep(step){
- state.wzStep=step;clearWzError();
+ state.wzStep=step;clearWzError();if(step!=='item')wzTouched=true;
  var isCheckout=step==='checkout';
  document.body.classList.toggle('wz-checkout',isCheckout);
  renderWizard({focusHeading:!isCheckout});
@@ -2293,7 +2310,7 @@ $('#fPhotos').addEventListener('change',function(e){
 document.addEventListener('click',function(e){var pre=e.target&&e.target.closest?e.target.closest('#ordText'):null;if(pre&&state.lastOrder&&state.lastOrder.text)copyText(state.lastOrder.text,'Смета скопирована',null)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeDrawer()});
 /* ---------- телефон: 3D-сцена прилипает к верху над каталогом и настройками ---------- */
-var mobMQ=window.matchMedia('(max-width:860px)'),mobWrap=null;
+var mobMQ=window.matchMedia('(max-width:860px)'),mobWrap=null,wzTouched=false;
 function layoutStage(){
  var panel=$('.panel'),flow=$('.flow'),stage=$('#stage');
  if(!panel||!flow||!stage)return;
