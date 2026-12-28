@@ -672,9 +672,8 @@ body.typing .wz-visual{position:static}
 }
 @media (max-width:860px){
 .blob{animation:none}
-#config{padding-top:6px;padding-bottom:64px}
+#config{padding-top:6px;padding-bottom:24px}
 body.wz-initial #config{padding-bottom:8px}
-body.wz-initial footer{display:none}
 body.wz-initial .wz-visual .stage{height:var(--wz-stage-h,clamp(148px,22svh,205px))}
 .wz-intro{position:absolute!important;width:1px;height:1px;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
 .wz-intro .eyebrow,.wz-intro .lead{display:none}
@@ -838,12 +837,6 @@ body.wz-scrollaway .wz-visual{position:static!important;top:auto!important}
 </div>
 </section>
 </main>
-<footer>
-<div class="foot">
-<span id="footBrand">ДИАНА</span>
-<span id="footContacts"></span>
-</div>
-</footer>
 <div class="scrim" id="scrim" data-action="close-drawer"></div>
 <aside class="drawer" id="drawer" aria-label="Карточка предмета">
 <button class="mini x" data-action="close-drawer" aria-label="Закрыть"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -1859,13 +1852,8 @@ function renderCart(){
  store.set('aura_cart_v2',state.cart)}
 var shownTotal=0,targetTotal=0;
 function brandTitle(){return BRAND.name+(BRAND.sub?' — '+BRAND.sub:'')}
-function renderBrand(){var bn=$('#brandName');if(bn)bn.textContent=BRAND.name;var bs=$('#brandSub');if(bs)bs.textContent=BRAND.sub;var fb=$('#footBrand');if(fb)fb.textContent=BRAND.name;document.title=brandTitle()}
-function renderContacts(){
- var parts=[],tg=String(state.biz.tg||'').trim(),vk=String(state.biz.vk||'').trim(),mx=String(state.biz.max||'').trim();
- if(tg)parts.push('Telegram: <a href="https://t.me/'+esc(tg)+'" target="_blank" rel="noopener">@'+esc(tg)+'</a>');
- if(vk)parts.push('ВКонтакте: <a href="https://vk.ru/'+esc(vk)+'" target="_blank" rel="noopener">vk.ru/'+esc(vk)+'</a>');
- if(mx){var mxText=mx.replace(/^https?:\/\//,'').replace(/\/+$/,'');parts.push('MAX: <a href="'+esc(mx)+'" target="_blank" rel="noopener">'+esc(mxText)+'</a>')}
- $('#footContacts').innerHTML=parts.join(' · ')}
+function renderBrand(){var bn=$('#brandName');if(bn)bn.textContent=BRAND.name;var bs=$('#brandSub');if(bs)bs.textContent=BRAND.sub;document.title=brandTitle()}
+function renderContacts(){}
 function renderAll(){renderBrand();renderWizard();renderCart();renderContacts()}
 /* ---------- drawer ---------- */
 function openDrawer(id){var i=item(id)||item(state.cur);if(!i)return;
