@@ -41,7 +41,7 @@
 body[data-theme="deep"]{
 color-scheme:light;
 --bg0:#eef0f5; --bg1:#f7f8fb; --surface:rgba(255,255,255,.6); --surface2:rgba(255,255,255,.8); --overlay:rgba(255,255,255,.62); --scrim:rgba(18,22,34,.2);
---ink:#1d1d1f; --muted:rgba(60,60,67,.68); --line:rgba(0,0,0,.08); --line2:rgba(0,0,0,.12);
+ --ink:#1d1d1f; --muted:rgba(60,60,67,.82); --line:rgba(0,0,0,.08); --line2:rgba(0,0,0,.12);
 --acc1:#10b981; --acc2:#0e7a44; --acc3:#ff9500; --acc4:#ff3b30;
 --ok:#10b981; --warn:#ff9f0a; --bad:#ff3b30; --info:#32ade6;
 --tint-ink:#0e7a44; --ok-ink:#0e7a44; --warn-ink:#a05a00;
@@ -227,14 +227,14 @@ transition:transform var(--dur-fast) var(--ease-out),background-color .2s var(--
 .sbtn:hover{background:var(--field-hover);transform:translateY(-1px);box-shadow:var(--hi),var(--sh)}
 }
 .sbtn:active{transform:scale(.96)}
-.fchip small{opacity:.72;font-weight:600;font-size:11px;margin-left:5px}
+.fchip small{opacity:.88;font-weight:600;font-size:11px;margin-left:5px}
 /* ================= PANELS ================= */
 .panel{grid-area:panel;display:grid;grid-template-columns:1.15fr .85fr;gap:20px;min-width:0}
 .cardbox{position:relative;padding:22px;border-radius:var(--r-xl);
 background:linear-gradient(165deg,var(--glass-top),var(--glass) 38%);
 -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--edge);box-shadow:var(--hi),var(--sh);min-width:0}
-.cardbox h3{font-family:var(--font-d);font-size:18px;font-weight:700;letter-spacing:-.015em;margin-bottom:14px;display:flex;align-items:center;gap:9px}
-.cardbox h3 svg.ic{color:var(--ok-ink)}
+.cardbox h2{font-family:var(--font-d);font-size:18px;font-weight:700;letter-spacing:-.015em;margin:0 0 14px;display:flex;align-items:center;gap:9px}
+.cardbox h2 svg.ic{color:var(--ok-ink)}
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .toolbar .search{position:relative;flex:1;min-width:150px}
 .toolbar .search svg.ic{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--muted);pointer-events:none}
@@ -248,6 +248,8 @@ transition:background-color .2s var(--ease-out),color .15s var(--ease-out),box-s
 .fchip:active{transform:scale(.96)}
 .fchip.on{background:var(--acc2);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 4px 14px color-mix(in srgb,var(--acc2) 35%,transparent)}
 .catalog{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.item-wrap{position:relative;display:flex;min-width:0}
+.item-wrap>.item{flex:1;min-width:0}
 .item{position:relative;padding:14px;border-radius:var(--r-lg);border:1px solid var(--edge-soft);background:var(--tile);text-align:left;color:var(--ink);box-shadow:var(--hi);
 transition:transform var(--dur-ui) var(--ease-out),box-shadow var(--dur-ui) var(--ease-out),background-color .2s var(--ease-out),border-color .2s var(--ease-out)}
 @media (hover:hover) and (pointer:fine){
@@ -263,10 +265,10 @@ box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 4px 12px color-mix(in srgb,var(-
 .item b{display:block;font-size:14px;font-weight:600;letter-spacing:-.01em}
 .item .pr{font-family:var(--font-d);font-size:13.5px;font-weight:600;color:var(--ink);opacity:.85;margin-top:3px;font-variant-numeric:tabular-nums}
 .item .cat{font-size:10.5px;color:var(--muted);font-weight:600;letter-spacing:.05em;text-transform:uppercase}
-.item .quick{position:absolute;top:10px;right:10px;width:28px;height:28px;border-radius:50%;border:1px solid var(--edge-soft);background:var(--field);color:var(--ok-ink);
+.item-wrap .quick{position:absolute;top:10px;right:10px;width:28px;height:28px;border-radius:50%;border:1px solid var(--edge-soft);background:var(--field);color:var(--ok-ink);
 display:grid;place-items:center;transition:background-color .2s,color .2s,transform var(--dur-fast) var(--ease-out)}
 @media (hover:hover) and (pointer:fine){
-.item .quick:hover{background:var(--ok);color:#fff;transform:scale(1.08)}
+.item-wrap .quick:hover{background:var(--ok);color:#fff;transform:scale(1.08)}
 }
 .opts{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
 .optrow{margin-bottom:14px}
@@ -391,7 +393,9 @@ background:color-mix(in srgb,var(--warn) 14%,transparent);border:1px solid color
 .success pre{cursor:pointer}
 .success pre:hover{border-color:var(--acc2)}
 /* ================= PHOTO UPLOAD (Pro) ================= */
-.photo-up{margin-top:2px}
+.photo-up{position:relative;margin-top:2px}
+.photo-up input[type=file]{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
+.photo-up:focus-within .photo-btn{outline:2px solid var(--acc2);outline-offset:2px}
 .photo-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:11px 14px;border-radius:var(--r-sm);
  border:1.5px dashed color-mix(in srgb,var(--acc2) 45%,transparent);background:color-mix(in srgb,var(--acc2) 7%,var(--field));
  font-size:13px;font-weight:600;color:var(--tint-ink);cursor:pointer;transition:background-color .2s,border-color .2s,transform var(--dur-fast) var(--ease-out);text-align:center}
@@ -429,7 +433,7 @@ box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -1px 0 rgba(0,0,0,.12),0 8
 /* ================= FOOTER ================= */
 footer{padding:28px clamp(14px,3vw,34px);border-top:1px solid var(--line);background:var(--glass-strong);
 -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);position:relative;z-index:1}
-.foot{max-width:1440px;margin:0 auto;display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:space-between;font-size:13px;color:var(--muted)}
+.foot{width:100%;max-width:none;margin:0;display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:space-between;font-size:13px;color:var(--muted)}
 .foot a{font-weight:600;color:var(--tint-ink);transition:opacity .2s}
 .foot a:hover{opacity:.7}
 /* ================= SCRIM / DRAWER (floating glass sheet) ================= */
@@ -507,14 +511,14 @@ h1{font-size:clamp(25px,7.4vw,34px);line-height:1.1;margin:12px 0 10px}
 body.typing .mob-wrap .stage{position:relative;top:auto}
 .panel{gap:12px}
 .cardbox{padding:16px;border-radius:24px}
-.cardbox h3{font-size:16px;margin-bottom:12px}
+.cardbox h2{font-size:16px;margin:0 0 12px}
 .catalog{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
 .item{padding:12px;border-radius:18px}
 .item .pic{width:38px;height:38px;border-radius:11px;margin-bottom:8px}
 .item .pic svg.ic{width:21px;height:21px}
 .item b{font-size:13.5px}
 .item .pr{font-size:12.5px}
-.item .quick{top:8px;right:8px;width:26px;height:26px}
+.item-wrap .quick{top:8px;right:8px;width:26px;height:26px}
 .unitline .u{font-size:25px}
 .cartlist li{gap:8px;padding:10px}
 .cinfo b{font-size:13px;line-height:1.3}
@@ -562,10 +566,148 @@ body.has-cart .toasts{bottom:88px}
 .drawer.show{transform:none;opacity:1;transition:opacity 200ms ease}
 .mbar{transition:opacity 200ms ease}
 @starting-style{.mbar{opacity:0;transform:none}}
-.iconbtn:hover,.cta:hover,.sbtn:hover,.item:hover,.item:active,.item .quick:hover,.addbtn:hover,.step:hover,
+.iconbtn:hover,.cta:hover,.sbtn:hover,.item:hover,.item:active,.item-wrap .quick:hover,.addbtn:hover,.step:hover,
 .iconbtn:active,.cta:active,.sbtn:active,.fchip:active,.stepper button:active,.addbtn:active,.mini:active,.photo-btn:active{transform:none}
 .switch i,.switch i::after{transition:none}
 html{scroll-behavior:auto}
+}
+/* ================= WIZARD CONFIGURATOR ================= */
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.wz-shell{max-width:1320px}
+.wz-intro{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin:0 0 20px}
+.wz-intro h1{font-size:clamp(27px,3vw,42px);line-height:1.08;margin:10px 0 8px}
+.wz-intro .lead{font-size:15px;max-width:72ch}
+.wz-grid{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:22px;align-items:start}
+.wz-visual{position:sticky;top:calc(var(--nav-h) + 16px);min-width:0}
+.wz-visual .stage{width:100%;height:clamp(400px,62vh,610px)}
+.wz-content{min-width:0;display:flex;flex-direction:column;gap:18px}
+.wz-card{padding:20px 22px 18px;scroll-margin-top:calc(var(--nav-h) + 16px)}
+.wz-top{display:flex;align-items:center;gap:10px;margin-bottom:14px;min-height:24px;flex-wrap:wrap}
+.wz-progress{display:flex;gap:5px;flex:1;min-width:120px}
+.wz-progress i{height:5px;border-radius:999px;background:var(--field);flex:1;transition:background-color .2s}
+.wz-progress i.done{background:var(--acc2);opacity:.45}
+.wz-progress i.on{background:linear-gradient(90deg,var(--acc2),var(--acc1))}
+.wz-stepcount{font-size:11px;font-weight:700;letter-spacing:.03em;color:var(--muted);white-space:nowrap}
+.wz-cartpill{border:1px solid color-mix(in srgb,var(--acc2) 28%,transparent);background:color-mix(in srgb,var(--acc2) 9%,var(--tile));color:var(--tint-ink);border-radius:999px;padding:6px 10px;font-family:inherit;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+.wz-cartpill:hover{background:color-mix(in srgb,var(--acc2) 14%,var(--tile))}
+.wz-step{min-height:320px}
+.wz-q{font-family:var(--font-d);font-size:24px;line-height:1.15;letter-spacing:-.02em;font-weight:700;margin:0 0 6px;outline:none}
+.wz-hint{font-size:13px;color:var(--muted);line-height:1.45;margin:0 0 14px;max-width:62ch}
+.wz-items{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.wz-item{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;padding:11px 6px 10px;border-radius:16px;border:1.5px solid var(--edge-soft);background:var(--tile);color:var(--ink);cursor:pointer;text-align:center;min-height:94px;box-shadow:var(--hi);transition:transform .16s var(--ease-out),border-color .16s,background-color .16s,box-shadow .16s}
+.wz-item.on{border-color:color-mix(in srgb,var(--acc2) 65%,transparent);background:color-mix(in srgb,var(--acc2) 12%,var(--tile));box-shadow:var(--hi),0 0 0 3px color-mix(in srgb,var(--acc2) 24%,transparent)}
+.wz-item .wz-item-ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,color-mix(in srgb,var(--ok) 50%,#fff),var(--ok) 55%,color-mix(in srgb,var(--ok) 62%,var(--acc-dark)));box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 4px 12px color-mix(in srgb,var(--ok) 30%,transparent)}
+.wz-item .wz-item-ic svg.ic{width:22px;height:22px}
+.wz-item b{font-size:12.5px;font-weight:700;line-height:1.15;letter-spacing:-.01em}
+.wz-item small{font-size:10.5px;color:var(--muted);font-weight:600;line-height:1.2;white-space:nowrap}
+.wz-item.on small{color:var(--tint-ink)}
+.wz-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.wz-choice{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-height:54px;padding:11px 14px;border-radius:14px;border:1.5px solid var(--edge-soft);background:var(--tile);color:var(--ink);text-align:left;font-family:inherit;font-size:13.5px;font-weight:700;line-height:1.25;cursor:pointer;box-shadow:var(--hi);transition:transform .16s var(--ease-out),border-color .16s,background-color .16s,box-shadow .16s}
+.wz-choice small{font-size:11.5px;font-weight:600;color:var(--muted);line-height:1.3}
+.wz-choice.on{border-color:color-mix(in srgb,var(--acc2) 65%,transparent);background:color-mix(in srgb,var(--acc2) 12%,var(--tile));box-shadow:var(--hi),0 0 0 3px color-mix(in srgb,var(--acc2) 24%,transparent)}
+.wz-choice.on small{color:var(--tint-ink)}
+.wz-choices.cols3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.wz-field{margin-top:12px}
+.wz-field label{display:block;font-size:11.5px;font-weight:600;color:var(--muted);margin-bottom:5px}
+.wz-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wz-extras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.wz-extra{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:54px;padding:10px 12px;border-radius:14px;border:1px solid var(--edge-soft);background:var(--tile);cursor:pointer;font-size:13px;font-weight:600;line-height:1.25;box-shadow:var(--hi)}
+.wz-extra small{display:block;font-size:11px;color:var(--muted);font-weight:600;margin-top:2px}
+.wz-extra input{width:20px;height:20px;accent-color:var(--acc2);flex:none;cursor:pointer}
+.wz-extra:has(input:checked){border-color:color-mix(in srgb,var(--acc2) 55%,transparent);background:color-mix(in srgb,var(--acc2) 9%,var(--tile))}
+.wz-pricebar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.wz-pb-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.wz-pb-value{font-family:var(--font-d);font-size:26px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.wz-pricebar.wz-pricebar-top{margin-top:0;margin-bottom:12px;padding-top:0;border-top:0}
+.wz-error{display:none;margin-top:8px;font-size:12.5px;font-weight:600;color:var(--bad)}
+.wz-error.show{display:block}
+.wz-draft{margin:12px 0 14px;padding:14px;border-radius:16px;background:var(--tile);border:1px solid var(--edge-soft);box-shadow:var(--hi)}
+.wz-draft-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.wz-draft-head b{display:block;min-width:0;font-size:14px;font-weight:700;line-height:1.35}
+.wz-draft-price{flex:none;font-family:var(--font-d);font-size:20px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink)}
+.wz-details{margin-top:9px;padding-top:9px;border-top:1px solid var(--line)}
+.wz-detail{display:block;font-size:12px;color:var(--muted);line-height:1.5;overflow-wrap:anywhere}
+.wz-detail+.wz-detail{margin-top:3px}
+.wz-more-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.wz-more-actions .addbtn{font-size:13.5px;padding:13px 12px;min-height:50px}
+.wz-more-add{width:100%;min-height:50px;padding:13px 12px;border-radius:var(--r-md);border:1px solid color-mix(in srgb,var(--acc2) 38%,transparent);background:var(--field);color:var(--tint-ink);font-family:inherit;font-weight:600;font-size:13.5px;cursor:pointer;transition:background-color .2s,transform var(--dur-fast) var(--ease-out)}
+.wz-more-add:hover{background:var(--field-hover)}
+.wz-more-add:active{transform:scale(.97)}
+.wz-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding-top:12px;border-top:1px solid var(--line)}
+.wz-back{border:none;background:none;color:var(--tint-ink);font-family:inherit;font-weight:600;font-size:13px;padding:10px 4px;cursor:pointer;border-radius:10px}
+.wz-back:hover{text-decoration:underline}
+.wz-back[hidden],.wz-next[hidden],.wz-cartpill[hidden]{display:none!important}
+.wz-nav .wz-next{width:auto;min-width:132px;flex:none;padding:12px 22px;margin-left:auto;font-size:14px}
+.wz-carthead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.wz-carthead h2{margin:0}
+.wz-cart-back{border:none;background:none;color:var(--tint-ink);font-family:inherit;font-weight:600;font-size:12.5px;padding:6px 2px;cursor:pointer}
+.wz-cart-back:hover{text-decoration:underline}
+#cartBox{display:none}
+body.wz-checkout #cartBox{display:block}
+body.wz-checkout .wz-card{display:none}
+#wizard{scroll-margin-top:calc(var(--nav-h) + 14px)}
+@media (hover:hover) and (pointer:fine){
+.wz-item:hover,.wz-choice:hover{background:var(--tile-hover);border-color:color-mix(in srgb,var(--acc2) 35%,var(--edge-soft))}
+.wz-item.on:hover,.wz-choice.on:hover{background:color-mix(in srgb,var(--acc2) 14%,var(--tile))}
+.wz-item:hover{transform:translateY(-1px)}
+}
+.wz-item:active,.wz-choice:active{transform:scale(.98)}
+@media (min-width:1021px) and (max-height:820px){
+#config{padding-top:26px}
+.wz-intro{margin-bottom:12px}
+.wz-visual .stage{height:clamp(360px,58vh,520px)}
+.wz-step{min-height:280px}
+.wz-card{padding-top:16px;padding-bottom:14px}
+.wz-top{margin-bottom:10px}
+}
+@media (max-width:1020px){
+.wz-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+.wz-visual{position:sticky;top:calc(var(--nav-h) + 8px);z-index:20}
+.wz-visual .stage{height:clamp(190px,27svh,260px);border-radius:24px;box-shadow:0 8px 24px rgba(20,40,30,.14),0 2px 6px rgba(20,40,30,.08)}
+.wz-intro{margin-bottom:12px}
+.wz-intro h1{font-size:clamp(24px,4.3vw,34px)}
+body.wz-checkout .wz-visual{display:none}
+body.wz-checkout .wz-grid{display:block}
+body.typing .wz-visual{position:static}
+}
+@media (max-width:860px){
+.blob{animation:none}
+#config{padding-top:6px}
+.wz-intro{position:absolute!important;width:1px;height:1px;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.wz-intro .eyebrow,.wz-intro .lead{display:none}
+.wz-intro h1{font-size:22px;line-height:1.15;margin:0;letter-spacing:-.02em}
+.wz-grid{gap:10px}
+.wz-visual{top:calc(var(--nav-h) + 4px)}
+.wz-visual .stage{height:clamp(170px,26svh,235px);border-radius:22px}
+.wz-content{gap:12px}
+.wz-card{padding:15px 14px 14px;border-radius:24px}
+.wz-top{margin-bottom:10px;gap:8px}
+.wz-step{min-height:0}
+.wz-q{font-size:20px;margin-bottom:5px}
+.wz-hint{font-size:12.5px;margin-bottom:10px}
+.wz-items{gap:7px}
+.wz-item{padding:9px 4px 8px;min-height:84px;border-radius:14px;gap:4px}
+.wz-item .wz-item-ic{width:32px;height:32px;border-radius:10px}
+.wz-item .wz-item-ic svg.ic{width:19px;height:19px}
+.wz-item b{font-size:11.5px;line-height:1.12}
+.wz-item small{font-size:9.5px}
+.wz-choices{gap:7px}
+.wz-choice{padding:11px 12px;font-size:12.5px;border-radius:13px;min-height:50px}
+.wz-choice small{font-size:10.5px}
+.wz-extras{gap:7px}
+.wz-extra{padding:10px 11px;font-size:12.5px;min-height:48px}
+.wz-pricebar{padding-top:11px;margin-top:11px}
+.wz-pb-value{font-size:23px}
+.wz-nav{margin-top:8px;padding-top:10px}
+.wz-nav .wz-next{min-width:120px;padding:12px 20px}
+.wz-draft{padding:12px;margin:9px 0 10px}
+.wz-draft-head b{font-size:13px}
+.wz-draft .wz-draft-price{font-size:18px}
+.wz-more-actions{grid-template-columns:1fr;gap:7px;margin-top:10px}
+.wz-more-actions .addbtn,.wz-more-add{min-height:48px;padding:12px;font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){
+.wz-item,.wz-choice,.wz-more-add{transition:none}
 }
 </style>
 </head>
@@ -576,22 +718,19 @@ html{scroll-behavior:auto}
 <div class="grain"></div>
 <header class="nav" id="nav">
 <a class="brand" href="#config"><span class="mark"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/></svg></span><span><span id="brandName">ДИАНА</span><small id="brandSub">химчистка мебели</small></span></a>
-<nav class="navlinks" id="navlinks">
-<a href="#config" class="on">Конфигуратор</a><a href="#process">Процесс</a>
-</nav>
-<div class="navbtns">
-<a class="cta" href="#config">Рассчитать</a>
-</div>
 </header>
 <main>
 <section id="config">
-<div class="wrap hero">
-<div class="flow">
+<div class="wrap wz-shell">
+<div class="wz-intro rv">
 <div>
-<h1 class="rv" style="--d:.08s">Выберите мебель —<br><span class="g">увидите цену</span><br>до выезда мастера</h1>
-<p class="lead rv" style="--d:.16s">Крутите 3D-сцену, выбирайте диван, кресло, матрас, ковёр или свой предмет, ткань и сложность загрязнения. Смета собирается мгновенно.</p>
+<span class="eyebrow">3D-конфигуратор</span>
+<h1>Соберите смету <span class="g">за несколько шагов</span></h1>
+<p class="lead">Выбирайте предмет за предметом: модель, ткань, загрязнение и услуги. Цена пересчитывается сразу, а мебель можно рассмотреть со всех сторон.</p>
 </div>
 </div>
+<div class="wz-grid">
+<div class="wz-visual">
 <div class="stage rv" id="stage" style="--d:.1s">
 <div class="hud">
 <div class="hudrow">
@@ -609,27 +748,29 @@ html{scroll-behavior:auto}
 </div>
 </div>
 </div>
-<div class="panel">
-<div class="cardbox rv">
-<h3><svg class="ic" viewBox="0 0 24 24"><path d="M4 11V7a2 2 0 012-2h12a2 2 0 012 2v4"/><path d="M3 11h18v6a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M6 19v2M18 19v2"/></svg>Каталог предметов</h3>
-<div class="toolbar">
-<div class="search"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="text" id="search" placeholder="Поиск: диван, ковёр, матрас…" aria-label="Поиск по каталогу"></div>
-<select id="sort" style="width:auto" aria-label="Сортировка"><option value="pop">По популярности</option><option value="asc">Цена ↑</option><option value="desc">Цена ↓</option><option value="name">По названию</option></select>
 </div>
-<div class="chips" id="cats" style="margin-bottom:12px">
-<button class="fchip on" data-action="filter-cat" data-cat="all">Все</button>
-<button class="fchip" data-action="filter-cat" data-cat="soft">Мягкая мебель</button>
-<button class="fchip" data-action="filter-cat" data-cat="sleep">Матрасы</button>
-<button class="fchip" data-action="filter-cat" data-cat="textile">Текстиль</button>
-<button class="fchip" data-action="filter-cat" data-cat="other">Другое</button>
+<div class="wz-content">
+<div class="cardbox rv wz-card" id="wizard">
+<h2 class="sr-only">Онлайн-расчёт стоимости</h2>
+<div class="wz-top">
+<div class="wz-progress" id="wzProgress" aria-hidden="true"></div>
+<span class="wz-stepcount" id="wzStepCount"></span>
+<button type="button" class="wz-cartpill" id="wzCartPill" data-action="wz-cart-pill" hidden>В смете: <b id="wzCartCount">0</b> · <span id="wzCartSum">0 ₽</span></button>
 </div>
-<div class="catalog" id="catalog"></div>
-<div class="opts" id="opts"></div>
+<div class="wz-step" id="wizardContent"></div>
+<div class="wz-error" id="wzError" role="alert"></div>
+<div class="wz-nav">
+<button type="button" class="wz-back" id="wzBack" data-action="wz-back">← Назад</button>
+<button type="button" class="addbtn wz-next" id="wzNext" data-action="wz-next">Далее →</button>
+</div>
 </div>
 <div class="cardbox rv" id="cartBox" style="--d:.1s">
-<h3><svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 4h2l2.6 12h10.8L21 8H6"/></svg>Смета и заявка</h3>
+<div class="wz-carthead">
+<h2><svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 4h2l2.6 12h10.8L21 8H6"/></svg>Смета и заявка</h2>
+<button type="button" class="wz-cart-back" id="wzCartBack" data-action="wz-add-more">← Добавить ещё предмет</button>
+</div>
 <ul class="cartlist" id="cart"></ul>
-<div class="empty" id="cartEmpty">Смета пуста. Выберите предмет в каталоге и нажмите «Добавить в смету».</div>
+<div class="empty" id="cartEmpty">Смета пуста. Выберите предмет в мастере расчёта.</div>
 <div class="switchrow" style="margin:10px 0"><span>Срочно, сегодня <small id="urgentLbl" style="color:var(--muted);font-weight:600">(+30%)</small></span><span class="switch"><input type="checkbox" id="urgent" aria-label="Срочный выезд"><i></i></span></div>
 <div class="switchrow" style="margin:10px 0"><span>Выезд за город <small id="outTownLbl" style="color:var(--muted);font-weight:600">(+800 ₽)</small></span><span class="switch"><input type="checkbox" id="outTown" aria-label="Выезд за город"><i></i></span></div>
 <div class="sumrow"><span>Предметы</span><span id="sumItems">0 ₽</span></div>
@@ -639,18 +780,18 @@ html{scroll-behavior:auto}
 <div class="warnnote" id="minWarn"></div>
 <form class="form" id="orderForm" novalidate>
 <div class="two">
-<div><input type="text" id="fName" placeholder="Ваше имя" autocomplete="name" aria-label="Ваше имя"><span class="err" id="eName">Укажите имя (от 2 букв)</span></div>
-<div><input type="tel" id="fPhone" placeholder="+7 900 000-00-00" autocomplete="tel" inputmode="tel" maxlength="18" aria-label="Номер телефона"><span class="err" id="ePhone">Проверьте номер телефона</span></div>
+<div><input type="text" id="fName" name="name" placeholder="Ваше имя" autocomplete="name" aria-label="Ваше имя" aria-describedby="eName"><span class="err" id="eName" role="alert">Укажите имя (от 2 букв)</span></div>
+<div><input type="tel" id="fPhone" name="phone" placeholder="+7 900 000-00-00" autocomplete="tel" inputmode="tel" maxlength="18" aria-label="Номер телефона" aria-describedby="ePhone"><span class="err" id="ePhone" role="alert">Проверьте номер телефона</span></div>
 </div>
-<input type="text" id="fAddr" placeholder="Адрес (необязательно)" autocomplete="street-address" aria-label="Адрес">
-<textarea id="fNote" rows="2" placeholder="Комментарий: пятна, запахи, этаж, лифт…" aria-label="Комментарий к заявке"></textarea>
-<div class="hp-field" aria-hidden="true"><label>Ваш сайт<input type="text" id="fWebsite" tabindex="-1" autocomplete="off"></label></div>
+<input type="text" id="fAddr" name="address" placeholder="Адрес (необязательно)" autocomplete="street-address" aria-label="Адрес">
+<textarea id="fNote" name="note" rows="2" placeholder="Комментарий: пятна, запахи, этаж, лифт…" aria-label="Комментарий к заявке"></textarea>
+<div class="hp-field" aria-hidden="true"><label>Ваш сайт<input type="text" id="fWebsite" name="website" tabindex="-1" autocomplete="off"></label></div>
 <div class="photo-up">
 <label class="photo-btn" id="photoBtn" for="fPhotos"><svg class="ic" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1V9a1 1 0 011-1z"/><circle cx="12" cy="14" r="3.5"/></svg>Прикрепить фото загрязнений<small id="photoCount">до 3</small></label>
-<input type="file" id="fPhotos" accept="image/*" multiple hidden>
+<input type="file" id="fPhotos" name="photos" accept="image/*" multiple aria-describedby="ePhotos">
 <p class="photo-hint">Необязательно, но фото помогают мастеру точнее оценить пятна. Для предмета «Другое» фото обязательно. Снимки сразу уйдут мастеру вместе с заявкой.</p>
 <div class="photo-list" id="photoList"></div>
-<span class="err" id="ePhotos">Для предмета «Другое» прикрепите хотя бы одно фото</span>
+<span class="err" id="ePhotos" role="alert">Для предмета «Другое» прикрепите хотя бы одно фото</span>
 </div>
 <div class="orderfx" id="orderFx">
 <button class="ofx" id="ofxBtn" type="submit" aria-label="Отправить заявку">
@@ -690,17 +831,6 @@ html{scroll-behavior:auto}
 </div>
 </div>
 </div>
-</section>
-<section id="process">
-<div class="wrap">
-<span class="eyebrow rv">Как это работает</span>
-<h2 class="rv" style="--d:.06s">Четыре шага до чистой мебели</h2>
-<div class="steps">
-<div class="step rv"><div class="n">1</div><b>Смета онлайн</b><p>Выбираете предметы в 3D-конфигураторе, ткань и сложность. Смета предварительная — финальную цену мастер подтверждает после осмотра или фото.</p></div>
-<div class="step rv" style="--d:.08s"><div class="n">2</div><b>Выезд мастера</b><p>Приезжаем в удобное для вас время. Осмотр, тест средства на незаметном участке, защита пола и стен.</p></div>
-<div class="step rv" style="--d:.16s"><div class="n">3</div><b>Глубокая чистка</b><p>Экстракторная промывка, пятновыводка, нейтрализация запахов. Метод и состав подбираются под конкретную ткань.</p></div>
-<div class="step rv" style="--d:.24s"><div class="n">4</div><b>Сушка и проверка</b><p>После чистки мастер проверяет результат и даёт рекомендации по сушке и дальнейшему уходу за мебелью.</p></div>
-</div>
 </div>
 </section>
 </main>
@@ -714,16 +844,12 @@ html{scroll-behavior:auto}
 <aside class="drawer" id="drawer" aria-label="Карточка предмета">
 <button class="mini x" data-action="close-drawer" aria-label="Закрыть"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 <div class="pic" id="dPic"></div>
-<h3 id="dName"></h3>
+<h3 id="dName">Предмет</h3>
 <p class="d" id="dDesc"></p>
 <ul id="dList"></ul>
 <div class="meta"><div>Габариты<b id="dSize"></b></div><div>Время работы<b id="dTime"></b></div><div>Сушка<b id="dDry"></b></div><div>Цена от<b id="dPrice"></b></div></div>
 <button class="addbtn" data-action="drawer-add"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Добавить в смету</button>
 </aside>
-<div class="mbar" id="mbar" aria-live="polite">
-<div class="mi"><small>Итого по смете</small><b id="mbarTotal">0 ₽</b></div>
-<button type="button" data-action="go-order">Оформить →</button>
-</div>
 <div class="toasts" id="toasts" aria-live="polite"></div>
 <!-- НАСТРОЙКИ САЙТА. Этот блок читает и заменяет «Настройщик.html»; при желании можно править вручную. -->
 <script id="site-config" type="application/json">
@@ -898,7 +1024,7 @@ var CATALOG=[
   {id:'poufSmall',name:'Пуфик 40×40',size:'40×40 см',time:'20–30 мин',dry:'2–3 ч'}
  ]},
 {id:'other',name:'Другое',icon:'spark',cat:'other',pop:40,photo:true,defVariant:null,
- desc:'Свой предмет: кровать, изголовье, автомобильное сиденье и т. п. Опишите предмет — фото пришлёте в чат, мастер подтвердит цену.',
+ desc:'Свой предмет: кровать, изголовье, автомобильное сиденье и т. п. Опишите предмет и прикрепите фото — мастер подтвердит цену.',
  list:['Любой предмет с обивкой','Цена после просмотра фото','Фото обязательно','Оплата после согласования'],
  variants:[]}
 ];
@@ -1147,7 +1273,7 @@ var state={
  carpetPreset:'2x3', carpetW:2, carpetL:3, pile:'short',
  qty:1, cat:'all', q:'', sort:'pop', urgent:false, outTown:false,
  other:{desc:''}, lastOrder:null, totalLabel:'0 ₽',
- photos:[], photosBusy:0
+ photos:[], photosBusy:0, wzStep:'item'
 };
 function item(id){for(var i=0;i<state.items.length;i++)if(state.items[i].id===id)return state.items[i];return null}
 function variant(id,vid){var it=item(id);if(!it)return null;for(var i=0;i<it.variants.length;i++)if(it.variants[i].id===vid)return it.variants[i];return null}
@@ -1246,9 +1372,10 @@ function computeQuote(payload,biz){
  var belowMin=!hasPhoto&&subtotal>0&&minOrder>0&&subtotal<minOrder;
  if(belowMin)errors.push('Минимальный заказ — '+fmt(minOrder)+'. Добавьте ещё предмет: не хватает '+fmt(minOrder-subtotal));
  var cleaning=subtotal;
- var urgent=p.urgent&&cleaning>0?round10(cleaning*Number(biz.urgentPct||0)/100):0;
- var travel=p.outOfTown&&(subtotal>0||hasPhoto)?Number(biz.travelFee||0):0;
- return {ok:!errors.length,errors:errors,lines:lines,subtotal:subtotal,hasPhoto:hasPhoto,minOrder:minOrder,belowMin:belowMin,cleaning:cleaning,urgent:urgent,travel:travel,knownTotal:cleaning+urgent+travel};
+ var urgentRequested=!!p.urgent,outOfTownRequested=!!p.outOfTown;
+ var urgent=urgentRequested&&cleaning>0?round10(cleaning*Number(biz.urgentPct||0)/100):0;
+ var travel=outOfTownRequested&&(subtotal>0||hasPhoto)?Number(biz.travelFee||0):0;
+ return {ok:!errors.length,errors:errors,lines:lines,subtotal:subtotal,hasPhoto:hasPhoto,minOrder:minOrder,belowMin:belowMin,cleaning:cleaning,urgent:urgent,travel:travel,knownTotal:cleaning+urgent+travel,urgentRequested:urgentRequested,outOfTownRequested:outOfTownRequested};
 }
 function proSlug(){var parts=location.pathname.split('/').filter(Boolean);return parts[0]==='s'&&parts[1]?decodeURIComponent(parts[1]):''}
 var STATIC_DEMO=true;
@@ -1313,14 +1440,28 @@ else if(state.sort==='desc')list.sort(function(a,b){return minPrice(b)-minPrice(
 else if(state.sort==='name')list.sort(function(a,b){return a.name.localeCompare(b.name,'ru')});
 else list.sort(function(a,b){return b.pop-a.pop});
 $('#catalog').innerHTML=list.map(function(i){var price=i.photo?'По фото':(i.id==='carpet'?fmt(minPrice(i))+' / м²':(i.variants.length>1?'от ':'')+fmt(minPrice(i)));
-return '<button class="item'+(i.id===state.cur?' on':'')+'" data-action="select-item" data-id="'+i.id+'">'+
-(i.photo?'':'<span class="quick" data-action="quick-add" data-id="'+i.id+'" title="Быстро добавить">'+ic('plus')+'</span>')+
-'<span class="pic">'+ic(i.icon)+'</span><span class="cat">'+catName(i.cat)+'</span><b>'+esc(i.name)+'</b><span class="pr">'+price+'</span></button>'}).join('')||'<div class="empty" style="grid-column:1/-1">Ничего не найдено — измените запрос.</div>'}
+return '<div class="item-wrap"><button type="button" class="item'+(i.id===state.cur?' on':'')+'" data-action="select-item" data-id="'+i.id+'">'+
+'<span class="pic">'+ic(i.icon)+'</span><span class="cat">'+catName(i.cat)+'</span><b>'+esc(i.name)+'</b><span class="pr">'+price+'</span></button>'+
+(i.photo?'':'<button type="button" class="quick" data-action="quick-add" data-id="'+i.id+'" title="Быстро добавить" aria-label="Быстро добавить: '+esc(i.name)+'">'+ic('plus')+'</button>')+
+'</div>'}).join('')||'<div class="empty" style="grid-column:1/-1">Ничего не найдено — измените запрос.</div>'}
 function fabricsFor(it){if(!it||it.photo)return [];return (it.id==='mattress'||it.id==='carpet')?FABRICS.filter(function(f){return f.id==='unknown'}):FABRICS}
+function optionFocusSelector(el){
+ if(!el||!el.getAttribute)return null;
+ if(el.id)return '#'+el.id;
+ var ex=el.getAttribute('data-extra');
+ if(ex)return 'input[data-extra="'+ex+'"]';
+ var action=el.getAttribute('data-action');
+ if(!action)return null;
+ var sel='[data-action="'+action+'"]',v=el.getAttribute('data-v'),sz=el.getAttribute('data-size');
+ if(v!=null)sel+='[data-v="'+v+'"]';
+ if(sz!=null)sel+='[data-size="'+sz+'"]';
+ return sel}
 function renderOpts(){var it=item(state.cur)||state.items[0],html='';
+var optsBox=$('#opts'),activeEl=document.activeElement,focusSel=null;
+if(optsBox&&activeEl&&optsBox.contains(activeEl))focusSel=optionFocusSelector(activeEl);
 if(it.photo){
  html='<div class="optrow"><div class="t">Что чистим</div><textarea id="otherDesc" rows="3" maxlength="400" aria-label="Описание предмета «Другое»" placeholder="Кровать, изголовье, автомобильное сиденье…">'+esc(state.other.desc)+'</textarea>'+
- '<p style="font-size:11.5px;color:var(--muted);font-weight:600;margin-top:8px;line-height:1.45">Фото предмета пришлите в чат мастеру после заявки — по нему он оценит работу и назовёт точную цену.</p></div>'+
+ '<p style="font-size:11.5px;color:var(--muted);font-weight:600;margin-top:8px;line-height:1.45">Опишите предмет и прикрепите фото ниже — без него заявку по «Другому» не отправить. По фото мастер оценит работу и назовёт точную цену.</p></div>'+
  '<div class="unitline"><div><div class="t" style="font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)">Цена</div><div class="u">По фото</div></div></div>'+
  '<button class="addbtn" data-action="add-current">'+ic('plus')+'Добавить в смету</button>';
  document.title=BRAND.name+' — другое';
@@ -1357,19 +1498,308 @@ if(it.photo){
  $('#hudName').textContent=it.name+' · '+v.name;
  $('#hudPrice').textContent=(c.ok&&c.known?fmt(c.unit):'—')+' / предмет';
 }
-$('#opts').innerHTML=html}
+$('#opts').innerHTML=html;
+if(focusSel){var fe=$('#opts').querySelector(focusSel);if(fe){try{fe.focus({preventScroll:true})}catch(e){fe.focus()}}}}
 function refreshCarpetPrice(){
  if(state.cur!=='carpet')return;
- var c=calcLine({id:'carpet',v:'carpet',c:state.complex,q:state.qty,w:state.carpetW,l:state.carpetL,p:state.pile,ex:selectedExtras()},state.biz);
+  var c=calcLine({id:'carpet',v:'carpet',c:state.complex,q:state.qty,w:state.carpetW,l:state.carpetL,p:state.pile,ex:selectedExtras()},state.biz);
  var label=document.querySelector('#opts .unitline .t'),price=document.querySelector('#opts .unitline .u'),add=document.querySelector('#opts .addbtn');
  if(label)label.textContent='Цена за ковёр · '+meters(state.carpetW*state.carpetL)+' м²';
  if(price)price.textContent=c.ok&&c.known?fmt(c.unit):'—';
  if(add)add.innerHTML=ic('plus')+'Добавить в смету · '+fmt((c.ok&&c.known?c.unit:0)*state.qty);
- $('#hudName').textContent='Ковёр · '+meters(state.carpetW)+' × '+meters(state.carpetL)+' м';
- $('#hudPrice').textContent=(c.ok&&c.known?fmt(c.unit):'—')+' / ковёр';
+  $('#hudName').textContent='Ковёр · '+meters(state.carpetW)+' × '+meters(state.carpetL)+' м';
+  $('#hudPrice').textContent=(c.ok&&c.known?fmt(c.unit):'—')+' / ковёр';
+ }
+/* ================= ПОШАГОВЫЙ МАСТЕР ================= */
+var WZ_VARIANT_Q={sofa:'Какой у вас диван?',armchair:'Какое у вас кресло?',chair:'Какой стул или кресло?',mattress:'Какой размер матраса?',bed:'Какая у вас кровать?',pouf:'Какой пуф или банкетка?'};
+function wizSteps(){
+ var it=item(state.cur)||state.items[0];
+ if(it.photo)return ['item','other','more'];
+ if(it.id==='carpet')return ['item','carpet','complex','extras','more'];
+ var s=['item','variant'];
+ if(fabricsFor(it).length>1)s.push('fabric');
+ s.push('complex','extras','more');
+ return s;
 }
+function wizResetDraft(){
+ state.cur='sofa';state.variant='sofa3';state.fabric='unknown';state.complex='std';state.side2=false;state.extras={};state.qty=1;state.other={desc:''};
+ state.carpetPreset='2x3';state.carpetW=2;state.carpetL=3;state.pile='short';
+}
+function currentDraftLine(){
+ var it=item(state.cur)||state.items[0];
+ if(it.photo)return {id:'other',v:null,f:'unknown',c:'std',q:state.qty,s2:false,desc:String(state.other.desc||'').trim(),ex:[]};
+ if(it.id==='carpet')return {id:'carpet',v:'carpet',f:'unknown',c:state.complex,q:state.qty,s2:false,w:Number(state.carpetW),l:Number(state.carpetL),p:state.pile,ex:selectedExtras()};
+ var v=variant(it.id,state.variant)||it.variants[0];
+ return {id:it.id,v:v.id,f:state.fabric,c:state.complex,q:state.qty,s2:!!state.side2,ex:selectedExtras()};
+}
+function draftInfo(){
+ var it=item(state.cur)||state.items[0],l=currentDraftLine(),r=calcLine(l,state.biz),title,details=[];
+ if(it.photo){title='Другое × '+l.q;details.push('Описание — '+(l.desc||'не указано'));}
+ else if(it.id==='carpet'){
+  title='Ковёр · '+carpetSizeText(l.w,l.l)+' × '+l.q;
+  details.push('Тип ворса — '+pileName(l.p));
+  details.push('Загрязнение — '+cxName(l.c));
+  details.push('Доп. услуги — '+(l.ex.length?extraNames(l.ex).join(', '):'нет'));
+ }else{
+  var v=variant(it.id,l.v);
+  title=it.name+(v?' · '+v.name:'')+' × '+l.q;
+  if(fabricsFor(it).length>1)details.push('Ткань — '+fabName(l.f));
+  details.push('Загрязнение — '+cxName(l.c));
+  if(it.id==='mattress')details.push('Вторая сторона — '+(l.s2?'да':'нет'));
+  details.push('Доп. услуги — '+(l.ex.length?extraNames(l.ex).join(', '):'нет'));
+ }
+ var price=!r.ok?'—':(r.known?fmt(r.sum):'По фото');
+ return {it:it,line:l,res:r,title:title,details:details,price:price};
+}
+function quoteTotalText(q){return q.hasPhoto?(q.knownTotal>0?'от '+fmt(q.knownTotal):'По фото'):fmt(q.knownTotal);}
+function plural(n,one,few,many){n=Math.abs(n)%100;var n1=n%10;if(n>10&&n<20)return many;if(n1>1&&n1<5)return few;if(n1===1)return one;return many;}
+function updateCartPill(q){
+ var pill=$('#wzCartPill');if(!pill)return;
+ var show=state.cart.length>0&&state.wzStep!=='more'&&state.wzStep!=='checkout';
+ pill.hidden=!show;if(!show)return;
+ $('#wzCartCount').textContent=String(state.cart.length);
+ $('#wzCartSum').textContent=quoteTotalText(q);
+ pill.setAttribute('aria-label','В смете: '+state.cart.length+', '+quoteTotalText(q)+'. Перейти к оформлению');
+}
+function updateHud(){
+ var it=item(state.cur)||state.items[0],di=draftInfo(),name;
+ if(it.photo)name='Другое';
+ else if(state.wzStep==='item')name=it.name;
+ else if(it.id==='carpet')name='Ковёр · '+meters(Number(state.carpetW)||0)+' × '+meters(Number(state.carpetL)||0)+' м';
+ else{var v=variant(it.id,state.variant);name=it.name+(v?' · '+v.name:'');}
+ $('#hudName').textContent=name;
+ if(it.photo){$('#hudPrice').textContent='По фото';document.title=BRAND.name+' — другое';return;}
+ if(di.res.ok&&di.res.known){$('#hudPrice').textContent=fmt(di.res.unit)+(it.id==='carpet'?' / ковёр':' / предмет');document.title=brandTitle();}
+ else{$('#hudPrice').textContent=(it.id==='carpet'?'— / ковёр':'—');document.title=brandTitle();}
+}
+function wizFocusSelector(el){
+ if(!el||!el.getAttribute)return null;
+ if(el.id)return '#'+el.id;
+ var ex=el.getAttribute('data-extra');if(ex)return 'input[data-extra="'+ex+'"]';
+ var a=el.getAttribute('data-action');if(!a)return null;
+ var s='[data-action="'+a+'"]';
+ ['data-v','data-id','data-size','data-next'].forEach(function(n){var v=el.getAttribute(n);if(v!=null)s+='['+n+'="'+v+'"]';});
+ return s;
+}
+function clearWzError(){var e=$('#wzError');if(e){e.textContent='';e.classList.remove('show');}}
+function showWzError(msg){var e=$('#wzError');if(e){e.textContent=msg;e.classList.add('show');}}
+function wizQtyHtml(){
+ return '<div><div class="wz-pb-label" style="margin-bottom:5px">Количество</div><div class="stepper"><button type="button" data-action="wz-qty-dec" aria-label="Уменьшить количество">−</button><span id="wzQty">'+state.qty+'</span><button type="button" data-action="wz-qty-inc" aria-label="Увеличить количество">+</button></div></div>';
+}
+function wizHtmlItem(){
+ var cards=state.items.map(function(i){
+  var price=i.photo?'По фото':(i.id==='carpet'?fmt(minPrice(i))+' / м²':'от '+fmt(minPrice(i)));
+  return '<button type="button" class="wz-item'+(i.id===state.cur?' on':'')+'" data-action="wz-item" data-id="'+i.id+'" aria-pressed="'+(i.id===state.cur?'true':'false')+'"><span class="wz-item-ic">'+ic(i.icon)+'</span><b>'+esc(i.name)+'</b><small>'+price+'</small></button>';
+ }).join('');
+ return '<h3 class="wz-q" id="wzQuestion" tabindex="-1">Что будем чистить?</h3>'+
+  '<p class="wz-hint">Выберите предмет — он сразу появится на 3D-сцене, а цена пересчитается.</p>'+
+  '<div class="wz-items" role="group" aria-label="Предмет для чистки">'+cards+'</div>';
+}
+function wizHtmlVariant(){
+ var it=item(state.cur)||state.items[0],v=variant(it.id,state.variant)||it.variants[0];
+ var btns=it.variants.map(function(x){
+  return '<button type="button" class="wz-choice'+(x.id===v.id?' on':'')+'" data-action="wz-variant" data-v="'+x.id+'" aria-pressed="'+(x.id===v.id?'true':'false')+'"><span>'+esc(x.name)+'</span></button>';
+ }).join('');
+ return '<h3 class="wz-q" id="wzQuestion" tabindex="-1">'+(WZ_VARIANT_Q[it.id]||'Выберите вариант')+'</h3>'+
+  '<p class="wz-hint">Модель на сцене обновится сразу.</p><div class="wz-choices">'+btns+'</div>';
+}
+function wizHtmlFabric(){
+ var it=item(state.cur)||state.items[0],fs=fabricsFor(it);
+ var btns=fs.map(function(f){
+  return '<button type="button" class="wz-choice'+(state.fabric===f.id?' on':'')+'" data-action="wz-fabric" data-v="'+f.id+'" aria-pressed="'+(state.fabric===f.id?'true':'false')+'"><span>'+esc(f.n)+'</span></button>';
+ }).join('');
+ return '<h3 class="wz-q" id="wzQuestion" tabindex="-1">Какая ткань?</h3>'+
+  '<p class="wz-hint">Не знаете материал? Выберите «Не знаю».</p><div class="wz-choices">'+btns+'</div>';
+}
+function wizHtmlComplex(){
+ var it=item(state.cur)||state.items[0];
+ var btns='<button type="button" class="wz-choice'+(state.complex==='std'?' on':'')+'" data-action="wz-complex" data-v="std" aria-pressed="'+(state.complex==='std'?'true':'false')+'"><span>Стандарт</span><small>Обычные загрязнения</small></button>'+
+  '<button type="button" class="wz-choice'+(state.complex==='hard'?' on':'')+'" data-action="wz-complex" data-v="hard" aria-pressed="'+(state.complex==='hard'?'true':'false')+'"><span>Сильные загрязнения</span><small>Застарелые пятна и запахи</small></button>';
+ var html='<h3 class="wz-q" id="wzQuestion" tabindex="-1">Насколько сильное загрязнение?</h3>'+
+  '<p class="wz-hint">Выберите подходящий вариант — цена обновится сразу.</p><div class="wz-choices">'+btns+'</div>';
+ if(it.id==='mattress')html+='<div class="switchrow" style="margin:12px 0 0"><span>Вторая сторона матраса</span><span class="switch"><input type="checkbox" id="side2"'+(state.side2?' checked':'')+' aria-label="Вторая сторона матраса"><i></i></span></div>';
+ return html;
+}
+function wizHtmlCarpet(){
+ var cex=selectedExtras();
+ function presetPrice(w,l){var r=calcLine({id:'carpet',v:'carpet',c:state.complex,q:1,w:w,l:l,p:state.pile,ex:cex},state.biz);return r.ok&&r.known?fmt(r.unit):'—';}
+ var sizes=CARPET_SIZES.map(function(s){
+  return '<button type="button" class="wz-choice'+(state.carpetPreset===s.id?' on':'')+'" data-action="wz-carpet-size" data-size="'+s.id+'" aria-pressed="'+(state.carpetPreset===s.id?'true':'false')+'"><span>'+meters(s.w)+' × '+meters(s.l)+' м</span><small>'+meters(s.w*s.l)+' м² · '+presetPrice(s.w,s.l)+'</small></button>';
+ }).join('')+'<button type="button" class="wz-choice'+(state.carpetPreset==='custom'?' on':'')+'" data-action="wz-carpet-size" data-size="custom" aria-pressed="'+(state.carpetPreset==='custom'?'true':'false')+'"><span>Свой размер</span><small>Указать ширину и длину</small></button>';
+ var html='<h3 class="wz-q" id="wzQuestion" tabindex="-1">Размер и тип ковра</h3>'+
+  '<p class="wz-hint">Выберите готовый размер или укажите свой, затем тип ворса.</p><div class="wz-choices">'+sizes+'</div>';
+ if(state.carpetPreset==='custom')html+='<div class="wz-two wz-field"><div><label for="carpetW">Ширина, м</label><input type="number" id="carpetW" inputmode="decimal" min="0.3" max="20" step="0.1" value="'+state.carpetW+'" aria-label="Ширина ковра в метрах"></div><div><label for="carpetL">Длина, м</label><input type="number" id="carpetL" inputmode="decimal" min="0.3" max="20" step="0.1" value="'+state.carpetL+'" aria-label="Длина ковра в метрах"></div></div>';
+ html+='<p class="wz-pb-label" style="margin:14px 0 6px">Тип ворса</p><div class="wz-choices">'+CARPET_PILES.map(function(p){
+  return '<button type="button" class="wz-choice'+(state.pile===p.id?' on':'')+'" data-action="wz-pile" data-v="'+p.id+'" aria-pressed="'+(state.pile===p.id?'true':'false')+'"><span>'+p.n+'</span></button>';
+ }).join('')+'</div>';
+ html+='<p class="wz-hint" style="margin:10px 0 0;font-size:11.5px">Шёлк, вискоза и ковры ручной работы оцениваются индивидуально по фото.</p>';
+ var di=draftInfo();
+ var unitText=di.res.ok&&di.res.known?fmt(di.res.unit):'—';
+ html+='<div class="wz-pricebar"><div><div class="wz-pb-label" id="wzPriceLabel">Цена за ковёр · '+meters(Number(state.carpetW)*Number(state.carpetL))+' м²</div><div class="wz-pb-value" id="wzLivePrice">'+unitText+'</div></div></div>';
+ return html;
+}
+function wizHtmlExtras(){
+ var it=item(state.cur)||state.items[0],di=draftInfo();
+ var opts=EXTRAS.map(function(ex){
+  var on=!!(state.extras&&state.extras[ex.id]);
+  return '<label class="wz-extra"><span>'+esc(ex.n)+'</span><input type="checkbox" data-extra="'+ex.id+'"'+(on?' checked':'')+' aria-label="'+esc(ex.n)+'"></label>';
+ }).join('');
+ var label=it.id==='carpet'?'Цена за ковёр · '+meters(Number(state.carpetW)*Number(state.carpetL))+' м²':'Цена за предмет';
+ var unitText=di.res.ok&&di.res.known?fmt(di.res.unit):'—';
+ return '<h3 class="wz-q" id="wzQuestion" tabindex="-1">Дополнительные услуги</h3>'+
+  '<p class="wz-hint">Отметьте нужное или нажмите «Далее», если дополнительные услуги не требуются.</p><div class="wz-extras">'+opts+'</div>'+
+  '<div class="wz-pricebar"><div><div class="wz-pb-label">'+label+'</div><div class="wz-pb-value" id="wzLivePrice">'+unitText+'</div></div>'+wizQtyHtml()+'</div>';
+}
+function wizHtmlOther(){
+ var desc=String(state.other.desc||'');
+ return '<h3 class="wz-q" id="wzQuestion" tabindex="-1">Опишите предмет</h3>'+
+  '<p class="wz-hint">Кровать, изголовье, автомобильное сиденье… Напишите пару слов о предмете. Фото попросим при оформлении — для «Другого» оно обязательно.</p>'+
+  '<div class="wz-field"><label for="otherDesc">Что за предмет?</label><textarea id="otherDesc" rows="3" maxlength="400" placeholder="Например: угловой диван нестандартного размера">'+esc(desc)+'</textarea></div>'+
+  '<div class="wz-pricebar"><div><div class="wz-pb-label">Цена</div><div class="wz-pb-value">По фото</div></div>'+wizQtyHtml()+'</div>';
+}
+function wizHtmlMore(){
+ var di=draftInfo(),q=computeQuote(payload(),state.biz),count=state.cart.length;
+ var existing=count?'<p class="wz-hint" style="margin:0 0 4px">Уже в смете: '+count+' '+plural(count,'предмет','предмета','предметов')+' на '+quoteTotalText(q)+'.</p>':'';
+ return '<h3 class="wz-q" id="wzQuestion" tabindex="-1">Это всё или хотите почистить что-то ещё?</h3>'+
+  '<p class="wz-hint">Мы добавим этот предмет в смету. Если нужно почистить ещё что-то — вернёмся к выбору.</p>'+
+  '<div class="wz-draft"><div class="wz-draft-head"><b>'+esc(di.title)+'</b><span class="wz-draft-price">'+esc(di.price)+'</span></div>'+
+  '<div class="wz-details">'+di.details.map(function(line){return '<span class="wz-detail">'+esc(line)+'</span>';}).join('')+'</div></div>'+
+  existing+
+  '<div class="wz-more-actions">'+
+  '<button type="button" class="addbtn" data-action="wz-finish" data-next="checkout">Это всё — оформить заявку</button>'+
+  '<button type="button" class="wz-more-add" data-action="wz-finish" data-next="item">+ Хочу почистить что-то ещё</button>'+
+  '</div>';
+}
+function syncDraftScene(){
+ if(!AU3)return;
+ var it=item(state.cur)||state.items[0];
+ AU3.show();
+ AU3.setFabric(it.id==='carpet'?(state.pile==='short'?'fabric':'suede'):state.fabric);
+ AU3.setComplex(state.complex);
+}
+function renderWizard(opts){
+ opts=opts||{};
+ var box=$('#wizardContent');if(!box)return;
+ var q=computeQuote(payload(),state.biz);
+ updateCartPill(q);
+ if(state.wzStep==='checkout'){document.body.classList.add('wz-checkout');box.innerHTML='';updateHud();return;}
+ document.body.classList.remove('wz-checkout');
+ var steps=wizSteps();
+ if(steps.indexOf(state.wzStep)<0)state.wzStep='item';
+ var idx=steps.indexOf(state.wzStep),activeEl=document.activeElement,focusSel=null;
+ if(activeEl&&box.contains(activeEl))focusSel=wizFocusSelector(activeEl);
+ var html='';
+ if(state.wzStep==='item')html=wizHtmlItem();
+ else if(state.wzStep==='variant')html=wizHtmlVariant();
+ else if(state.wzStep==='fabric')html=wizHtmlFabric();
+ else if(state.wzStep==='complex')html=wizHtmlComplex();
+ else if(state.wzStep==='carpet')html=wizHtmlCarpet();
+ else if(state.wzStep==='extras')html=wizHtmlExtras();
+ else if(state.wzStep==='other')html=wizHtmlOther();
+ else html=wizHtmlMore();
+ box.innerHTML=html;
+ var p='';for(var i=0;i<steps.length;i++)p+='<i class="'+(i<idx?'done':i===idx?'on':'')+'"></i>';
+ var pe=$('#wzProgress');if(pe)pe.innerHTML=p;
+ var sc=$('#wzStepCount');if(sc)sc.textContent='Шаг '+(idx+1)+' из '+steps.length;
+ var back=$('#wzBack'),next=$('#wzNext');
+ if(back)back.hidden=(idx===0);
+ if(next)next.hidden=(state.wzStep==='more');
+ updateHud();syncDraftScene();
+ if(opts.focusHeading){var h=$('#wzQuestion');if(h){try{h.focus({preventScroll:true})}catch(e){}}}
+ else if(focusSel){var fe=box.querySelector(focusSel);if(fe){try{fe.focus({preventScroll:true})}catch(e){fe.focus()}}}
+}
+function ensureWizardVisible(){
+ if(!window.matchMedia||!window.matchMedia('(max-width:1020px)').matches)return;
+ var vis=document.querySelector('.wz-visual'),head=$('#wzQuestion');if(!vis||!head||!vis.getClientRects().length)return;
+ var v=vis.getBoundingClientRect(),h=head.getBoundingClientRect(),target=v.bottom+10;
+ if(h.top<target||h.bottom>window.innerHeight){
+  var y=Math.max(0,window.scrollY+h.top-target);
+  try{window.scrollTo({top:y,behavior:'smooth'})}catch(e){window.scrollTo(0,y)}
+ }
+}
+function goWizardStep(step){
+ state.wzStep=step;clearWzError();
+ var isCheckout=step==='checkout';
+ document.body.classList.toggle('wz-checkout',isCheckout);
+ renderWizard({focusHeading:!isCheckout});
+ renderCart();
+ if(isCheckout){var cb=$('#cartBox');if(cb){try{cb.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}}}
+ else ensureWizardVisible();
+}
+function wizardNext(){
+ var step=state.wzStep,steps=wizSteps();clearWzError();
+ if(step==='other'&&String(state.other.desc||'').trim().length<5){showWzError('Опишите предмет — минимум 5 символов');var ta=$('#otherDesc');if(ta)ta.focus();return;}
+ if(step==='carpet'&&!validCarpetSize(Number(state.carpetW),Number(state.carpetL))){showWzError('Укажите ширину и длину ковра от 0,3 до 20 м (площадь до 200 м²)');var inp=$('#carpetW');if(inp)inp.focus();return;}
+ var i=steps.indexOf(step);if(i>=0&&i<steps.length-1)goWizardStep(steps[i+1]);
+}
+function refreshCarpetLive(){
+ if(state.cur!=='carpet')return;
+ var di=draftInfo();
+ var price=$('#wzLivePrice');if(price)price.textContent=di.res.ok&&di.res.known?fmt(di.res.unit):'—';
+ var lbl=$('#wzPriceLabel');if(lbl)lbl.textContent='Цена за ковёр · '+(validCarpetSize(Number(state.carpetW),Number(state.carpetL))?meters(Number(state.carpetW)*Number(state.carpetL))+' м²':'укажите размер');
+ updateHud();
+}
+function addDraftToCart(){
+ var it=item(state.cur);if(!it)return false;
+ if(it.photo){
+  var desc=String(state.other.desc||'').trim();
+  if(desc.length<5){showWzError('Опишите предмет — минимум 5 символов');var ta=$('#otherDesc');if(ta)ta.focus();return false;}
+  addLine({id:'other',v:null,f:'unknown',c:'std',q:state.qty,s2:false,desc:desc});return true;
+ }
+ if(it.id==='carpet'){
+  if(!validCarpetSize(Number(state.carpetW),Number(state.carpetL))){showWzError('Укажите ширину и длину ковра от 0,3 до 20 м (площадь до 200 м²)');var inp=$('#carpetW');if(inp)inp.focus();return false;}
+  addLine({id:'carpet',v:'carpet',c:state.complex,q:state.qty,s2:false,w:state.carpetW,l:state.carpetL,p:state.pile,ex:selectedExtras()});return true;
+ }
+ addLine({id:it.id,v:state.variant,f:state.fabric,c:state.complex,q:state.qty,s2:it.id==='mattress'&&state.side2,ex:selectedExtras()});return true;
+}
+function handleWizardAction(a,t){
+ var id=t.getAttribute('data-id'),v=t.getAttribute('data-v');
+ clearWzError();
+ if(a==='wz-item'){
+  var it=item(id);if(!it)return;
+  state.cur=id;state.variant=it.photo?null:it.defVariant;state.qty=1;state.side2=false;state.fabric='unknown';state.complex='std';state.extras={};
+  if(it.id==='carpet'){state.carpetPreset='2x3';state.carpetW=2;state.carpetL=3;state.pile='short';}
+  renderWizard();if(AU3)AU3.pulse();
+ }else if(a==='wz-variant'){if(variant(state.cur,v)){state.variant=v;renderWizard();if(AU3)AU3.pulse();}}
+ else if(a==='wz-fabric'){state.fabric=v;renderWizard();}
+ else if(a==='wz-complex'){state.complex=v;renderWizard();}
+ else if(a==='wz-carpet-size'){
+  var cs=t.getAttribute('data-size');state.carpetPreset=cs;
+  if(cs!=='custom'){for(var ci=0;ci<CARPET_SIZES.length;ci++)if(CARPET_SIZES[ci].id===cs){state.carpetW=CARPET_SIZES[ci].w;state.carpetL=CARPET_SIZES[ci].l;}}
+  renderWizard();if(cs==='custom'){var iw=$('#carpetW');if(iw){try{iw.focus({preventScroll:true})}catch(e){}}}
+ }else if(a==='wz-pile'){state.pile=v;renderWizard();}
+ else if(a==='wz-qty-inc'){state.qty=clamp(state.qty+1,1,20);renderWizard();}
+ else if(a==='wz-qty-dec'){state.qty=clamp(state.qty-1,1,20);renderWizard();}
+ else if(a==='wz-next'){wizardNext();}
+ else if(a==='wz-back'){var st=wizSteps(),i=st.indexOf(state.wzStep);if(i>0)goWizardStep(st[i-1]);}
+ else if(a==='wz-finish'){
+  var next=t.getAttribute('data-next');
+  if(addDraftToCart()){
+   if(next==='checkout')goWizardStep('checkout');
+   else{wizResetDraft();goWizardStep('item');}
+  }
+ }else if(a==='wz-cart-pill'){goWizardStep('checkout');}
+ else if(a==='wz-add-more'){wizResetDraft();goWizardStep('item');}
+}
+function doNewOrderReset(){
+ $('#success').classList.remove('show');var oww=$('#otherWarn');if(oww)oww.classList.remove('show');
+ $('#orderForm').style.display='grid';if(OrderFX)OrderFX.reset();$('#orderForm').reset();restoreForm();clearAllFieldErrors();
+ state.cart=[];state.urgent=false;state.outTown=false;wizResetDraft();
+ $('#urgent').checked=false;var ot=$('#outTown');if(ot)ot.checked=false;
+ state.photos=[];state.photosBusy=0;renderPhotos();
+ state.wzStep='item';document.body.classList.remove('wz-checkout');
+ renderAll();
+ ensureWizardVisible();
+}
+document.addEventListener('click',function(e){
+ var t=e.target&&e.target.closest?e.target.closest('[data-action]'):null;if(!t)return;
+ var a=t.getAttribute('data-action');
+ if(a&&a.indexOf('wz-')===0){e.stopImmediatePropagation();handleWizardAction(a,t);}
+ else if(a==='new-order'){e.stopImmediatePropagation();doNewOrderReset();}
+},true);
 function renderCart(){
  var q=computeQuote(payload(),state.biz);
+  updateCartPill(q);
  $('#cart').innerHTML=state.cart.map(function(l,idx){
   var it=item(l.id),r=calcLine(l,state.biz);
   var title=it&&it.id==='carpet'?('Ковёр · '+carpetSizeText(l.w,l.l)+' × '+l.q):((it?it.name:'')+(r.variant?' · '+r.variant.name:'')+' × '+l.q);
@@ -1380,7 +1810,7 @@ function renderCart(){
   return '<li data-idx="'+idx+'"><div class="cinfo"><b>'+esc(title)+'</b><span>'+sub+'</span>'+exHtml+'</div><span class="cline">'+price+'</span><div class="cbtns"><button class="mini" data-action="line-dec" data-idx="'+idx+'" aria-label="Меньше">−</button><button class="mini" data-action="line-inc" data-idx="'+idx+'" aria-label="Больше">+</button><button class="mini" data-action="remove-line" data-idx="'+idx+'" aria-label="Удалить">'+ic('trash')+'</button></div></li>'}).join('');
  $('#cartEmpty').style.display=state.cart.length?'none':'block';
  $('#sumItems').textContent=q.subtotal?fmt(q.subtotal):(q.hasPhoto?'По фото':'0 ₽');
- $('#sumUrg').textContent=q.urgent?'+'+fmt(q.urgent):'—';
+ $('#sumUrg').textContent=q.urgent?'+'+fmt(q.urgent):(q.urgentRequested&&q.hasPhoto?'уточним':'—');
  $('#sumDel').textContent=q.travel?fmt(q.travel):'—';
  $('#urgentLbl').textContent='(+'+state.biz.urgentPct+'%)';
  $('#outTownLbl').textContent='(+'+fmt(state.biz.travelFee)+')';
@@ -1402,11 +1832,12 @@ var shownTotal=0,targetTotal=0;
 function brandTitle(){return BRAND.name+(BRAND.sub?' — '+BRAND.sub:'')}
 function renderBrand(){var bn=$('#brandName');if(bn)bn.textContent=BRAND.name;var bs=$('#brandSub');if(bs)bs.textContent=BRAND.sub;var fb=$('#footBrand');if(fb)fb.textContent=BRAND.name;document.title=brandTitle()}
 function renderContacts(){
- var mx=String(state.biz.max||'').replace(/^https?:\/\//,'').replace(/\/+$/,'');
- var html='Telegram: <a href="https://t.me/'+state.biz.tg+'" target="_blank" rel="noopener">@'+state.biz.tg+'</a> · ВКонтакте: <a href="https://vk.ru/'+state.biz.vk+'" target="_blank" rel="noopener">vk.ru/'+state.biz.vk+'</a>';
- if(mx)html+=' · MAX: <a href="'+esc(state.biz.max)+'" target="_blank" rel="noopener">'+esc(mx)+'</a>';
- $('#footContacts').innerHTML=html}
-function renderAll(){renderBrand();renderCatalog();renderOpts();renderCart();renderContacts()}
+ var parts=[],tg=String(state.biz.tg||'').trim(),vk=String(state.biz.vk||'').trim(),mx=String(state.biz.max||'').trim();
+ if(tg)parts.push('Telegram: <a href="https://t.me/'+esc(tg)+'" target="_blank" rel="noopener">@'+esc(tg)+'</a>');
+ if(vk)parts.push('ВКонтакте: <a href="https://vk.ru/'+esc(vk)+'" target="_blank" rel="noopener">vk.ru/'+esc(vk)+'</a>');
+ if(mx){var mxText=mx.replace(/^https?:\/\//,'').replace(/\/+$/,'');parts.push('MAX: <a href="'+esc(mx)+'" target="_blank" rel="noopener">'+esc(mxText)+'</a>')}
+ $('#footContacts').innerHTML=parts.join(' · ')}
+function renderAll(){renderBrand();renderWizard();renderCart();renderContacts()}
 /* ---------- drawer ---------- */
 function openDrawer(id){var i=item(id)||item(state.cur);if(!i)return;
 var v=i.photo?null:variant(i.id,i.id===state.cur?state.variant:i.defVariant);
@@ -1434,8 +1865,9 @@ function removeLine(idx){var l=state.cart.splice(idx,1)[0];if(!l)return;renderCa
 function orderText(o){var q=o.quote,lines=[BRAND.name.toUpperCase(),'Заявка '+o.id,'Имя: '+o.name,'Телефон: '+o.phone];
 if(o.addr)lines.push('Адрес: '+o.addr);
 lines.push('— Состав:');
-q.lines.forEach(function(l){var ex=l.extras&&l.extras.length?' · Дополнительные услуги: '+extraNames(l.extras).join(', '):'';var head=(l.carpet?('· Ковёр ('+carpetSizeText(l.width,l.length)+') × '+l.qty+' · '+pileName(l.pile)+' · '+cxName(l.complex)):('· '+l.name+(l.variant?' ('+l.variant.name+')':'')+' × '+l.qty))+ex;var tail=l.known?' — '+fmt(l.sum):' — По фото'+(l.desc?' · '+l.desc:'')+' · фото в чате';lines.push(head+tail)});
+q.lines.forEach(function(l){var ex=l.extras&&l.extras.length?' · Дополнительные услуги: '+extraNames(l.extras).join(', '):'';var head=(l.carpet?('· Ковёр ('+carpetSizeText(l.width,l.length)+') × '+l.qty+' · '+pileName(l.pile)+' · '+cxName(l.complex)):('· '+l.name+(l.variant?' ('+l.variant.name+')':'')+' × '+l.qty))+ex;var tail=l.known?' — '+fmt(l.sum):' — По фото'+(l.desc?' · '+l.desc:'')+' · фото прикреплено';lines.push(head+tail)});
 if(q.urgent)lines.push('Срочность: +'+fmt(q.urgent));
+else if(q.urgentRequested)lines.push('Срочность: срочно, сегодня (стоимость — после согласования)');
 if(q.travel)lines.push('Выезд за город: +'+fmt(q.travel));
 lines.push('ИТОГО: '+(q.hasPhoto?(q.knownTotal?'от '+fmt(q.knownTotal):'По фото'):fmt(q.knownTotal)));
 if(q.hasPhoto)lines.push('Точную стоимость предмета «Другое» подтвердим по фото.');
@@ -1468,7 +1900,7 @@ function renderPhotos(){
  if(count)count.textContent=state.photosBusy>0?'обработка…':(state.photos.length?state.photos.length+' из 3':'до 3');
  if(inp)inp.disabled=state.photos.length>=3||state.photosBusy>0;
  if(btn)btn.classList.toggle('busy',state.photos.length>=3||state.photosBusy>0);
- if(state.photos.length)$('#ePhotos').classList.remove('show');
+ if(state.photos.length)setFieldError('fPhotos','ePhotos',false);
 }
 /* ---------- эффект кнопки «Отправить заявку» (First In) ---------- */
 var OrderFX=(function(){
@@ -1709,14 +2141,22 @@ var OrderFX=(function(){
  requestAnimationFrame(frame);
  return {begin:begin,ok:ok,fail:fail,reset:reset,setDisabled:setDisabled,isBusy:isBusy,refreshTheme:function(){readTheme();render(performance.now()/1000)}};
 })();
+function setFieldError(inputId,errorId,on){
+ var input=document.getElementById(inputId),err=document.getElementById(errorId);
+ if(err)err.classList.toggle('show',!!on);
+ if(input){if(on)input.setAttribute('aria-invalid','true');else input.removeAttribute('aria-invalid')}
+}
+function clearAllFieldErrors(){
+ setFieldError('fName','eName',false);setFieldError('fPhone','ePhone',false);setFieldError('fPhotos','ePhotos',false);
+}
 function submitOrder(e){e.preventDefault();
  if(OrderFX&&OrderFX.isBusy())return;
  if(!state.cart.length){toast('Смета пуста — добавьте предмет');return}
  if(state.photosBusy>0){toast('Фото ещё обрабатываются — подождите секунду');return}
  var pre=computeQuote({lines:state.cart.map(payloadLine),urgent:state.urgent,outOfTown:state.outTown},state.biz);
  if(pre.belowMin){toast('Минимальный заказ — '+fmt(pre.minOrder)+'. Добавьте ещё предмет');return}
- if(pre.hasPhoto&&!state.photos.length){$('#ePhotos').classList.add('show');toast('Для предмета «Другое» прикрепите хотя бы одно фото');var pb=$('#photoBtn');if(pb)pb.scrollIntoView({behavior:'smooth',block:'center'});return}
- $('#ePhotos').classList.remove('show');
+ if(pre.hasPhoto&&!state.photos.length){setFieldError('fPhotos','ePhotos',true);toast('Для предмета «Другое» прикрепите хотя бы одно фото');var pb=$('#photoBtn');if(pb)pb.scrollIntoView({behavior:'smooth',block:'center'});var fi=$('#fPhotos');if(fi)fi.focus({preventScroll:true});return}
+ setFieldError('fPhotos','ePhotos',false);
  var payload={customer:{name:$('#fName').value.trim(),phone:$('#fPhone').value.trim(),addr:$('#fAddr').value.trim(),note:$('#fNote').value.trim()},website:(($('#fWebsite')||{}).value||'').trim(),urgent:state.urgent,outOfTown:state.outTown,lines:state.cart.map(payloadLine)};
  if(OrderFX){if(!OrderFX.begin())return}
  else{var fb=$('#orderForm').querySelector('button[type=submit]');if(fb){fb.disabled=true;fb.style.opacity='.6'}}
@@ -1725,12 +2165,17 @@ function submitOrder(e){e.preventDefault();
    if(OrderFX)OrderFX.fail();
    else{var fb2=$('#orderForm').querySelector('button[type=submit]');if(fb2){fb2.disabled=false;fb2.style.opacity=''}}
    var errs=res.errors&&res.errors.length?res.errors:['Не удалось отправить заявку'];
-   var nameErr=errs.some(function(x){return /имя/i.test(x)}),phoneErr=errs.some(function(x){return /телефон/i.test(x)});
-   $('#eName').classList.toggle('show',nameErr);$('#ePhone').classList.toggle('show',phoneErr);
-   if(errs.some(function(x){return /фото/i.test(x)}))$('#ePhotos').classList.add('show');
-   toast(errs[0]);return}
+    var nameErr=errs.some(function(x){return /имя/i.test(x)}),phoneErr=errs.some(function(x){return /телефон/i.test(x)});
+    var photoErr=errs.some(function(x){return /фото/i.test(x)});
+    var photoMissing=errs.some(function(x){return /прикрепите хотя бы одно фото/i.test(x)});
+    setFieldError('fName','eName',nameErr);setFieldError('fPhone','ePhone',phoneErr);setFieldError('fPhotos','ePhotos',photoErr&&photoMissing);
+    if(nameErr){var fn=$('#fName');if(fn)fn.focus({preventScroll:true})}
+    else if(phoneErr){var fp=$('#fPhone');if(fp)fp.focus({preventScroll:true})}
+    else if(photoErr){var fph=$('#fPhotos');if(fph)fph.focus({preventScroll:true})}
+    toast(errs[0]);return}
   var o=res.order;
   var finish=function(){
+   clearAllFieldErrors();
    state.orders.unshift(o);state.lastOrder=o;state.cart=[];state.photos=[];renderAll();renderPhotos();
    $('#ordId').textContent=o.id;$('#ordText').textContent=o.text;$('#orderForm').style.display='none';$('#success').classList.add('show');
    var ow=$('#otherWarn');
@@ -1786,7 +2231,7 @@ else if(a==='tg-order'){if(state.lastOrder){copyText(state.lastOrder.text,'Те�
 else if(a==='vk-order'){if(state.lastOrder){copyText(state.lastOrder.text,'Текст сметы скопирован — вставьте в чат',t);window.open('https://vk.ru/'+state.biz.vk,'_blank')}}
 else if(a==='max-order'){if(state.lastOrder&&state.biz.max){copyText(state.lastOrder.text,'Текст сметы скопирован — вставьте в чат',t);window.open(state.biz.max,'_blank')}}
 else if(a==='txt-order'){if(state.lastOrder){var b=new Blob([state.lastOrder.text],{type:'text/plain;charset=utf-8'});var u=URL.createObjectURL(b);var l=document.createElement('a');l.href=u;l.download=state.lastOrder.id+'.txt';l.click();setTimeout(function(){URL.revokeObjectURL(u)},800);toast('Смета скачана')}}
-else if(a==='new-order'){$('#success').classList.remove('show');var oww=$('#otherWarn');if(oww)oww.classList.remove('show');$('#orderForm').style.display='grid';if(OrderFX)OrderFX.reset();$('#orderForm').reset();restoreForm();state.cart=[];state.urgent=false;state.outTown=false;state.side2=false;state.qty=1;state.extras={};state.other={desc:''};state.cur='sofa';state.variant='sofa3';state.fabric='unknown';state.complex='std';state.carpetPreset='2x3';state.carpetW=2;state.carpetL=3;state.pile='short';$('#urgent').checked=false;var ot=$('#outTown');if(ot)ot.checked=false;state.photos=[];state.photosBusy=0;renderPhotos();$('#ePhotos')&&$('#ePhotos').classList.remove('show');renderAll();if(AU3){AU3.show();AU3.setFabric(state.fabric);AU3.setComplex(state.complex);}}
+else if(a==='new-order'){$('#success').classList.remove('show');var oww=$('#otherWarn');if(oww)oww.classList.remove('show');$('#orderForm').style.display='grid';if(OrderFX)OrderFX.reset();$('#orderForm').reset();restoreForm();clearAllFieldErrors();state.cart=[];state.urgent=false;state.outTown=false;state.side2=false;state.qty=1;state.extras={};state.other={desc:''};state.cur='sofa';state.variant='sofa3';state.fabric='unknown';state.complex='std';state.carpetPreset='2x3';state.carpetW=2;state.carpetL=3;state.pile='short';$('#urgent').checked=false;var ot=$('#outTown');if(ot)ot.checked=false;state.photos=[];state.photosBusy=0;renderPhotos();renderAll();if(AU3){AU3.show();AU3.setFabric(state.fabric);AU3.setComplex(state.complex);}}
 });
 function copyText(txt,msg,btn){
  var finished=false;
@@ -1803,17 +2248,17 @@ function saveForm(){var n=$('#fName'),p=$('#fPhone');if(n&&p)store.set('aura_for
 function restoreForm(){var f=store.get('aura_form_v1',null);if(!f)return;var n=$('#fName'),p=$('#fPhone');if(n&&f.name)n.value=f.name;if(p&&f.phone)p.value=fmtPhone(f.phone)}
 document.addEventListener('input',function(e){var el=e.target;
 if(el.id==='search'){state.q=el.value.toLowerCase();renderCatalog();return}
-if(el.id==='otherDesc'){state.other.desc=el.value;return}
-if(el.id==='carpetW'||el.id==='carpetL'){state.carpetW=Number(document.getElementById('carpetW').value);state.carpetL=Number(document.getElementById('carpetL').value);refreshCarpetPrice();return}
-if(el.id==='fPhone'){var f=fmtPhone(el.value);if(el.value!==f)el.value=f;saveForm();return}
-if(el.id==='fName'){saveForm()}
+ if(el.id==='otherDesc'){clearWzError();state.other.desc=el.value;return}
+ if(el.id==='carpetW'||el.id==='carpetL'){clearWzError();state.carpetW=Number(document.getElementById('carpetW').value);state.carpetL=Number(document.getElementById('carpetL').value);refreshCarpetLive();return}
+ if(el.id==='fPhone'){var f=fmtPhone(el.value);if(el.value!==f)el.value=f;setFieldError('fPhone','ePhone',false);saveForm();return}
+ if(el.id==='fName'){setFieldError('fName','eName',false);saveForm()}
 });
 document.addEventListener('change',function(e){
 if(e.target.id==='sort'){state.sort=e.target.value;renderCatalog();}
 else if(e.target.id==='urgent'){state.urgent=e.target.checked;renderCart();}
 else if(e.target.id==='outTown'){state.outTown=e.target.checked;renderCart();}
-else if(e.target.id==='side2'){state.side2=e.target.checked;renderOpts();}
-else if(e.target.getAttribute&&e.target.getAttribute('data-extra')){var exId=e.target.getAttribute('data-extra');if(!state.extras)state.extras={};state.extras[exId]=e.target.checked;renderOpts();}
+ else if(e.target.id==='side2'){clearWzError();state.side2=e.target.checked;renderWizard();}
+ else if(e.target.getAttribute&&e.target.getAttribute('data-extra')){clearWzError();var exId=e.target.getAttribute('data-extra');if(!state.extras)state.extras={};state.extras[exId]=e.target.checked;renderWizard();}
 });
 $('#orderForm').addEventListener('submit',submitOrder);
 $('#fPhotos').addEventListener('change',function(e){
@@ -2125,16 +2570,25 @@ var dot=new THREE.Mesh(new THREE.SphereGeometry(0.145,24,18),qMat);dot.position.
 var hm=new THREE.MeshBasicMaterial({color:T.ring,transparent:true,opacity:0.3,depthWrite:false});
 var halo=new THREE.Mesh(new THREE.TorusGeometry(1.1,0.012,8,96),hm);halo.position.set(0,1.22,0);g.add(halo);
 return g}
-models.sofa2=buildSofa(2);models.sofa3=buildSofa(3);models.sofa4=buildSofa(4);models.sofa5=buildSofa(5);
-models.sofaCorner=buildSofaCorner(2);models.sofaCorner3=buildSofaCorner(3);models.sofaModular=buildSofaModular();
-models.armchair=buildArmchair(false);models.recliner=buildArmchair(true);models.armchairBig=buildArmchairBig();models.armchairBed=buildArmchairBed();
-models.chairSeat=buildChair(false);models.chairBack=buildChair(true);models.officeStool=buildOfficeStool();models.officeChair=buildOfficeChair();models.directorChair=buildDirectorChair();
-models.mattress90=buildMattress(1.05);models.mattress120=buildMattress(1.3);models.mattress140=buildMattress(1.5);models.mattress160=buildMattress(1.72);models.mattress180=buildMattress(1.95);models.mattress200=buildMattress(2.15);models.mattress220=buildMattress(2.35);
-models.bed1=buildBed(1.5);models.bed2=buildBed(2.1);models.bedHeadboard=buildBedHeadboard();models.bedBase=buildBedBase();
-models.carpet=buildCarpet();models.pouf=buildPouf(1);models.poufSmall=buildPouf(0.64);models.other=buildOther();
-Object.keys(models).forEach(function(k){models[k].position.y=(k==='other')?0.35:0.6;models[k].visible=false;scene.add(models[k])});
-function modelKey(){var it=item(state.cur);if(!it)return 'sofa3';if(it.photo)return 'other';return models[state.variant]?state.variant:(it.defVariant||(it.variants[0]&&it.variants[0].id)||'sofa3')}
+/* 3D-модели собираются по требованию: при открытии страницы строится только текущая,
+   остальные — при выборе соответствующего варианта. Это сильно ускоряет первый показ на телефоне. */
+var modelBuilders={
+ sofa2:function(){return buildSofa(2)},sofa3:function(){return buildSofa(3)},sofa4:function(){return buildSofa(4)},sofa5:function(){return buildSofa(5)},
+ sofaCorner:function(){return buildSofaCorner(2)},sofaCorner3:function(){return buildSofaCorner(3)},sofaModular:function(){return buildSofaModular()},
+ armchair:function(){return buildArmchair(false)},recliner:function(){return buildArmchair(true)},armchairBig:function(){return buildArmchairBig()},armchairBed:function(){return buildArmchairBed()},
+ chairSeat:function(){return buildChair(false)},chairBack:function(){return buildChair(true)},officeStool:function(){return buildOfficeStool()},officeChair:function(){return buildOfficeChair()},directorChair:function(){return buildDirectorChair()},
+ mattress90:function(){return buildMattress(1.05)},mattress120:function(){return buildMattress(1.3)},mattress140:function(){return buildMattress(1.5)},mattress160:function(){return buildMattress(1.72)},mattress180:function(){return buildMattress(1.95)},mattress200:function(){return buildMattress(2.15)},mattress220:function(){return buildMattress(2.35)},
+ bed1:function(){return buildBed(1.5)},bed2:function(){return buildBed(2.1)},bedHeadboard:function(){return buildBedHeadboard()},bedBase:function(){return buildBedBase()},
+ carpet:function(){return buildCarpet()},pouf:function(){return buildPouf(1)},poufSmall:function(){return buildPouf(0.64)},other:function(){return buildOther()}
+};
+function ensureModel(k){
+ if(models[k])return models[k];
+ var b=modelBuilders[k];if(!b)return null;
+ var m=b();m.position.y=(k==='other')?0.35:0.6;m.visible=false;scene.add(m);models[k]=m;return m;
+}
+function modelKey(){var it=item(state.cur);if(!it)return 'sofa3';if(it.photo)return 'other';return (state.variant&&modelBuilders[state.variant])?state.variant:(it.defVariant||(it.variants[0]&&it.variants[0].id)||'sofa3')}
 function showModel(){var k=modelKey(),hard=(state.complex==='hard'||state.complex==='stain');
+ ensureModel(k);
  Object.keys(models).forEach(function(x){var m=models[x];m.visible=(x===k);if(m.userData.stains)m.userData.stains.visible=hard});
  dirty=true}
 function setFabric(fab){applyFabricMat(fabMat,fab);applyFabricMat(fab2Mat,fab);dirty=true}
@@ -2200,16 +2654,17 @@ setFog:function(v){scene.fog.density=v},
 setQuality:setQuality,
 setTheme:setTheme,
 setWire:function(w){mats.forEach(function(m){m.wireframe=w})},
-setGrid:function(g){grid.visible=g},
-snapshot:function(){renderer.render(scene,camera);var u=renderer.domElement.toDataURL('image/png');var a=document.createElement('a');a.href=u;a.download='aura-scene.png';a.click()}
+ setGrid:function(g){grid.visible=g},
+ snapshot:function(){renderer.render(scene,camera);var u=renderer.domElement.toDataURL('image/png');var a=document.createElement('a');a.href=u;a.download='aura-scene.png';a.click()},
+ isRunning:function(){return running}
 };
 function resize(){var w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
 if(window.ResizeObserver)new ResizeObserver(resize).observe(stage);else window.addEventListener('resize',resize);
-resize();placeKey();placeCones();setQuality(state.studio.quality);setTheme(state.studio.theme);AU3.show();AU3.setFabric(state.fabric);AU3.setGlow(state.studio.glow);AU3.setWire(state.studio.wire);AU3.setGrid(state.studio.grid);
+ resize();placeKey();placeCones();setQuality(state.studio.quality);setTheme(state.studio.theme);syncDraftScene();AU3.setGlow(state.studio.glow);AU3.setWire(state.studio.wire);AU3.setGrid(state.studio.grid);
 renderer.shadowMap.needsUpdate=true;
 el.addEventListener('webglcontextlost',function(e){e.preventDefault();$('#poster').classList.add('show')});
-var clock=new THREE.Clock(),running=true,rafId=0;
-function loop(){rafId=requestAnimationFrame(loop);var dt=Math.min(clock.getDelta(),0.05);var t=clock.elapsedTime;
+var clock=new THREE.Clock(),running=false,rafId=0,pageVisible=!document.hidden,stageVisible=true;
+function loop(){if(!running)return;rafId=requestAnimationFrame(loop);var dt=Math.min(clock.getDelta(),0.05);var t=clock.elapsedTime;
 if(performance.now()-lastInteract>2200&&state.studio.orbit>0)tgt.theta+=state.studio.orbit*dt*0.22;
 var k=1-Math.pow(0.001,dt);sph.theta+=(tgt.theta-sph.theta)*k;sph.phi+=(tgt.phi-sph.phi)*k;sph.r+=(tgt.r-sph.r)*k;
 camera.position.set(target.x+sph.r*Math.sin(sph.phi)*Math.sin(sph.theta),target.y+sph.r*Math.cos(sph.phi),target.z+sph.r*Math.sin(sph.phi)*Math.cos(sph.theta));
@@ -2221,15 +2676,25 @@ for(var b=bursts.length-1;b>=0;b--){var bu=bursts[b];bu.life-=dt;var pa=bu.p.geo
 for(var j=0;j<bu.vel.length;j++){bu.vel[j][1]-=3.2*dt;pa[j*3]+=bu.vel[j][0]*dt;pa[j*3+1]+=bu.vel[j][1]*dt;pa[j*3+2]+=bu.vel[j][2]*dt}
 bu.p.geometry.attributes.position.needsUpdate=true;bu.p.material.opacity=Math.max(0,bu.life/1.15);
 if(bu.life<=0){scene.remove(bu.p);bu.p.geometry.dispose();bu.p.material.dispose();bursts.splice(b,1)}}
-if(targetTotal===null){$('#sumTotal').textContent=state.totalLabel||'По фото'}
-else{shownTotal+=(targetTotal-shownTotal)*Math.min(1,dt*8);if(Math.abs(targetTotal-shownTotal)<1)shownTotal=targetTotal;$('#sumTotal').textContent=fmt(shownTotal)}
-if(dirty){renderer.shadowMap.needsUpdate=true;dirty=false}
-renderer.render(scene,camera)}
-loop();
-document.addEventListener('visibilitychange',function(){if(document.hidden){cancelAnimationFrame(rafId);running=false}else if(!running){running=true;clock.getDelta();loop()}});
+ if(dirty){renderer.shadowMap.needsUpdate=true;dirty=false}
+ renderer.render(scene,camera)}
+function canRun(){return pageVisible&&stageVisible}
+function start(){if(running||!canRun())return;running=true;document.documentElement.setAttribute('data-gl3d','running');clock.getDelta();loop()}
+function stop(){if(!running)return;running=false;document.documentElement.setAttribute('data-gl3d','paused');cancelAnimationFrame(rafId)}
+if('IntersectionObserver'in window){
+ new IntersectionObserver(function(es){stageVisible=es[0].isIntersecting;if(stageVisible)start();else stop()},{threshold:0.01}).observe(stage);
+}
+document.addEventListener('visibilitychange',function(){pageVisible=!document.hidden;if(pageVisible)start();else stop()});
+start();
 }
 /* ---------- init ---------- */
-try{BGSimplex.init()}catch(e){document.body.classList.add('no-bgfx')}
+/* На телефоне не запускаем тяжёлый полноэкранный фоновый WebGL-шейдер:
+   оставляем лёгкий CSS-фон, а ресурс отдаём 3D-сцене с мебелью. */
+if(window.matchMedia&&window.matchMedia('(max-width:860px)').matches){
+ document.body.classList.add('no-bgfx');
+}else{
+ try{BGSimplex.init()}catch(e){document.body.classList.add('no-bgfx')}
+}
 /* Персонализация демо через ссылку: ?palette=blue&brand=Название (палитры: green, blue, teal, orange, violet, red) */
 try{
   var qs=new URLSearchParams(location.search);
@@ -2239,8 +2704,16 @@ try{
   if(qb && qb.length<=48){ state.biz.brand=qb; BRAND.name=qb; }
 }catch(e){}
 applyPalette();restoreForm();renderAll();renderPhotos();syncStudioUI();
-try{initThree()}catch(e){$('#poster').classList.add('show')}
-if(!AU3)$('#poster').classList.add('show');
+/* Тяжёлую 3D-сцену запускаем после первой отрисовки интерфейса, чтобы мастер был доступен сразу. */
+var threeBooted=false;
+function bootThree(){
+ if(threeBooted)return;threeBooted=true;
+ try{initThree()}catch(e){$('#poster').classList.add('show')}
+ if(!AU3)$('#poster').classList.add('show');
+}
+/* Даём браузеру сначала нарисовать интерфейс мастера (два кадра), затем запускаем 3D. */
+if(window.requestAnimationFrame)requestAnimationFrame(function(){requestAnimationFrame(function(){setTimeout(bootThree,0)})});
+else setTimeout(bootThree,400);
 })();
 </script>
 </body>
