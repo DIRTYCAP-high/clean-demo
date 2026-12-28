@@ -1577,6 +1577,7 @@ function wizSteps(){
  var it=item(state.cur)||state.items[0];
  if(it.photo)return ['item','other','more'];
  if(it.id==='carpet')return ['item','carpet','pile','complex','extras','more'];
+ if(it.id==='mattress')return ['item','variant','side2','complex','extras','more'];
  var s=['item','variant'];
  if(fabricsFor(it).length>1)s.push('fabric');
  s.push('complex','extras','more');
@@ -1672,13 +1673,18 @@ function wizHtmlFabric(){
  return '<h3 class="wz-q" id="wzQuestion" tabindex="-1">Какая ткань?</h3>'+
   '<p class="wz-hint">Не знаете материал? Выберите «Не знаю».</p><div class="wz-choices">'+btns+'</div>';
 }
-function wizHtmlComplex(){
+function wizHtmlSide2(){
+ var pct=Number(state.biz.secondSidePct||0),on=!!state.side2;
+ var btns='<button type="button" class="wz-choice'+(on?' on':'')+'" data-action="wz-side2" data-v="1" aria-pressed="'+(on?'true':'false')+'"><span>Да</span><small>Обработать обе стороны'+(pct?' · +'+pct+'%':'')+'</small></button>'+
+  '<button type="button" class="wz-choice'+(!on?' on':'')+'" data-action="wz-side2" data-v="0" aria-pressed="'+(!on?'true':'false')+'"><span>Нет</span><small>Только лицевая сторона</small></button>';
+ return '<h3 class="wz-q" id="wzQuestion" tabindex="-1">Чистить обратную сторону матраса?</h3>'+
+  '<p class="wz-hint">Отметьте «Да», если нужно почистить матрас с двух сторон.</p><div class="wz-choices">'+btns+'</div>';
+}function wizHtmlComplex(){
  var it=item(state.cur)||state.items[0];
  var btns='<button type="button" class="wz-choice'+(state.complex==='std'?' on':'')+'" data-action="wz-complex" data-v="std" aria-pressed="'+(state.complex==='std'?'true':'false')+'"><span>Стандарт</span><small>Обычные загрязнения</small></button>'+
   '<button type="button" class="wz-choice'+(state.complex==='hard'?' on':'')+'" data-action="wz-complex" data-v="hard" aria-pressed="'+(state.complex==='hard'?'true':'false')+'"><span>Сильные загрязнения</span><small>Застарелые пятна и запахи</small></button>';
  var html='<h3 class="wz-q" id="wzQuestion" tabindex="-1">Насколько сильное загрязнение?</h3>'+
   '<p class="wz-hint">Выберите подходящий вариант — цена обновится сразу.</p><div class="wz-choices">'+btns+'</div>';
- if(it.id==='mattress')html+='<div class="switchrow" style="margin:12px 0 0"><span>Вторая сторона матраса</span><span class="switch"><input type="checkbox" id="side2"'+(state.side2?' checked':'')+' aria-label="Вторая сторона матраса"><i></i></span></div>';
  return html;
 }
 function wizHtmlCarpet(){
@@ -1752,6 +1758,7 @@ function renderWizard(opts){
  if(state.wzStep==='item')html=wizHtmlItem();
  else if(state.wzStep==='variant')html=wizHtmlVariant();
  else if(state.wzStep==='fabric')html=wizHtmlFabric();
+ else if(state.wzStep==='side2')html=wizHtmlSide2();
  else if(state.wzStep==='complex')html=wizHtmlComplex();
  else if(state.wzStep==='carpet')html=wizHtmlCarpet();
  else if(state.wzStep==='pile')html=wizHtmlPile();
@@ -1760,8 +1767,8 @@ function renderWizard(opts){
  else html=wizHtmlMore();
  box.innerHTML=html;
  box.setAttribute('data-step',state.wzStep);
- box.classList.toggle('wz-fill',['item','variant','fabric','complex','carpet','pile','extras','other','more'].indexOf(state.wzStep)>-1);
- var gsel=state.wzStep==='item'?'.wz-items':state.wzStep==='extras'?'.wz-extras':(state.wzStep==='variant'||state.wzStep==='fabric'||state.wzStep==='complex'||state.wzStep==='carpet'||state.wzStep==='pile')?'.wz-choices':'';
+ box.classList.toggle('wz-fill',['item','variant','side2','fabric','complex','carpet','pile','extras','other','more'].indexOf(state.wzStep)>-1);
+ var gsel=state.wzStep==='item'?'.wz-items':state.wzStep==='extras'?'.wz-extras':(state.wzStep==='variant'||state.wzStep==='fabric'||state.wzStep==='complex'||state.wzStep==='side2'||state.wzStep==='carpet'||state.wzStep==='pile')?'.wz-choices':'';
  var gbox=gsel?box.querySelector(gsel):null;box.setAttribute('data-count',gbox?String(Math.min(gbox.children.length,9)):'0');
  if(state.cur==='carpet'&&state.carpetPreset==='custom')box.setAttribute('data-custom','1');else box.removeAttribute('data-custom');
  var p='';for(var i=0;i<steps.length;i++)p+='<i class="'+(i<idx?'done':i===idx?'on':'')+'"></i>';
@@ -1838,6 +1845,7 @@ function handleWizardAction(a,t){
   renderWizard();if(AU3)AU3.pulse();
  }else if(a==='wz-variant'){if(variant(state.cur,v)){state.variant=v;renderWizard();if(AU3)AU3.pulse();}}
  else if(a==='wz-fabric'){state.fabric=v;renderWizard();}
+ else if(a==='wz-side2'){state.side2=(v==='1'||v==='yes');renderWizard();if(AU3)AU3.pulse();}
  else if(a==='wz-complex'){state.complex=v;renderWizard();}
  else if(a==='wz-carpet-size'){
   var cs=t.getAttribute('data-size');state.carpetPreset=cs;
