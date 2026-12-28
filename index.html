@@ -1551,7 +1551,7 @@ if(it.photo){
  var fs=fabricsFor(it);if(fs.length>1){html+='<div class="optrow"><div class="t">Ткань</div><div class="chips">'+fs.map(function(f){return '<button class="fchip'+(state.fabric===f.id?' on':'')+'" data-action="set-fabric" data-v="'+f.id+'">'+f.n+'</button>'}).join('')+'</div></div>'}
  html+='<div class="optrow"><div class="t">Загрязнение</div><div class="chips">'+COMPLEX.map(function(x){return '<button class="fchip'+(state.complex===x.id?' on':'')+'" data-action="set-complex" data-v="'+x.id+'">'+x.n+(x.id==='hard'?'<small>+'+state.biz.soilPct+'%</small>':'')+'</button>'}).join('')+'</div></div>';
  html+=extrasBlock();
- if(it.id==='mattress'){html+='<div class="switchrow" style="margin:0 0 14px"><span>Вторая сторона матраса <small style="color:var(--muted);font-weight:600">(+'+state.biz.secondSidePct+'%)</small></span><span class="switch"><input type="checkbox" id="side2" '+(state.side2?'checked':'')+' aria-label="Вторая сторона матраса"><i></i></span></div>'}
+ if(it.id==='mattress'){html+='<div class="switchrow" style="margin:0 0 14px"><span>Вторая сторона матраса</span><span class="switch"><input type="checkbox" id="side2" '+(state.side2?'checked':'')+' aria-label="Вторая сторона матраса"><i></i></span></div>'}
  html+='<div class="unitline"><div><div class="t" style="font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)">Цена за предмет</div><div class="u">'+(c.ok&&c.known?fmt(c.unit):'—')+'</div></div>'+
  '<div class="stepper"><button data-action="qty-dec" aria-label="Меньше">−</button><span id="pendQty">'+state.qty+'</span><button data-action="qty-inc" aria-label="Больше">+</button></div></div>'+
  '<button class="addbtn" data-action="add-current">'+ic('plus')+'Добавить в смету · '+fmt((c.ok&&c.known?c.unit:0)*state.qty)+'</button>'+
@@ -1675,7 +1675,7 @@ function wizHtmlFabric(){
 }
 function wizHtmlSide2(){
  var pct=Number(state.biz.secondSidePct||0),on=!!state.side2;
- var btns='<button type="button" class="wz-choice'+(on?' on':'')+'" data-action="wz-side2" data-v="1" aria-pressed="'+(on?'true':'false')+'"><span>Да</span><small>Обработать обе стороны'+(pct?' · +'+pct+'%':'')+'</small></button>'+
+ var btns='<button type="button" class="wz-choice'+(on?' on':'')+'" data-action="wz-side2" data-v="1" aria-pressed="'+(on?'true':'false')+'"><span>Да</span><small>Обработать обе стороны</small></button>'+
   '<button type="button" class="wz-choice'+(!on?' on':'')+'" data-action="wz-side2" data-v="0" aria-pressed="'+(!on?'true':'false')+'"><span>Нет</span><small>Только лицевая сторона</small></button>';
  return '<h3 class="wz-q" id="wzQuestion" tabindex="-1">Чистить обратную сторону матраса?</h3>'+
   '<p class="wz-hint">Отметьте «Да», если нужно почистить матрас с двух сторон.</p><div class="wz-choices">'+btns+'</div>';
