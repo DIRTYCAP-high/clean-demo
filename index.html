@@ -673,14 +673,11 @@ body.typing .wz-visual{position:static}
 @media (max-width:860px){
 .blob{animation:none}
 #config{padding-top:6px;padding-bottom:24px}
-body.wz-initial #config{padding-bottom:8px}
-body.wz-initial .wz-visual .stage{height:var(--wz-stage-h,clamp(148px,22svh,205px))}
 .wz-intro{position:absolute!important;width:1px;height:1px;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
 .wz-intro .eyebrow,.wz-intro .lead{display:none}
 .wz-intro h1{font-size:22px;line-height:1.15;margin:0;letter-spacing:-.02em}
 .wz-grid{gap:10px}
 .wz-visual{top:calc(var(--nav-h) + 4px)}
-body.wz-scrollaway .wz-visual{position:static!important;top:auto!important}
 .wz-visual .stage{height:clamp(148px,22svh,205px);border-radius:22px}
 .wz-content{gap:12px}
 .wz-card{padding:12px 12px 12px;border-radius:22px}
@@ -708,6 +705,48 @@ body.wz-scrollaway .wz-visual{position:static!important;top:auto!important}
 .wz-draft .wz-draft-price{font-size:17px}
 .wz-more-actions{grid-template-columns:1fr;gap:4px;margin-top:5px}
 .wz-more-actions .addbtn,.wz-more-add{min-height:42px;padding:9px 12px;font-size:13px}
+/* Мобильный режим-приложение: фиксированные 3D-сцена сверху и панель выбора снизу */
+body.wz-app{overflow:hidden;height:100svh}
+body.wz-app main{padding-top:var(--nav-h);height:100svh;overflow:hidden}
+body.wz-app #config{padding:6px 12px 10px;height:calc(100svh - var(--nav-h));display:flex;flex-direction:column;overflow:hidden}
+body.wz-app .wz-shell{width:100%;max-width:none;margin:0;height:100%;display:flex;flex-direction:column;min-height:0}
+body.wz-app .wz-grid{flex:1;min-height:0;display:flex;flex-direction:column;align-items:stretch;gap:8px}
+body.wz-app .wz-visual{position:static!important;top:auto!important;flex:none;width:100%;height:clamp(170px,38svh,330px);z-index:auto}
+body.wz-app .wz-visual .stage{height:100%;border-radius:22px}
+body.wz-app .wz-content{flex:1;min-height:0;width:100%;display:flex;gap:0}
+body.wz-app #wizard{width:100%;height:100%;min-height:0;display:flex;flex-direction:column;padding:10px;border-radius:22px;overflow:hidden}
+body.wz-app .wz-top{flex:none;margin-bottom:6px;gap:6px;min-height:22px;flex-wrap:nowrap}
+body.wz-app .wz-progress{min-width:40px}
+body.wz-app .wz-stepcount{font-size:10.5px}
+body.wz-app .wz-cartpill{padding:4px 8px;font-size:11px;white-space:nowrap}
+body.wz-app .wz-step{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-right:2px;scrollbar-width:none}
+body.wz-app .wz-step::-webkit-scrollbar{display:none}
+body.wz-app .wz-q{font-size:18px;line-height:1.15;margin-bottom:2px}
+body.wz-app .wz-hint{display:none}
+body.wz-app .wz-items{gap:5px}
+body.wz-app .wz-item{min-height:70px;padding:7px 4px 6px;border-radius:13px;gap:2px}
+body.wz-app .wz-item .wz-item-ic{width:29px;height:29px;border-radius:9px}
+body.wz-app .wz-item .wz-item-ic svg.ic{width:17px;height:17px}
+body.wz-app .wz-item b{font-size:11px}
+body.wz-app .wz-item small{font-size:9px}
+body.wz-app .wz-choices{gap:5px}
+body.wz-app .wz-choice{min-height:42px;padding:8px 10px;font-size:12.5px;border-radius:12px}
+body.wz-app .wz-choice small{font-size:10px;line-height:1.2}
+body.wz-app .wz-extras{gap:5px}
+body.wz-app .wz-extra{min-height:42px;padding:7px 9px;font-size:12px;border-radius:12px}
+body.wz-app .wz-pricebar{padding-top:7px;margin-top:7px}
+body.wz-app .wz-pb-value{font-size:20px}
+body.wz-app .wz-nav{flex:none;margin-top:5px;padding-top:6px}
+body.wz-app .wz-back{padding:7px 4px;font-size:13px}
+body.wz-app .wz-nav .wz-next{min-width:106px;padding:9px 18px;font-size:13.5px}
+body.wz-app .wz-error{flex:none}
+body.wz-app .wz-draft{padding:8px 9px;margin:4px 0 5px}
+body.wz-app .wz-details{margin-top:5px;padding-top:5px}
+body.wz-app .wz-more-actions{grid-template-columns:1fr 1fr;gap:5px;margin-top:6px}
+body.wz-app .wz-more-actions .addbtn,body.wz-app .wz-more-add{min-height:40px;padding:7px 6px;font-size:12px;line-height:1.2;white-space:normal}
+@media (max-width:860px) and (max-height:600px){
+ body.wz-app .wz-visual{height:clamp(140px,31svh,210px)}
+}
 }
 @media (prefers-reduced-motion:reduce){
 .wz-item,.wz-choice,.wz-more-add{transition:none}
@@ -1679,7 +1718,7 @@ function renderWizard(opts){
  var box=$('#wizardContent');if(!box)return;
  var q=computeQuote(payload(),state.biz);
  updateCartPill(q);
- if(state.wzStep==='checkout'){document.body.classList.add('wz-checkout');box.innerHTML='';updateHud();return;}
+ if(state.wzStep==='checkout'){document.body.classList.add('wz-checkout');box.innerHTML='';updateHud();fitWizardMobile();return;}
  document.body.classList.remove('wz-checkout');
  var steps=wizSteps();
  if(steps.indexOf(state.wzStep)<0)state.wzStep='item';
@@ -1710,25 +1749,10 @@ function renderWizard(opts){
    и уезжает вместе со страницей при прокрутке, чтобы карточке хватило места. */
 function fitWizardMobile(){
  var mob=window.matchMedia&&window.matchMedia('(max-width:860px)').matches;
- var root=document.documentElement;
- if(!mob||document.body.classList.contains('wz-checkout')){
-  document.body.classList.remove('wz-scrollaway','wz-initial');root.style.removeProperty('--wz-stage-h');return;
- }
- var card=$('#wizard');
- if(!card){document.body.classList.remove('wz-scrollaway','wz-initial');root.style.removeProperty('--wz-stage-h');return;}
- var initial=(state.wzStep==='item'&&!wzTouched);
- document.body.classList.toggle('wz-initial',initial);
- if(initial){
-  document.body.classList.remove('wz-scrollaway');
-  var navEl=$('#nav'),stageTop=(navEl?navEl.offsetHeight:0)+6;
-  var avail=window.innerHeight-stageTop-10-card.getBoundingClientRect().height-8;
-  var h=Math.max(148,Math.min(320,Math.round(avail)));
-  root.style.setProperty('--wz-stage-h',h+'px');
-  return;
- }
- root.style.removeProperty('--wz-stage-h');
- var bottom=card.getBoundingClientRect().bottom+window.scrollY;
- document.body.classList.toggle('wz-scrollaway',bottom>window.innerHeight+1);
+ var checkout=document.body.classList.contains('wz-checkout');
+ document.body.classList.toggle('wz-app',!!(mob&&!checkout));
+ document.body.classList.remove('wz-initial','wz-scrollaway');
+ document.documentElement.style.removeProperty('--wz-stage-h');
 }
 function ensureWizardVisible(){
  if(!window.matchMedia||!window.matchMedia('(max-width:1020px)').matches)return;
