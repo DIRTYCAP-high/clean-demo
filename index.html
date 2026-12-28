@@ -762,6 +762,10 @@ body.wz-app .wz-step[data-count="3"] .wz-choice small{font-size:clamp(11px,1.7sv
 body.wz-app .wz-step[data-count="4"] .wz-choice{font-size:clamp(14px,2.2svh,19px);justify-content:center;align-items:center;text-align:center}
 body.wz-app .wz-step[data-count="5"] .wz-choice,body.wz-app .wz-step[data-count="6"] .wz-choice,body.wz-app .wz-step[data-count="7"] .wz-choice,body.wz-app .wz-step[data-count="8"] .wz-choice{font-size:clamp(13px,1.9svh,16px)}
 body.wz-app .wz-step[data-step="extras"] .wz-extra{min-height:0}
+body.wz-app .wz-step[data-step="carpet"][data-custom="1"]{display:block}
+body.wz-app .wz-step[data-step="carpet"][data-custom="1"] .wz-choices{grid-auto-rows:auto}
+body.wz-app .wz-step[data-step="carpet"][data-custom="1"] .wz-choice{min-height:42px;padding:8px 10px}
+body.wz-app .wz-step[data-step="carpet"][data-custom="1"] .wz-field{margin-top:8px}
 body.wz-app .wz-step[data-step="extras"] .wz-pricebar,body.wz-app .wz-step[data-step="other"] .wz-pricebar{flex:none}
 body.wz-app .wz-step[data-step="other"] .wz-field{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
 body.wz-app .wz-step[data-step="other"] textarea{flex:1 1 auto;min-height:60px}
@@ -1572,7 +1576,7 @@ var WZ_VARIANT_Q={sofa:'Какой у вас диван?',armchair:'Какое �
 function wizSteps(){
  var it=item(state.cur)||state.items[0];
  if(it.photo)return ['item','other','more'];
- if(it.id==='carpet')return ['item','carpet','complex','extras','more'];
+ if(it.id==='carpet')return ['item','carpet','pile','complex','extras','more'];
  var s=['item','variant'];
  if(fabricsFor(it).length>1)s.push('fabric');
  s.push('complex','extras','more');
@@ -1683,19 +1687,18 @@ function wizHtmlCarpet(){
  var sizes=CARPET_SIZES.map(function(s){
   return '<button type="button" class="wz-choice'+(state.carpetPreset===s.id?' on':'')+'" data-action="wz-carpet-size" data-size="'+s.id+'" aria-pressed="'+(state.carpetPreset===s.id?'true':'false')+'"><span>'+meters(s.w)+' × '+meters(s.l)+' м</span><small>'+meters(s.w*s.l)+' м² · '+presetPrice(s.w,s.l)+'</small></button>';
  }).join('')+'<button type="button" class="wz-choice'+(state.carpetPreset==='custom'?' on':'')+'" data-action="wz-carpet-size" data-size="custom" aria-pressed="'+(state.carpetPreset==='custom'?'true':'false')+'"><span>Свой размер</span><small>Указать ширину и длину</small></button>';
- var html='<h3 class="wz-q" id="wzQuestion" tabindex="-1">Размер и тип ковра</h3>'+
-  '<p class="wz-hint">Выберите готовый размер или укажите свой, затем тип ворса.</p><div class="wz-choices">'+sizes+'</div>';
+ var html='<h3 class="wz-q" id="wzQuestion" tabindex="-1">Какой размер ковра?</h3>'+
+  '<p class="wz-hint">Выберите готовый размер или укажите свой.</p><div class="wz-choices">'+sizes+'</div>';
  if(state.carpetPreset==='custom')html+='<div class="wz-two wz-field"><div><label for="carpetW">Ширина, м</label><input type="number" id="carpetW" inputmode="decimal" min="0.3" max="20" step="0.1" value="'+state.carpetW+'" aria-label="Ширина ковра в метрах"></div><div><label for="carpetL">Длина, м</label><input type="number" id="carpetL" inputmode="decimal" min="0.3" max="20" step="0.1" value="'+state.carpetL+'" aria-label="Длина ковра в метрах"></div></div>';
- html+='<p class="wz-pb-label" style="margin:14px 0 6px">Тип ворса</p><div class="wz-choices">'+CARPET_PILES.map(function(p){
-  return '<button type="button" class="wz-choice'+(state.pile===p.id?' on':'')+'" data-action="wz-pile" data-v="'+p.id+'" aria-pressed="'+(state.pile===p.id?'true':'false')+'"><span>'+p.n+'</span></button>';
- }).join('')+'</div>';
- html+='<p class="wz-hint" style="margin:10px 0 0;font-size:11.5px">Шёлк, вискоза и ковры ручной работы оцениваются индивидуально по фото.</p>';
- var di=draftInfo();
- var unitText=di.res.ok&&di.res.known?fmt(di.res.unit):'—';
- html+='<div class="wz-pricebar"><div><div class="wz-pb-label" id="wzPriceLabel">Цена за ковёр · '+meters(Number(state.carpetW)*Number(state.carpetL))+' м²</div><div class="wz-pb-value" id="wzLivePrice">'+unitText+'</div></div></div>';
  return html;
 }
-function wizHtmlExtras(){
+function wizHtmlPile(){
+ var btns=CARPET_PILES.map(function(p){
+  return '<button type="button" class="wz-choice'+(state.pile===p.id?' on':'')+'" data-action="wz-pile" data-v="'+p.id+'" aria-pressed="'+(state.pile===p.id?'true':'false')+'"><span>'+p.n+'</span></button>';
+ }).join('');
+ return '<h3 class="wz-q" id="wzQuestion" tabindex="-1">Какой тип ворса?</h3>'+
+  '<p class="wz-hint">От типа ворса зависит цена — она пересчитается сразу.</p><div class="wz-choices">'+btns+'</div>';
+}function wizHtmlExtras(){
  var it=item(state.cur)||state.items[0],di=draftInfo();
  var opts=EXTRAS.map(function(ex){
   var on=!!(state.extras&&state.extras[ex.id]);
@@ -1751,14 +1754,16 @@ function renderWizard(opts){
  else if(state.wzStep==='fabric')html=wizHtmlFabric();
  else if(state.wzStep==='complex')html=wizHtmlComplex();
  else if(state.wzStep==='carpet')html=wizHtmlCarpet();
+ else if(state.wzStep==='pile')html=wizHtmlPile();
  else if(state.wzStep==='extras')html=wizHtmlExtras();
  else if(state.wzStep==='other')html=wizHtmlOther();
  else html=wizHtmlMore();
  box.innerHTML=html;
  box.setAttribute('data-step',state.wzStep);
- box.classList.toggle('wz-fill',['item','variant','fabric','complex','extras','other','more'].indexOf(state.wzStep)>-1);
- var gsel=state.wzStep==='item'?'.wz-items':state.wzStep==='extras'?'.wz-extras':(state.wzStep==='variant'||state.wzStep==='fabric'||state.wzStep==='complex')?'.wz-choices':'';
+ box.classList.toggle('wz-fill',['item','variant','fabric','complex','carpet','pile','extras','other','more'].indexOf(state.wzStep)>-1);
+ var gsel=state.wzStep==='item'?'.wz-items':state.wzStep==='extras'?'.wz-extras':(state.wzStep==='variant'||state.wzStep==='fabric'||state.wzStep==='complex'||state.wzStep==='carpet'||state.wzStep==='pile')?'.wz-choices':'';
  var gbox=gsel?box.querySelector(gsel):null;box.setAttribute('data-count',gbox?String(Math.min(gbox.children.length,9)):'0');
+ if(state.cur==='carpet'&&state.carpetPreset==='custom')box.setAttribute('data-custom','1');else box.removeAttribute('data-custom');
  var p='';for(var i=0;i<steps.length;i++)p+='<i class="'+(i<idx?'done':i===idx?'on':'')+'"></i>';
  var pe=$('#wzProgress');if(pe)pe.innerHTML=p;
  var sc=$('#wzStepCount');if(sc)sc.textContent='Шаг '+(idx+1)+' из '+steps.length;
@@ -1837,7 +1842,7 @@ function handleWizardAction(a,t){
  else if(a==='wz-carpet-size'){
   var cs=t.getAttribute('data-size');state.carpetPreset=cs;
   if(cs!=='custom'){for(var ci=0;ci<CARPET_SIZES.length;ci++)if(CARPET_SIZES[ci].id===cs){state.carpetW=CARPET_SIZES[ci].w;state.carpetL=CARPET_SIZES[ci].l;}}
-  renderWizard();if(cs==='custom'){var iw=$('#carpetW');if(iw){try{iw.focus({preventScroll:true})}catch(e){}}}
+  renderWizard();if(cs==='custom'){var iw=$('#carpetW');if(iw){try{iw.focus({preventScroll:true})}catch(e){}}var stp=document.querySelector('.wz-step');if(stp)stp.scrollTop=stp.scrollHeight;}
  }else if(a==='wz-pile'){state.pile=v;renderWizard();}
  else if(a==='wz-qty-inc'){state.qty=clamp(state.qty+1,1,20);renderWizard();}
  else if(a==='wz-qty-dec'){state.qty=clamp(state.qty-1,1,20);renderWizard();}
